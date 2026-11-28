@@ -239,6 +239,31 @@ the suite).
 
 **Deliverable:** the tuned parameter set, a test-split report, leaderboard scores.
 
+### Research: closing the gap (Nov 28)
+
+Public leaderboard (Nov 28): #1 0.00866, #20 0.00900, ours 0.01000. The top 20 sit within 4%, so a ~13% gain is
+needed for first place, ~10% for the top 20.
+
+Where the score goes (`python -m sbx.energy`, 30 shipped scenarios, 7 d, defaults, cold-weighted):
+- Boiler gas **92%** (deep cold 95%); fans ~5%; pumps ~1%; comfort ~2%. By hour: 05–08 ≈ 29%, 08–13 ≈ 22%,
+  13–19 ≈ 18%; nights and weekends ≈ 0 (the plant is off).
+- About 40% of gas heats ventilation air (fairbanks_8; 50% in daytime). It is forced: the simulator caps
+  recirculation at 0.7, VAV discharge at 308.15 K, dampers at ≥ 0.1, static pressure at ≥ 200 Pa. The controller
+  already runs at the forced airflow floor (1.74 m3/s observed vs 1.9 m3/s floor), and at the discharge cap the
+  ventilation-to-heat ratio does not depend on airflow. So heat delivery is near its physics floor;
+  `MAX_DISCHARGE_K` > 308.15 and `MAX_RECIRCULATION` > 0.7 in the tuner do nothing physical.
+- Reward: comfort shortfall is linear at 20% per K outside the band, weighted by each zone's occupancy share, so one
+  early arrival in a cold zone weighs as much as a full building. Trading comfort for gas does not pay.
+- Tank standing loss ≈ 0.4–0.7 kW (≈ 2% of deep-cold gas): not a lever.
+
+Per-zone occupancy (`sbx/oracle_occupancy.py`): occupants arrive with p = 1/36 per step from 06:00 (mean 09:00,
+~9% never arrive) and leave with p = 1/36 from 13:00 (all gone by 19:00), never returning the same day; each adds
+70 W to its own zone. The controller only sees the total. Oracle (true per-zone occupancy, one step late):
+- afternoon setback of zones whose occupants have all left: **+3.7%** cold-weighted (deep cold +2.8%,
+  others +5.3%), better on **30/30**;
+- also lowering not-yet-occupied zones by 1 K in the morning: +2.6% (worse: early arrivals into cold zones).
+- So a departure detector (total-occupancy drops matched to the zone whose 70 W disappears) is worth up to ~3.7%.
+
 ### M5 — Oracle study, optional (Dec 8 – Dec 15, in parallel with M4)
 
 1. Port the bit-exact environment branching (env copy that shares the SuperLU factorization, plus global RNG
