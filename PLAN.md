@@ -263,6 +263,12 @@ Per-zone occupancy (`sbx/oracle_occupancy.py`): occupants arrive with p = 1/36 p
   others +5.3%), better on **30/30**;
 - also lowering not-yet-occupied zones by 1 K in the morning: +2.6% (worse: early arrivals into cold zones).
 - So a departure detector (total-occupancy drops matched to the zone whose 70 W disappears) is worth up to ~3.7%.
+- **Detector is a dead end.** A best-effort Bayesian tracker on the logged rollouts (`sbx/occupancy_log.py`; count
+  drops 2 steps late, event-locked heat/temperature score) reaches held-out AUC 0.77, 79% precision / 33% recall at
+  belief > 0.5. A noisy oracle (each departure flags the right zone with probability `accuracy`, else a random zone)
+  scores **−66% at accuracy 0.6 and −120% at 0.3**, worse on 30/30: setting back one still-occupied zone costs far
+  more comfort than correct setbacks save (one occupant weighs as much as a full building). Break-even needs
+  near-perfect detection, so this is not pursued.
 
 Corrected device split (cooling sign fixed): cold-weighted fans 5%, **cooling 25%**, gas 68%; outside deep cold
 cooling is **69%** of the score. Cooling COP is 3.5 and supply air can go down to 285 K.
