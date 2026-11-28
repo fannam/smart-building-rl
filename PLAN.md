@@ -245,6 +245,14 @@ the suite).
 - Gate: misses ">= 80% better" (75%) but passes "never worse than 10%" by a wide margin; gain is small and
   positive on both splits. Decision: ship it (`python -m submission.build --params results/m4_checks/params/vertex_g20_mean.json`).
 
+Public notebooks checked (Nov 28): "Hot Storage340 Nov14" is byte-identical to `reference.py`
+(`WideHotStorageReservePolicy`, LB 0.01000). "Apex Sovereign V8" (`sbx/controller/apex.py`, torch-free port) adds
+climate-dependent tank discharge floors, an 88%-valve recharge override, night pump-off and a finer recirculation
+grid on top of Wide; claims "0.00770", unverified. Full episodes, 30 shipped scenarios (`results/m4_public`):
+cold-weighted 0.00998 vs Wide 0.01018 and our base `SmoothRefinedRecoveryPolicy` 0.00994 (**−0.5% vs our base**,
+better on 1/30). Its whole gain over Wide is comfort; electricity and gas are unchanged (pump-off saves nothing).
+Nothing to adopt.
+
 ## Research: closing the gap (Nov 28)
 
 Public leaderboard (Nov 28): #1 0.00866, #20 0.00900, ours 0.01000. The top 20 sit within 4%, so a ~13% gain is

@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_5/fairbanks_5",
+  "policy": "sbx.controller.apex:ApexSovereignController",
+  "max_steps": null,
+  "steps": 8641,
+  "terminated_naturally": true,
+  "total_reward": -11.884798483282793,
+  "mean_reward": -0.0013753961906356664,
+  "score": 0.0013753961906356664,
+  "mean_comfort": -2.686466305887885e-05,
+  "mean_elec_cost": -0.0010182082998058542,
+  "mean_gas_cost": -2.1926536306903424e-05,
+  "mean_elec_carbon": -0.00023686939374113758,
+  "mean_gas_carbon": -7.152727831863539e-05,
+  "terms_residual_max": 1.4109668849959789e-09,
+  "worst_step_reward": -0.03495757281780243,
+  "num_ahus": 8,
+  "num_zones": 79,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 9.838569532999827,
+    "policy_init": 0.8997313679974468,
+    "policy": 82.47521163490455,
+    "sim": 1190.35157729821,
+    "reward_terms": 126.71952979389607,
+    "wall": 1410.327781467
+  }
+}

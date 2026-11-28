@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_2/phoenix_6",
+  "policy": "sbx.controller.apex:ApexSovereignController",
+  "max_steps": null,
+  "steps": 8641,
+  "terminated_naturally": true,
+  "total_reward": -62.40588286726004,
+  "mean_reward": -0.007222067222226599,
+  "score": 0.007222067222226599,
+  "mean_comfort": -6.122640802488363e-05,
+  "mean_elec_cost": -0.005816831128064765,
+  "mean_gas_cost": -2.1069936359166257e-07,
+  "mean_elec_carbon": -0.0013431427163149519,
+  "mean_gas_carbon": -6.561672471726406e-07,
+  "terms_residual_max": 1.1877403394144892e-08,
+  "worst_step_reward": -0.233680859208107,
+  "num_ahus": 9,
+  "num_zones": 85,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 11.444696835998911,
+    "policy_init": 0.9835951280001609,
+    "policy": 73.32937033709823,
+    "sim": 1408.2735030809054,
+    "reward_terms": 126.33976220098339,
+    "wall": 1620.4298274539979
+  }
+}
