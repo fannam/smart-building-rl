@@ -320,6 +320,16 @@ tuner, not a structural gain. The generator always builds gas boilers (no heat p
 
 ---
 
+Cooling (Nov 28). Hot-climate scores are ~95% chiller electricity (phoenix_5: 0.0115 of 0.0122). Step logs of
+three hot scenarios: while cooling, recirculation is at the 0.7 cap and supply air at the 285 K floor, zones sit
+0.09 K under the comfort high limit, ventilation (30% outside air) is 13–25% of the chiller heat and the rest is zone
+load (equipment, occupants, envelope); no simultaneous reheat; 94–99% of cooling is during occupied hours. The
+myopic search is at the physical corner. The electricity tariff is on local time (16 c/kWh night, 18 from 06–12,
+20 from 12–19 on workdays; carbon 88–104 kg/MWh) and the controller ignores it, so tariff precooling was tested
+(lower the high limit by 1–2.5 K before 12–13 h, optionally 2–4 h before start; 7 d, 30 scenarios):
+**−0.9% (1 K) to −5% (2.5 K + night)**, electricity up in every variant: the extra envelope and ventilation load
+outweighs the 10–20% price difference. Cooling is not a lever either.
+
 ## Compute
 
 | Resource | Use |
