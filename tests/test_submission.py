@@ -52,7 +52,13 @@ def test_safe_policy_first_step_error_gives_neutral_action():
 
 def test_built_inference_is_current():
     """submission/inference.py must be regenerated after changing the controller or the sanitizer."""
-    assert (build.HERE / "inference.py").read_text() == build.build_inference()
+    import json
+    import re
+
+    text = (build.HERE / "inference.py").read_text()
+    # A tuned build embeds its parameters; rebuild with the same ones.
+    m = re.search(r"^TUNED_PARAMS = (\{.*?^\})", text, re.S | re.M)
+    assert text == build.build_inference(json.loads(m.group(1)) if m else None)
 
 
 def test_tuned_inference_matches_tunable_policy(tmp_path):

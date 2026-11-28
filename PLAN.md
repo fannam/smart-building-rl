@@ -239,7 +239,13 @@ the suite).
 
 **Deliverable:** the tuned parameter set, a test-split report, leaderboard scores.
 
-### Research: closing the gap (Nov 28)
+#M4 val/test (Vertex, full 30-day episodes, 56 + 56 scenarios), gen-20 mean vs defaults:
+- test: cold-weighted 0.00853 -> 0.00842 (**+1.23%**), better on 42/56 (75%), worst -1.1%; deep cold +1.8% (10/11).
+- val: 0.00908 -> 0.00903 (+0.65%), better on 42/56 (75%), worst -1.4%; mild +0.02% (7/16).
+- Gate: misses ">= 80% better" (75%) but passes "never worse than 10%" by a wide margin; gain is small and
+  positive on both splits. Decision: ship it (`python -m submission.build --params results/m4_checks/params/vertex_g20_mean.json`).
+
+## Research: closing the gap (Nov 28)
 
 Public leaderboard (Nov 28): #1 0.00866, #20 0.00900, ours 0.01000. The top 20 sit within 4%, so a ~13% gain is
 needed for first place, ~10% for the top 20.
