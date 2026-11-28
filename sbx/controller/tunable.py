@@ -79,6 +79,11 @@ PARAMS: dict[str, Spec] = dict([
     ("cold_ref_k", Spec(283.15, 258.15, 293.15, "new", doc="K, outside temperature where cold adjustments start")),
     ("standby_cold_slope", Spec(0.0, 0.0, 0.5, "new", doc="raise standby_minimum by K per K below cold_ref_k")),
     ("weekend_standby_offset", Spec(0.0, -6.0, 0.0, "new", doc="K added to standby_minimum on weekend days")),
+    # Night flush: off unless flush_window_hours > 0 (see TunablePolicy._flush).
+    ("flush_window_hours", Spec(0.0, 0.0, 14.0, "new", doc="flush only within this many h before a workday start")),
+    ("flush_min_delta_k", Spec(2.0, 0.5, 8.0, "new", doc="K, group zone mean minus outside air needed to flush")),
+    ("flush_target_offset_k", Spec(1.0, 0.0, 4.0, "new", doc="K below the comfort high limit where flushing stops")),
+    ("flush_damper", Spec(1.0, 0.1, 1.0, "new", doc="VAV damper fraction while flushing")),
 ])
 
 DEFAULTS = {k: s.default for k, s in PARAMS.items()}
@@ -124,6 +129,73 @@ class TunablePolicy(BASE):
         values = [self._temperature(obs, i, "outside_air_temperature_sensor", float("nan")) for i in self.outside_obs]
         values = [v for v in values if np.isfinite(v)]
         return float(np.mean(values)) if values else float("nan")
+
+    # -- night flush -----------------------------------------------------------------------------------------------
+    FLUSH_PRESSURE = 200.0  # Pa, the simulator's static-pressure floor: lowest fan power per m3/s
+
+    def get_action(self, obs):
+        action = super().get_action(obs)
+        if self.params["flush_window_hours"] <= 0.0:
+            return action
+        return self._flush(np.asarray(obs, dtype=float).reshape(-1), action)
+
+    def _flush(self, obs: np.ndarray, action: dict) -> dict:
+        """Unoccupied, outside air well below a warm building: 100% outside air, coil off, dampers open."""
+        p = self.params
+        now = bool(obs[self.comfort_now_index] > 0.5) if self.comfort_now_index is not None else False
+        soon = bool(obs[self.comfort_soon_index] > 0.5) if self.comfort_soon_index is not None else False
+        if now or soon:
+            return action
+        hour, weekday = self._hour(obs), self._weekday(obs)
+        remaining = (self.start_hour - hour) % 24.0
+        start_day = weekday if hour < self.start_hour else (None if weekday is None else (weekday + 1) % 7)
+        if remaining > p["flush_window_hours"] or (start_day is not None and start_day not in WORKDAYS):
+            return action
+        temperature = self.previous_observed
+        if temperature is None:
+            return action
+        stop = max(self.comfort_band[1] - p["flush_target_offset_k"], self.comfort_band[0] + 0.5)
+        continuous, discrete = action["continuous_action"].copy(), action["discrete_action"].copy()
+        hist = self.history[-1] if self.history else None
+        flushed = False
+        for i, group in enumerate(self.groups):
+            if not group.size:
+                continue
+            outside = self._temperature(obs, self.outside_obs[i], "outside_air_temperature_sensor", float("nan"))
+            zone_mean = float(np.average(temperature[group], weights=self.zone_area[group]))
+            if not np.isfinite(outside) or zone_mean - outside < p["flush_min_delta_k"] or zone_mean <= stop:
+                continue
+            flushed = True
+            discrete[i] = 1
+            continuous[self.temp_indices[i]] = self._native_action(
+                f"{self.ahu_ids[i]}_supply_air_temperature_setpoint", 305.0, 285.0, 305.0)  # coil off
+            continuous[self.pressure_indices[i]] = self._native_action(
+                f"{self.ahu_ids[i]}_supply_air_static_pressure_setpoint", self.FLUSH_PRESSURE, 0.0, 2000.0)
+            continuous[self.recirculation_indices[i]] = self._native_action(
+                f"{self.ahu_ids[i]}_recirculation_percentage_command", 0.0, 0.0, 1.0)
+            continuous[self.damper_indices[group]] = self._native_action(
+                "supply_air_damper_percentage_command", np.full(group.size, p["flush_damper"]), 0.0, 1.0)
+            continuous[self.valve_indices[group]] = self._native_action(
+                "reheat_valve_percentage_command", np.zeros(group.size), 0.0, 1.0)
+            if hist is not None:  # keep the thermal observer consistent with what was actually done
+                flow = p["flush_damper"] * self._flush_max_flow(obs, group) * math.sqrt(self.FLUSH_PRESSURE / 2000.0)
+                hist["conductance"][group] = self.AIR_CAPACITY * flow
+                hist["supply"][group] = outside
+                hist["reheat"][group] = 0.0
+        if flushed:
+            self.flush_steps = getattr(self, "flush_steps", 0) + 1
+            action = {"continuous_action": continuous, "discrete_action": discrete}
+            self.last_action = action
+        return action
+
+    def _flush_max_flow(self, obs: np.ndarray, group: np.ndarray) -> np.ndarray:
+        idx = self.zone_flow_obs[group]
+        out = np.full(group.size, 2.0)
+        ok = idx >= 0
+        if np.any(ok):
+            reading = obs[idx[ok]]
+            out[ok] = np.where(np.isfinite(reading) & (reading > 0.0), reading, 2.0)
+        return np.clip(out, 0.01, 100.0)
 
     # -- new behaviours --------------------------------------------------------------------------------------------
     def _band(self, obs: np.ndarray, temperature: np.ndarray):

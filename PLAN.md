@@ -264,6 +264,15 @@ Per-zone occupancy (`sbx/oracle_occupancy.py`): occupants arrive with p = 1/36 p
 - also lowering not-yet-occupied zones by 1 K in the morning: +2.6% (worse: early arrivals into cold zones).
 - So a departure detector (total-occupancy drops matched to the zone whose 70 W disappears) is worth up to ~3.7%.
 
+Corrected device split (cooling sign fixed): cold-weighted fans 5%, **cooling 25%**, gas 68%; outside deep cold
+cooling is **69%** of the score. Cooling COP is 3.5 and supply air can go down to 285 K.
+
+Night flush (`flush_*` parameters in `TunablePolicy`: 100% outside air, coil off, 200 Pa, before workday starts):
+`flush_window_hours=10` is neutral overall (+0.02%; fairbanks_5 summer +8.5%, phoenix_1 −2.4%), and the aggressive
+variant (12 h, ΔT ≥ 1.3 K, stop 2 K below the comfort high limit) is −1.1% (atlanta_2 −19.8%: it overcools and then
+reheats). Warm-climate nights are often warmer than the building (Phoenix summer 28–32 °C). Situational: left to the
+tuner, not a structural gain. The generator always builds gas boilers (no heat pumps).
+
 ### M5 — Oracle study, optional (Dec 8 – Dec 15, in parallel with M4)
 
 1. Port the bit-exact environment branching (env copy that shares the SuperLU factorization, plus global RNG
