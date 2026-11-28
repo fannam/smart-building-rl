@@ -329,6 +329,11 @@ zones drift to 6–15 °C, ~0 gas; morning recovery (05–08 h, ~40% of gas) run
 return air is cold. The boiler bills burner heat (energy balance, no efficiency curve), so the tank setpoint sawtooth
 of the public notebooks cannot save gas here.
 
+Val/test outliers (Nov 28): scores relative to a weather-only fit cluster by building (1076 x1.96, 1019 x1.60,
+1004 x1.59, 1040 x1.47, 1026 x1.41) and the worst buildings mostly have the leakiest envelopes (exterior conductivity
+0.39–0.44 vs 0.15–0.25 for the best; 1040 is an exception at 0.23). Local 7-day term split (`results/m4_outliers`): gas
+91–95% of the score in cold weather, comfort 1–5%, same as normal buildings. Physics, not a robustness failure.
+
 Cooling (Nov 28). Hot-climate scores are ~95% chiller electricity (phoenix_5: 0.0115 of 0.0122). Step logs of
 three hot scenarios: while cooling, recirculation is at the 0.7 cap and supply air at the 285 K floor, zones sit
 0.09 K under the comfort high limit, ventilation (30% outside air) is 13–25% of the chiller heat and the rest is zone
