@@ -89,6 +89,11 @@ def main(argv: list[str] | None = None) -> None:
     out = (paths.RESULTS / a.run).resolve()
     max_steps = None if a.until_done else a.steps
 
+    from sbx.policies import resolve
+
+    for spec in a.policies:  # fail fast on a bad spec (e.g. a missing params file) before launching any job
+        resolve(spec)
+
     jobs = []
     for spec in a.policies:
         (out / label(spec)).mkdir(parents=True, exist_ok=True)
