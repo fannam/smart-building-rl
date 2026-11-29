@@ -253,6 +253,9 @@ cold-weighted 0.00998 vs Wide 0.01018 and our base `SmoothRefinedRecoveryPolicy`
 better on 1/30). Its whole gain over Wide is comfort; electricity and gas are unchanged (pump-off saves nothing).
 Nothing to adopt.
 
+**Public leaderboard (2026-11-29): tuned build (gen-20 mean, `7b54ffc`) 0.00977, about rank 170** (first submission
+0.01000; best public notebook 0.00982). Predicted ~0.0097 from the +1.2% test gain over the 0.00982 base.
+
 ## Research: closing the gap (Nov 28)
 
 Public leaderboard (Nov 28): #1 0.00866, #20 0.00900, ours 0.01000. The top 20 sit within 4%, so a ~13% gain is
