@@ -1,0 +1,4 @@
+92 jobs (20 already done), 14 workers, steps=2016 -> /home/namph32/Documents/workspace/smart-building-rl/results/m4_large
+[1/92] TunablePolicy@vertex_g20_mean building_2005/atlanta_0723     score=0.01081 steps=2016 wall=391s sim=341s policy=10.0s (392s elapsed)
+[2/92] TunablePolicy@vertex_g20_mean building_2005/denver_1015      score=0.00224 steps=2016 wall=523s sim=463s policy=15.3s (523s elapsed)
+[3/92] TunablePolicy@vertex_g20_mean building_2000/atlanta_1015     score=0.00304 steps=2016 wall=541s sim=482s policy=10.4s (541s elapsed)

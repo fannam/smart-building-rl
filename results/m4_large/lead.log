@@ -1,0 +1,13 @@
+12 jobs (0 already done), 12 workers, steps=2016 -> /home/namph32/Documents/workspace/smart-building-rl/results/m4_large
+[1/12] TunablePolicy@lead4 building_2000/fairbanks_1126   score=0.06836 steps=2016 wall=468s sim=415s policy=10.3s (469s elapsed)
+[2/12] TunablePolicy@lead3 building_2000/fairbanks_1126   score=0.06902 steps=2016 wall=470s sim=413s policy=10.1s (470s elapsed)
+[3/12] TunablePolicy@lead2 building_2000/fairbanks_1126   score=0.06959 steps=2016 wall=560s sim=496s policy=12.8s (560s elapsed)
+[4/12] TunablePolicy@lead2 building_2006/fairbanks_0205   score=0.05441 steps=2016 wall=665s sim=594s policy=12.6s (665s elapsed)
+[5/12] TunablePolicy@lead4 building_2006/fairbanks_0205   score=0.05343 steps=2016 wall=733s sim=662s policy=14.5s (733s elapsed)
+[6/12] TunablePolicy@lead4 building_2004/fairbanks_0205   score=0.04555 steps=2016 wall=789s sim=686s policy=23.2s (789s elapsed)
+[7/12] TunablePolicy@lead3 building_2006/fairbanks_0205   score=0.05382 steps=2016 wall=794s sim=715s policy=15.7s (794s elapsed)
+[8/12] TunablePolicy@lead3 building_2004/fairbanks_0205   score=0.04557 steps=2016 wall=799s sim=696s policy=23.8s (800s elapsed)
+[9/12] TunablePolicy@lead2 building_2004/fairbanks_0205   score=0.04557 steps=2016 wall=819s sim=714s policy=24.8s (819s elapsed)
+[10/12] TunablePolicy@lead4 building_2007/fairbanks_1126   score=0.04381 steps=2016 wall=834s sim=746s policy=13.6s (834s elapsed)
+[11/12] TunablePolicy@lead3 building_2007/fairbanks_1126   score=0.04408 steps=2016 wall=839s sim=746s policy=13.7s (839s elapsed)
+[12/12] TunablePolicy@lead2 building_2007/fairbanks_1126   score=0.04438 steps=2016 wall=914s sim=811s policy=15.8s (914s elapsed)

@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "/home/namph32/Documents/workspace/smart-building-rl/sbx/evaluate.py",
+    "--policies",
+    "sbx.controller.tunable:TunablePolicy@results/m4_large/params/osf3.json",
+    "sbx.controller.tunable:TunablePolicy@results/m4_large/params/osf5.json",
+    "--split",
+    "test_large",
+    "--scenarios",
+    "building_2000/fairbanks_1126",
+    "building_2006/fairbanks_0205",
+    "building_2007/fairbanks_1126",
+    "building_2004/fairbanks_0205",
+    "--steps",
+    "2016",
+    "--workers",
+    "14",
+    "--run",
+    "m4_large"
+  ],
+  "repo_sha": "1ec00ea2c5de3b38077aacc640b9df4cfd052d6d",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": null,
+  "splits": [
+    "test_large"
+  ],
+  "scenarios": [
+    "building_2007/fairbanks_1126",
+    "building_2000/fairbanks_1126",
+    "building_2004/fairbanks_0205",
+    "building_2006/fairbanks_0205"
+  ],
+  "policies": [
+    "sbx.controller.tunable:TunablePolicy@results/m4_large/params/osf3.json",
+    "sbx.controller.tunable:TunablePolicy@results/m4_large/params/osf5.json"
+  ],
+  "max_steps": 2016,
+  "workers": 14,
+  "started": "2026-11-29T18:53:29"
+}
