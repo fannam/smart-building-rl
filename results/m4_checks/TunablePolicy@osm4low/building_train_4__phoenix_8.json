@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_4/phoenix_8",
+  "policy": "sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm4low.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -2.488700296416937,
+  "mean_reward": -0.0012344743533814172,
+  "score": 0.0012344743533814172,
+  "mean_comfort": -3.2372373507056306e-05,
+  "mean_elec_cost": -0.0008741679157420697,
+  "mean_gas_cost": -2.9691410032572292e-05,
+  "mean_elec_carbon": -0.00021193096964973392,
+  "mean_gas_carbon": -8.631166479518527e-05,
+  "terms_residual_max": 8.697307336130722e-10,
+  "worst_step_reward": -0.026290252804756165,
+  "num_ahus": 6,
+  "num_zones": 54,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 11.740862228001788,
+    "policy_init": 1.1482351859995106,
+    "policy": 16.66884273700998,
+    "sim": 290.5422155809829,
+    "reward_terms": 25.589691612047318,
+    "wall": 345.71909885900095
+  }
+}
