@@ -337,6 +337,20 @@ Val/test outliers (Nov 28): scores relative to a weather-only fit cluster by bui
 0.39–0.44 vs 0.15–0.25 for the best; 1040 is an exception at 0.23). Local 7-day term split (`results/m4_outliers`): gas
 91–95% of the score in cold weather, comfort 1–5%, same as normal buildings. Physics, not a robustness failure.
 
+M5 oracle (Nov 29, `sbx/oracle/planner.py`, `results/m5_oracle/shift1h`): clairvoyant one-step improvement over
+TunablePolicy defaults. Every hour, branch the simulator bit-exactly (`sbx/oracle/branch.py`, verified identical
+rewards), try a building-wide band shift of −1/−0.5/0/+0.5/+1 K for one hour, score 6 h ahead, apply the best.
+8 scenarios × 7 d: **+0.97% overall** (+0.3% phoenix_5 … +2.3% fairbanks_7), shifts nonzero 2–16% of hours (slightly
+deeper night setback in deep cold, small nudges at 06–07 h). **Below the 5% gate: stop.** A learned supervisory
+layer of this kind has a ~1% ceiling, about what CMA-ES already delivered.
+
+Reward scoring (Nov 29): reward = −(0.6·comfort + 0.2·energy + 0.2·carbon) with energy = (elec $ + gas $) /
+(max elec $ + max gas $) at max rates 80 kW and 205 kW per AHU; the denominators move with the hourly electricity
+price/carbon and the monthly gas price, so in reward terms 1 W of gas costs 0.43–0.55× 1 W of electricity
+(lowest weekday 12–19 h, highest winter nights) and each fuel's marginal cost varies only ±3–4% over the day.
+The controller's constant `gas_cost_ratio` (0.30 default, tuned 0.41) is close; tariff/normalization timing is
+worth well under 1%.
+
 Cooling (Nov 28). Hot-climate scores are ~95% chiller electricity (phoenix_5: 0.0115 of 0.0122). Step logs of
 three hot scenarios: while cooling, recirculation is at the 0.7 cap and supply air at the 285 K floor, zones sit
 0.09 K under the comfort high limit, ventilation (30% outside air) is 13–25% of the chiller heat and the rest is zone
