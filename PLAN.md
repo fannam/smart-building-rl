@@ -345,6 +345,15 @@ on the small tuning buildings, and these are the most expensive scenarios (0.045
 ~1.6 MW: the warm-up starts too late for the building's heating capacity. If the hidden leaderboard buildings use the
 generator's default sizes, this is likely part of the local/leaderboard ratio of 1.44.
 
+Adaptive optimum start (Nov 29, `ostart_*` in TunablePolicy, off by default): per-zone warm-up floor
+target − rate × hours_left / safety before a workday start; each zone's rate is re-estimated once per morning from
+its average rise since it first fell behind (update bounded to ×0.5..×2). Versions: start trigger with holding
+(−5..−8% large, −11..−15% small: kills the setback), per-step rate learning (rate collapses from start-up lag; small
+−1.3..−2.4%), per-morning learning (kept). On top of the gen-20 parameters, 7 d: rate 4 K/h, safety 1, margin 0.1 K
+gives large deep cold +3.3% / small −0.23%; **rate 6 K/h gives large deep cold +2.4% / small +0.19% cold-weighted
+(worse on 6/30, worst −0.8%)**, chosen as the safe variant (`results/m4_checks/params/osm6lean.json`). Fixed longer
+lead (lead4): large +2.9%. Wide check running: all 56 test_large and 112 val/test, 7 d.
+
 M5 oracle (Nov 29, `sbx/oracle/planner.py`, `results/m5_oracle/shift1h`): clairvoyant one-step improvement over
 TunablePolicy defaults. Every hour, branch the simulator bit-exactly (`sbx/oracle/branch.py`, verified identical
 rewards), try a building-wide band shift of −1/−0.5/0/+0.5/+1 K for one hour, score 6 h ahead, apply the best.
