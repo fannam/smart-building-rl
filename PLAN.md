@@ -337,6 +337,14 @@ Val/test outliers (Nov 28): scores relative to a weather-only fit cluster by bui
 0.39–0.44 vs 0.15–0.25 for the best; 1040 is an exception at 0.23). Local 7-day term split (`results/m4_outliers`): gas
 91–95% of the score in cold weather, comfort 1–5%, same as normal buildings. Physics, not a robustness failure.
 
+test_large (Nov 29, kit-default building sizes, 2–3x larger; `results/m4_large`, 16 scenarios × 7 d): no
+crashes or sanitizer fixes; tuned vs default +0.46% mean. **Weak spot: large buildings in deep cold lose 10–19% of
+their score to comfort** (building_2006/fairbanks_0205 19%, 2000/fairbanks_1126 10%, 2007/fairbanks_1126 10%) vs 1–6%
+on the small tuning buildings, and these are the most expensive scenarios (0.045–0.070). Step log of
+2006/fairbanks_0205: 85% of the comfort loss is 06–09 h; at 06:00 median zone 17–19 °C (min 7–12 °C) with gas at
+~1.6 MW: the warm-up starts too late for the building's heating capacity. If the hidden leaderboard buildings use the
+generator's default sizes, this is likely part of the local/leaderboard ratio of 1.44.
+
 M5 oracle (Nov 29, `sbx/oracle/planner.py`, `results/m5_oracle/shift1h`): clairvoyant one-step improvement over
 TunablePolicy defaults. Every hour, branch the simulator bit-exactly (`sbx/oracle/branch.py`, verified identical
 rewards), try a building-wide band shift of −1/−0.5/0/+0.5/+1 K for one hour, score 6 h ahead, apply the best.
