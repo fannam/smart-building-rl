@@ -1,0 +1,955 @@
+nohup: ignoring input
+112 jobs (0 already done), 30 workers, steps=2016 -> /home/jupyter/namph32/smart-building/smart-building-rl/results/m4_large
+[1/112] TunablePolicy@vertex_g20_mean building_2005/denver_1015      score=0.00224 steps=2016 wall=542s sim=466s policy=15.2s (542s elapsed)
+[2/112] TunablePolicy@vertex_g20_mean building_2005/minneapolis_0723 score=0.00829 steps=2016 wall=556s sim=480s policy=14.5s (556s elapsed)
+[3/112] TunablePolicy@vertex_g20_mean building_2005/fairbanks_0205   score=0.04090 steps=2016 wall=562s sim=485s policy=15.9s (563s elapsed)
+[4/112] TunablePolicy@vertex_g20_mean building_2005/atlanta_0723     score=0.01081 steps=2016 wall=563s sim=487s policy=14.1s (563s elapsed)
+[5/112] TunablePolicy@vertex_g20_mean building_2000/denver_0903      score=0.00455 steps=2016 wall=729s sim=637s policy=13.7s (730s elapsed)
+[6/112] TunablePolicy@vertex_g20_mean building_2000/minneapolis_0903 score=0.00978 steps=2016 wall=735s sim=643s policy=13.7s (736s elapsed)
+[7/112] TunablePolicy@vertex_g20_mean building_2000/fairbanks_0723   score=0.00440 steps=2016 wall=740s sim=645s policy=14.2s (741s elapsed)
+[8/112] TunablePolicy@vertex_g20_mean building_2000/atlanta_1015     score=0.00304 steps=2016 wall=784s sim=687s policy=15.2s (785s elapsed)
+[9/112] TunablePolicy@vertex_g20_mean building_2001/denver_0723      score=0.01095 steps=2016 wall=922s sim=811s policy=19.4s (922s elapsed)
+[10/112] TunablePolicy@vertex_g20_mean building_2001/atlanta_0611     score=0.01278 steps=2016 wall=945s sim=830s policy=19.3s (945s elapsed)
+[11/112] TunablePolicy@vertex_g20_mean building_2001/minneapolis_0319 score=0.01511 steps=2016 wall=952s sim=841s policy=21.8s (952s elapsed)
+[12/112] TunablePolicy@vertex_g20_mean building_2001/fairbanks_0611   score=0.00579 steps=2016 wall=958s sim=845s policy=21.2s (959s elapsed)
+[13/112] TunablePolicy@vertex_g20_mean building_2002/atlanta_0205     score=0.00661 steps=2016 wall=963s sim=853s policy=17.5s (963s elapsed)
+[14/112] TunablePolicy@vertex_g20_mean building_2002/minneapolis_0611 score=0.01190 steps=2016 wall=968s sim=869s policy=16.6s (968s elapsed)
+[15/112] TunablePolicy@vertex_g20_mean building_2002/fairbanks_0903   score=0.00156 steps=2016 wall=981s sim=871s policy=17.7s (981s elapsed)
+[16/112] TunablePolicy@vertex_g20_mean building_2002/denver_1126      score=0.00862 steps=2016 wall=985s sim=872s policy=18.1s (985s elapsed)
+[17/112] TunablePolicy@vertex_g20_mean building_2006/denver_0205      score=0.00677 steps=2016 wall=1085s sim=967s policy=19.1s (1085s elapsed)
+[18/112] TunablePolicy@vertex_g20_mean building_2006/atlanta_0319     score=0.00503 steps=2016 wall=1112s sim=995s policy=19.2s (1112s elapsed)
+[19/112] TunablePolicy@vertex_g20_mean building_2006/fairbanks_1015   score=0.00520 steps=2016 wall=1128s sim=1007s policy=20.1s (1129s elapsed)
+[20/112] TunablePolicy@vertex_g20_mean building_2000/phoenix_1015     score=0.01188 steps=2016 wall=755s sim=666s policy=14.4s (1318s elapsed)
+[21/112] TunablePolicy@vertex_g20_mean building_2005/phoenix_0319     score=0.00679 steps=2016 wall=537s sim=467s policy=14.3s (1322s elapsed)
+[22/112] TunablePolicy@vertex_g20_mean building_2004/atlanta_0903     score=0.00646 steps=2016 wall=1427s sim=1239s policy=35.4s (1428s elapsed)
+[23/112] TunablePolicy@vertex_g20_mean building_2001/phoenix_0430     score=0.01382 steps=2016 wall=868s sim=763s policy=18.0s (1431s elapsed)
+[24/112] TunablePolicy@vertex_g20_mean building_2004/minneapolis_0430 score=0.00195 steps=2016 wall=1443s sim=1249s policy=39.2s (1444s elapsed)
+[25/112] TunablePolicy@vertex_g20_mean building_2004/fairbanks_0319   score=0.01247 steps=2016 wall=1459s sim=1269s policy=39.4s (1459s elapsed)
+[26/112] TunablePolicy@vertex_g20_mean building_2004/denver_0611      score=0.00497 steps=2016 wall=1489s sim=1293s policy=38.0s (1489s elapsed)
+[27/112] TunablePolicy@vertex_g20_mean building_2005/singapore_0312   score=0.01057 steps=2016 wall=510s sim=443s policy=13.1s (1496s elapsed)
+[28/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2000/atlanta_1015
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[29/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2001/atlanta_0611
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[30/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2002/atlanta_0205
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[31/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2003/atlanta_1126
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[32/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2004/atlanta_0903
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[33/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2005/atlanta_0723
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[34/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2006/atlanta_0319
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[35/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2007/atlanta_0430
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[36/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2000/denver_0903
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[37/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2001/denver_0723
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[38/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2002/denver_1126
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[39/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2003/denver_0319
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[40/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2004/denver_0611
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[41/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2005/denver_1015
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[42/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2006/denver_0205
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[43/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2007/denver_0430
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[44/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2000/fairbanks_0723
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[45/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2001/fairbanks_0611
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[46/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2002/fairbanks_0903
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[47/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2003/fairbanks_0430
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[48/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2004/fairbanks_0319
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[49/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2005/fairbanks_0205
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[50/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2006/fairbanks_1015
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[51/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2007/fairbanks_1126
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[52/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2000/minneapolis_0903
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[53/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2001/minneapolis_0319
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[54/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2002/minneapolis_0611
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[55/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2003/minneapolis_1015
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[56/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2004/minneapolis_0430
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[57/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2005/minneapolis_0723
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[58/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2006/minneapolis_0205
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[59/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2007/minneapolis_1126
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[60/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2000/phoenix_1015
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[61/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2001/phoenix_0430
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[62/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2002/phoenix_0611
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[63/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2003/phoenix_0723
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[64/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2004/phoenix_0205
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[65/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2005/phoenix_0319
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[66/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2006/phoenix_0903
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[67/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2007/phoenix_1126
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[68/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2000/singapore_0604
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[69/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2001/singapore_1119
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[70/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2002/singapore_0827
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[71/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2003/singapore_0716
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[72/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2004/singapore_0423
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[73/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2005/singapore_0312
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[74/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2006/singapore_1008
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[75/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2007/singapore_0129
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[76/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2000/fairbanks_1126
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[77/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2001/fairbanks_1015
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[78/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2002/fairbanks_1015
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[79/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2003/fairbanks_1015
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[80/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2004/fairbanks_0205
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[81/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2005/fairbanks_1015
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[82/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2006/fairbanks_0205
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[83/112] FAIL sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json building_2007/fairbanks_1015
+Traceback (most recent call last):
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/policies.py", line 18, in resolve
+    params = json.loads(Path(params_file).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/micromamba/envs/namph32/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/m4_large/params/osm6lean.json'
+
+[84/112] TunablePolicy@vertex_g20_mean building_2006/minneapolis_0205 score=0.00956 steps=2016 wall=1023s sim=928s policy=18.8s (1566s elapsed)
+[85/112] TunablePolicy@vertex_g20_mean building_2007/fairbanks_1126   score=0.04483 steps=2016 wall=1567s sim=1409s policy=25.0s (1567s elapsed)
+[86/112] TunablePolicy@vertex_g20_mean building_2003/minneapolis_1015 score=0.00135 steps=2016 wall=1584s sim=1411s policy=23.5s (1584s elapsed)
+[87/112] TunablePolicy@vertex_g20_mean building_2007/denver_0430      score=0.00389 steps=2016 wall=1586s sim=1411s policy=23.8s (1587s elapsed)
+[88/112] TunablePolicy@vertex_g20_mean building_2007/atlanta_0430     score=0.01278 steps=2016 wall=1607s sim=1436s policy=22.8s (1607s elapsed)
+[89/112] TunablePolicy@vertex_g20_mean building_2003/atlanta_1126     score=0.00238 steps=2016 wall=1673s sim=1495s policy=25.1s (1674s elapsed)
+[90/112] TunablePolicy@vertex_g20_mean building_2003/fairbanks_0430   score=0.00111 steps=2016 wall=1697s sim=1519s policy=25.9s (1697s elapsed)
+[91/112] TunablePolicy@vertex_g20_mean building_2003/denver_0319      score=0.00152 steps=2016 wall=1711s sim=1529s policy=25.9s (1712s elapsed)
+[92/112] TunablePolicy@vertex_g20_mean building_2002/phoenix_0611     score=0.02452 steps=2016 wall=989s sim=882s policy=16.6s (1719s elapsed)
+[93/112] TunablePolicy@vertex_g20_mean building_2000/singapore_0604   score=0.01909 steps=2016 wall=784s sim=692s policy=14.4s (1737s elapsed)
+[94/112] TunablePolicy@vertex_g20_mean building_2000/fairbanks_1126   score=0.07005 steps=2016 wall=654s sim=570s policy=13.7s (1782s elapsed)
+[95/112] TunablePolicy@vertex_g20_mean building_2005/fairbanks_1015   score=0.00391 steps=2016 wall=377s sim=326s policy=11.2s (1820s elapsed)
+[96/112] TunablePolicy@vertex_g20_mean building_2001/singapore_1119   score=0.01083 steps=2016 wall=863s sim=758s policy=18.0s (1822s elapsed)
+[97/112] TunablePolicy@vertex_g20_mean building_2006/phoenix_0903     score=0.02200 steps=2016 wall=955s sim=857s policy=15.7s (1877s elapsed)
+[98/112] TunablePolicy@vertex_g20_mean building_2002/singapore_0827   score=0.01588 steps=2016 wall=918s sim=826s policy=15.6s (1882s elapsed)
+[99/112] TunablePolicy@vertex_g20_mean building_2007/minneapolis_1126 score=0.00948 steps=2016 wall=1332s sim=1178s policy=20.7s (1889s elapsed)
+[100/112] TunablePolicy@vertex_g20_mean building_2004/phoenix_0205     score=0.00258 steps=2016 wall=1201s sim=1050s policy=33.9s (1942s elapsed)
+[101/112] TunablePolicy@vertex_g20_mean building_2006/singapore_1008   score=0.01508 steps=2016 wall=878s sim=784s policy=14.7s (1963s elapsed)
+[102/112] TunablePolicy@vertex_g20_mean building_2001/fairbanks_1015   score=0.01503 steps=2016 wall=712s sim=616s policy=16.8s (2030s elapsed)
+[103/112] TunablePolicy@vertex_g20_mean building_2002/fairbanks_1015   score=0.01024 steps=2016 wall=721s sim=635s policy=13.9s (2042s elapsed)
+[104/112] TunablePolicy@vertex_g20_mean building_2004/singapore_0423   score=0.00778 steps=2016 wall=1073s sim=921s policy=26.4s (2054s elapsed)
+[105/112] TunablePolicy@vertex_g20_mean building_2006/fairbanks_0205   score=0.05651 steps=2016 wall=662s sim=577s policy=12.9s (2122s elapsed)
+[106/112] TunablePolicy@vertex_g20_mean building_2003/phoenix_0723     score=0.02192 steps=2016 wall=1390s sim=1232s policy=19.6s (2126s elapsed)
+[107/112] TunablePolicy@vertex_g20_mean building_2007/phoenix_1126     score=0.00194 steps=2016 wall=1216s sim=1069s policy=18.9s (2161s elapsed)
+[108/112] TunablePolicy@vertex_g20_mean building_2007/singapore_0129   score=0.01478 steps=2016 wall=1111s sim=986s policy=16.2s (2224s elapsed)
+[109/112] TunablePolicy@vertex_g20_mean building_2004/fairbanks_0205   score=0.04626 steps=2016 wall=824s sim=700s policy=25.3s (2255s elapsed)
+[110/112] TunablePolicy@vertex_g20_mean building_2003/singapore_0716   score=0.01516 steps=2016 wall=1299s sim=1149s policy=18.5s (2268s elapsed)
+[111/112] TunablePolicy@vertex_g20_mean building_2007/fairbanks_1015   score=0.00816 steps=2016 wall=947s sim=816s policy=16.2s (2436s elapsed)
+[112/112] TunablePolicy@vertex_g20_mean building_2003/fairbanks_1015   score=0.00248 steps=2016 wall=1050s sim=914s policy=18.1s (2478s elapsed)
+56 job(s) failed

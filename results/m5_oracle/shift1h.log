@@ -1,0 +1,9 @@
+building_train_2/fairbanks_2       oracle 0.01421  7040s
+building_train_1/fairbanks_1       oracle 0.03954  4507s
+building_train_8/fairbanks_8       oracle 0.01424  2433s
+building_train_5/denver_3          oracle 0.00338  6007s
+building_train_7/atlanta_8         oracle 0.00477  2676s
+building_train_7/fairbanks_7       oracle 0.00482  2677s
+building_train_1/phoenix_5         oracle 0.01218  4468s
+building_train_4/singapore_3       oracle 0.00648  6068s
+8 scenarios done -> results/m5_oracle/shift1h

@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_1/atlanta_2",
+  "policy": "sbx.controller.apex:ApexSovereignController",
+  "max_steps": null,
+  "steps": 8641,
+  "terminated_naturally": true,
+  "total_reward": -23.774884137092158,
+  "mean_reward": -0.002751404251486189,
+  "score": 0.002751404251486189,
+  "mean_comfort": -4.0907726041074585e-05,
+  "mean_elec_cost": -0.0008627032871370013,
+  "mean_gas_cost": -0.0004056956466928643,
+  "mean_elec_carbon": -0.00020770765099222303,
+  "mean_gas_carbon": -0.0012343898983238775,
+  "terms_residual_max": 5.5750909999652265e-09,
+  "worst_step_reward": -0.13493794202804565,
+  "num_ahus": 4,
+  "num_zones": 39,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 8.57497469900045,
+    "policy_init": 0.5943511910008965,
+    "policy": 52.22500625596149,
+    "sim": 848.8586418769955,
+    "reward_terms": 73.65668081807235,
+    "wall": 983.9598017400021
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1076/atlanta_1015",
+  "policy": "sbx.controller.tunable:TunablePolicy@results/m3_probe/params/default.json",
+  "max_steps": 8640,
+  "steps": 8640,
+  "terminated_naturally": false,
+  "total_reward": -29.686484947662393,
+  "mean_reward": -0.0034359357578312953,
+  "score": 0.0034359357578312953,
+  "mean_comfort": -7.841830600307482e-05,
+  "mean_elec_cost": -0.0008208060794674457,
+  "mean_gas_cost": -0.0005760254862074715,
+  "mean_elec_carbon": -0.00019675718157115862,
+  "mean_gas_carbon": -0.0017639286560018374,
+  "terms_residual_max": 9.093796105030805e-09,
+  "worst_step_reward": -0.3084869384765625,
+  "num_ahus": 3,
+  "num_zones": 30,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 10.088551770008053,
+    "policy_init": 1.1168066069949418,
+    "policy": 53.785742835199926,
+    "sim": 866.3035813675233,
+    "reward_terms": 80.53276050809654,
+    "wall": 1011.8736559329991
+  }
+}

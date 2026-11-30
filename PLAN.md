@@ -239,6 +239,63 @@ the suite).
 
 **Deliverable:** the tuned parameter set, a test-split report, leaderboard scores.
 
+#M4 val/test (Vertex, full 30-day episodes, 56 + 56 scenarios), gen-20 mean vs defaults:
+- test: cold-weighted 0.00853 -> 0.00842 (**+1.23%**), better on 42/56 (75%), worst -1.1%; deep cold +1.8% (10/11).
+- val: 0.00908 -> 0.00903 (+0.65%), better on 42/56 (75%), worst -1.4%; mild +0.02% (7/16).
+- Gate: misses ">= 80% better" (75%) but passes "never worse than 10%" by a wide margin; gain is small and
+  positive on both splits. Decision: ship it (`python -m submission.build --params results/m4_checks/params/vertex_g20_mean.json`).
+
+Public notebooks checked (Nov 28): "Hot Storage340 Nov14" is byte-identical to `reference.py`
+(`WideHotStorageReservePolicy`, LB 0.01000). "Apex Sovereign V8" (`sbx/controller/apex.py`, torch-free port) adds
+climate-dependent tank discharge floors, an 88%-valve recharge override, night pump-off and a finer recirculation
+grid on top of Wide; claims "0.00770", unverified. Full episodes, 30 shipped scenarios (`results/m4_public`):
+cold-weighted 0.00998 vs Wide 0.01018 and our base `SmoothRefinedRecoveryPolicy` 0.00994 (**−0.5% vs our base**,
+better on 1/30). Its whole gain over Wide is comfort; electricity and gas are unchanged (pump-off saves nothing).
+Nothing to adopt.
+
+**Public leaderboard (2026-11-29): tuned build (gen-20 mean, `7b54ffc`) 0.00977, about rank 170** (first submission
+0.01000; best public notebook 0.00982). Predicted ~0.0097 from the +1.2% test gain over the 0.00982 base.
+
+## Research: closing the gap (Nov 28)
+
+Public leaderboard (Nov 28): #1 0.00866, #20 0.00900, ours 0.01000. The top 20 sit within 4%, so a ~13% gain is
+needed for first place, ~10% for the top 20.
+
+Where the score goes (`python -m sbx.energy`, 30 shipped scenarios, 7 d, defaults, cold-weighted):
+- Boiler gas **92%** (deep cold 95%); fans ~5%; pumps ~1%; comfort ~2%. By hour: 05–08 ≈ 29%, 08–13 ≈ 22%,
+  13–19 ≈ 18%; nights and weekends ≈ 0 (the plant is off).
+- About 40% of gas heats ventilation air (fairbanks_8; 50% in daytime). It is forced: the simulator caps
+  recirculation at 0.7, VAV discharge at 308.15 K, dampers at ≥ 0.1, static pressure at ≥ 200 Pa. The controller
+  already runs at the forced airflow floor (1.74 m3/s observed vs 1.9 m3/s floor), and at the discharge cap the
+  ventilation-to-heat ratio does not depend on airflow. So heat delivery is near its physics floor;
+  `MAX_DISCHARGE_K` > 308.15 and `MAX_RECIRCULATION` > 0.7 in the tuner do nothing physical.
+- Reward: comfort shortfall is linear at 20% per K outside the band, weighted by each zone's occupancy share, so one
+  early arrival in a cold zone weighs as much as a full building. Trading comfort for gas does not pay.
+- Tank standing loss ≈ 0.4–0.7 kW (≈ 2% of deep-cold gas): not a lever.
+
+Per-zone occupancy (`sbx/oracle_occupancy.py`): occupants arrive with p = 1/36 per step from 06:00 (mean 09:00,
+~9% never arrive) and leave with p = 1/36 from 13:00 (all gone by 19:00), never returning the same day; each adds
+70 W to its own zone. The controller only sees the total. Oracle (true per-zone occupancy, one step late):
+- afternoon setback of zones whose occupants have all left: **+3.7%** cold-weighted (deep cold +2.8%,
+  others +5.3%), better on **30/30**;
+- also lowering not-yet-occupied zones by 1 K in the morning: +2.6% (worse: early arrivals into cold zones).
+- So a departure detector (total-occupancy drops matched to the zone whose 70 W disappears) is worth up to ~3.7%.
+- **Detector is a dead end.** A best-effort Bayesian tracker on the logged rollouts (`sbx/occupancy_log.py`; count
+  drops 2 steps late, event-locked heat/temperature score) reaches held-out AUC 0.77, 79% precision / 33% recall at
+  belief > 0.5. A noisy oracle (each departure flags the right zone with probability `accuracy`, else a random zone)
+  scores **−66% at accuracy 0.6 and −120% at 0.3**, worse on 30/30: setting back one still-occupied zone costs far
+  more comfort than correct setbacks save (one occupant weighs as much as a full building). Break-even needs
+  near-perfect detection, so this is not pursued.
+
+Corrected device split (cooling sign fixed): cold-weighted fans 5%, **cooling 25%**, gas 68%; outside deep cold
+cooling is **69%** of the score. Cooling COP is 3.5 and supply air can go down to 285 K.
+
+Night flush (`flush_*` parameters in `TunablePolicy`: 100% outside air, coil off, 200 Pa, before workday starts):
+`flush_window_hours=10` is neutral overall (+0.02%; fairbanks_5 summer +8.5%, phoenix_1 −2.4%), and the aggressive
+variant (12 h, ΔT ≥ 1.3 K, stop 2 K below the comfort high limit) is −1.1% (atlanta_2 −19.8%: it overcools and then
+reheats). Warm-climate nights are often warmer than the building (Phoenix summer 28–32 °C). Situational: left to the
+tuner, not a structural gain. The generator always builds gas boilers (no heat pumps).
+
 ### M5 — Oracle study, optional (Dec 8 – Dec 15, in parallel with M4)
 
 1. Port the bit-exact environment branching (env copy that shares the SuperLU factorization, plus global RNG
@@ -265,6 +322,79 @@ the suite).
    - **Aggressive:** the best cold-weighted score.
 
 ---
+
+fairbanks_1 (Nov 28; 0.039, ~3x the other deep-cold scenarios): no failure mode. It is the coldest weather
+(mean −21 °C, −31 to −35 °C on the logged days); gas per K of indoor-outdoor difference matches the other deep-cold
+scenarios. Daytime step log: all 4 AHUs run at recirculation 0.7, mixed air ≈ 5 °C, so the supply air removes
+160–400 kW from the zones (all of it ventilation load) and VAV reheat adds 280–770 kW; at the 308 K discharge cap only
+~47% of reheat is net zone heat, near the physical optimum (flow ≈ envelope load / (cp·(35 − 21 K))). Nights: AHUs off,
+zones drift to 6–15 °C, ~0 gas; morning recovery (05–08 h, ~40% of gas) runs at a better ratio (~66%) because the
+return air is cold. The boiler bills burner heat (energy balance, no efficiency curve), so the tank setpoint sawtooth
+of the public notebooks cannot save gas here.
+
+Val/test outliers (Nov 28): scores relative to a weather-only fit cluster by building (1076 x1.96, 1019 x1.60,
+1004 x1.59, 1040 x1.47, 1026 x1.41) and the worst buildings mostly have the leakiest envelopes (exterior conductivity
+0.39–0.44 vs 0.15–0.25 for the best; 1040 is an exception at 0.23). Local 7-day term split (`results/m4_outliers`): gas
+91–95% of the score in cold weather, comfort 1–5%, same as normal buildings. Physics, not a robustness failure.
+
+test_large (Nov 29, kit-default building sizes, 2–3x larger; `results/m4_large`, 16 scenarios × 7 d): no
+crashes or sanitizer fixes; tuned vs default +0.46% mean. **Weak spot: large buildings in deep cold lose 10–19% of
+their score to comfort** (building_2006/fairbanks_0205 19%, 2000/fairbanks_1126 10%, 2007/fairbanks_1126 10%) vs 1–6%
+on the small tuning buildings, and these are the most expensive scenarios (0.045–0.070). Step log of
+2006/fairbanks_0205: 85% of the comfort loss is 06–09 h; at 06:00 median zone 17–19 °C (min 7–12 °C) with gas at
+~1.6 MW: the warm-up starts too late for the building's heating capacity. If the hidden leaderboard buildings use the
+generator's default sizes, this is likely part of the local/leaderboard ratio of 1.44.
+
+Adaptive optimum start (Nov 29, `ostart_*` in TunablePolicy, off by default): per-zone warm-up floor
+target − rate × hours_left / safety before a workday start; each zone's rate is re-estimated once per morning from
+its average rise since it first fell behind (update bounded to ×0.5..×2). Versions: start trigger with holding
+(−5..−8% large, −11..−15% small: kills the setback), per-step rate learning (rate collapses from start-up lag; small
+−1.3..−2.4%), per-morning learning (kept). On top of the gen-20 parameters, 7 d: rate 4 K/h, safety 1, margin 0.1 K
+gives large deep cold +3.3% / small −0.23%; **rate 6 K/h gives large deep cold +2.4% / small +0.19% cold-weighted
+(worse on 6/30, worst −0.8%)**, chosen as the safe variant (`results/m4_checks/params/osm6lean.json`). Fixed longer
+lead (lead4): large +2.9%.
+
+Wide check (Nov 30, Vertex, 7 d, osm6lean vs gen-20 mean, cold-weighted; `results/m4_large`, `results/m4_valtest7`):
+
+| Set | n | gen-20 → osm6lean | Gain | Better / worse | Worst |
+|---|---|---|---|---|---|
+| test | 56 | 0.00887 → 0.00875 | +1.32% | 12 / 18 | −0.88% |
+| val | 56 | 0.00905 → 0.00901 | +0.41% | 11 / 20 | −1.35% |
+| test_large (mean) | 56 | 0.01276 → 0.01265 | +0.83% | 9 / 4 | −0.27% |
+| shipped 30 | 30 | | +0.19% | | −0.8% |
+
+- By climate (val+test): deep cold +1.27% (12/12), cold +0.49%, mild −0.14%, hot unchanged. test_large deep cold
+  +1.97% (8/0; 2006/fairbanks_0205 +4.2%).
+- Mechanism: comfort loss −32%, gas +1.1% (val+test): the earlier per-zone warm-up costs gas but removes cold
+  arrivals. Best cases are deep-cold mornings (1027/fairbanks_0205 +8.0%, 1075/denver_0129 +4.0%).
+- Many small losses (37/112 val+test worse) but none beyond −1.35%. Same gate outcome as gen-20 (misses ≥ 80%
+  better, far inside the −10% worst case); positive on every held-out set. **Decision: ship osm6lean**
+  (`python -m submission.build --params results/m4_large/params/osm6lean.json`; inference SHA256 `439050e8…`).
+  Expected public gain ≈ +1% (≈ 0.0097), inside the ±0.0005 board noise.
+
+M5 oracle (Nov 29, `sbx/oracle/planner.py`, `results/m5_oracle/shift1h`): clairvoyant one-step improvement over
+TunablePolicy defaults. Every hour, branch the simulator bit-exactly (`sbx/oracle/branch.py`, verified identical
+rewards), try a building-wide band shift of −1/−0.5/0/+0.5/+1 K for one hour, score 6 h ahead, apply the best.
+8 scenarios × 7 d: **+0.97% overall** (+0.3% phoenix_5 … +2.3% fairbanks_7), shifts nonzero 2–16% of hours (slightly
+deeper night setback in deep cold, small nudges at 06–07 h). **Below the 5% gate: stop.** A learned supervisory
+layer of this kind has a ~1% ceiling, about what CMA-ES already delivered.
+
+Reward scoring (Nov 29): reward = −(0.6·comfort + 0.2·energy + 0.2·carbon) with energy = (elec $ + gas $) /
+(max elec $ + max gas $) at max rates 80 kW and 205 kW per AHU; the denominators move with the hourly electricity
+price/carbon and the monthly gas price, so in reward terms 1 W of gas costs 0.43–0.55× 1 W of electricity
+(lowest weekday 12–19 h, highest winter nights) and each fuel's marginal cost varies only ±3–4% over the day.
+The controller's constant `gas_cost_ratio` (0.30 default, tuned 0.41) is close; tariff/normalization timing is
+worth well under 1%.
+
+Cooling (Nov 28). Hot-climate scores are ~95% chiller electricity (phoenix_5: 0.0115 of 0.0122). Step logs of
+three hot scenarios: while cooling, recirculation is at the 0.7 cap and supply air at the 285 K floor, zones sit
+0.09 K under the comfort high limit, ventilation (30% outside air) is 13–25% of the chiller heat and the rest is zone
+load (equipment, occupants, envelope); no simultaneous reheat; 94–99% of cooling is during occupied hours. The
+myopic search is at the physical corner. The electricity tariff is on local time (16 c/kWh night, 18 from 06–12,
+20 from 12–19 on workdays; carbon 88–104 kg/MWh) and the controller ignores it, so tariff precooling was tested
+(lower the high limit by 1–2.5 K before 12–13 h, optionally 2–4 h before start; 7 d, 30 scenarios):
+**−0.9% (1 K) to −5% (2.5 K + night)**, electricity up in every variant: the extra envelope and ventilation load
+outweighs the 10–20% price difference. Cooling is not a lever either.
 
 ## Compute
 

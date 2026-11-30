@@ -1,0 +1,33 @@
+{
+  "params": {
+    "comfort_margin": 0.09526096869215836,
+    "precondition_hours": 0.9500440193501372,
+    "recovery_steps": 1.1600712781547633,
+    "forgetting_factor": 0.994758888636494,
+    "model_residual_gain": 0.11477343591121078,
+    "comfort_cost": 79123.32963693367,
+    "gas_cost_ratio": 0.4374337522019467,
+    "hot_water_target": 346.1348384048557,
+    "standby_minimum": 271.0660781904263,
+    "standby_maximum": 310.648693757567,
+    "response_scale": 1.100164458347823,
+    "disturbance_rate": 0.3907079675672316,
+    "EMPTY_CONFIRMATION_HOURS": 0.25,
+    "FIXED_MARGIN_FRACTION": 0.3845854710162098,
+    "MIN_HEATING_TARGET_K": 322.4794157625704,
+    "TARGET_HEADROOM_K": 1.474957405970522,
+    "COIL_CAPACITY_HEADROOM": 0.9083280372152029,
+    "MIN_PRESSURE": 203.05946957402034,
+    "MIN_DAMPER": 0.09893894740550649,
+    "MAX_RECIRCULATION": 0.78289835699866,
+    "MAX_DISCHARGE_K": 313.190990359618,
+    "GUARD_LIMIT_K": 0.20536730064187755,
+    "GUARD_GAIN": 0.964726493073965,
+    "early_lead_hours": 0.0,
+    "early_lead_cold_slope": 0.009394254920884625,
+    "early_lead_max_hours": 4.554723371059921,
+    "cold_ref_k": 278.2254404221052,
+    "standby_cold_slope": 0.10741009747940947,
+    "weekend_standby_offset": 0.0
+  }
+}

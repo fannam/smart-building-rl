@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1055/phoenix_0903",
+  "policy": "sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -15.657579436898232,
+  "mean_reward": -0.007766656466715392,
+  "score": 0.007766656466715392,
+  "mean_comfort": -1.6612843692226284e-05,
+  "mean_elec_cost": -0.006294273142597516,
+  "mean_gas_cost": 0.0,
+  "mean_elec_carbon": -0.0014557703594700582,
+  "mean_gas_carbon": 0.0,
+  "terms_residual_max": 3.726651376378953e-09,
+  "worst_step_reward": -0.17101947963237762,
+  "num_ahus": 6,
+  "num_zones": 46,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 13.469452181991073,
+    "policy_init": 1.6444645510055125,
+    "policy": 17.71478110991302,
+    "sim": 319.6930990878318,
+    "reward_terms": 28.011241365238675,
+    "wall": 380.5709199579869
+  }
+}

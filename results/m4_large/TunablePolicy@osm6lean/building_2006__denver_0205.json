@@ -1,0 +1,32 @@
+{
+  "scenario": "building_2006/denver_0205",
+  "policy": "sbx.controller.tunable:TunablePolicy@results/m4_large/params/osm6lean.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -13.67758461432095,
+  "mean_reward": -0.006784516177738566,
+  "score": 0.006784516177738566,
+  "mean_comfort": -9.82277718584544e-05,
+  "mean_elec_cost": -0.0006569515082644808,
+  "mean_gas_cost": -0.0015223243025263963,
+  "mean_elec_carbon": -0.00015823084247764088,
+  "mean_gas_carbon": -0.004348781658477266,
+  "terms_residual_max": 7.621179909378384e-09,
+  "worst_step_reward": -0.1291728913784027,
+  "num_ahus": 6,
+  "num_zones": 53,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 38.3231503549905,
+    "policy_init": 3.7983940659905784,
+    "policy": 19.932246208874858,
+    "sim": 986.8165500415198,
+    "reward_terms": 54.612384743537405,
+    "wall": 1103.5327730209974
+  }
+}

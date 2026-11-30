@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1035/denver_0827",
+  "policy": "sbx.controller.tunable:TunablePolicy@results/m4_checks/params/vertex_g20_mean.json",
+  "max_steps": 8640,
+  "steps": 8640,
+  "terminated_naturally": false,
+  "total_reward": -21.175854333767347,
+  "mean_reward": -0.0024509090664082576,
+  "score": 0.0024509090664082576,
+  "mean_comfort": -2.4541215408523217e-05,
+  "mean_elec_cost": -0.0019229082134592742,
+  "mean_gas_cost": -1.2687827766620425e-05,
+  "mean_elec_carbon": -0.000450571699305206,
+  "mean_gas_carbon": -4.020007771877575e-05,
+  "terms_residual_max": 1.433346018264725e-09,
+  "worst_step_reward": -0.027696043252944946,
+  "num_ahus": 7,
+  "num_zones": 65,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 15.72411298500083,
+    "policy_init": 1.571059478999814,
+    "policy": 91.11807003396098,
+    "sim": 1397.4615267305198,
+    "reward_terms": 145.2690832814842,
+    "wall": 1651.239249406004
+  }
+}

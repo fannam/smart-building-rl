@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1020/minneapolis_0430",
+  "policy": "sbx.controller.tunable:TunablePolicy@results/m4_checks/params/vertex_g20_mean.json",
+  "max_steps": 8640,
+  "steps": 8640,
+  "terminated_naturally": false,
+  "total_reward": -10.279643831421708,
+  "mean_reward": -0.0011897735915997348,
+  "score": 0.0011897735915997348,
+  "mean_comfort": -4.625352778420699e-05,
+  "mean_elec_cost": -0.0005280929990840727,
+  "mean_gas_cost": -0.00011298428817627664,
+  "mean_elec_carbon": -0.0001221477248292993,
+  "mean_gas_carbon": -0.0003802950359964888,
+  "terms_residual_max": 3.269934559235743e-09,
+  "worst_step_reward": -0.07278002798557281,
+  "num_ahus": 7,
+  "num_zones": 45,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 12.818261690990767,
+    "policy_init": 1.3501871170010418,
+    "policy": 91.53106805424613,
+    "sim": 1184.6309694299562,
+    "reward_terms": 112.23679851759516,
+    "wall": 1402.6356841959932
+  }
+}

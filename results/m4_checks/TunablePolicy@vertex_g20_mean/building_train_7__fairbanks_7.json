@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_7/fairbanks_7",
+  "policy": "sbx.controller.tunable:TunablePolicy@results/m4_checks/params/vertex_g20_mean.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -9.815804288038635,
+  "mean_reward": -0.004868950539701704,
+  "score": 0.004868950539701704,
+  "mean_comfort": -0.00010229832506675498,
+  "mean_elec_cost": -0.00021572380898183803,
+  "mean_gas_cost": -0.0010508748662191457,
+  "mean_elec_carbon": -4.976481718658112e-05,
+  "mean_gas_carbon": -0.003450288640129583,
+  "terms_residual_max": 3.887412829139958e-09,
+  "worst_step_reward": -0.07559975236654282,
+  "num_ahus": 4,
+  "num_zones": 36,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 2.240651247999949,
+    "policy_init": 0.1977901520000387,
+    "policy": 4.530818839997778,
+    "sim": 57.398380399000985,
+    "reward_terms": 4.804932468002562,
+    "wall": 69.180193906
+  }
+}

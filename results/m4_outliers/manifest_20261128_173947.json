@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "/home/namph32/Documents/workspace/smart-building-rl/sbx/evaluate.py",
+    "--policies",
+    "sbx.controller.tunable:TunablePolicy@results/m3_probe/params/default.json",
+    "--split",
+    "val",
+    "test",
+    "--scenarios",
+    "building_1076/denver_0319",
+    "building_1076/fairbanks_1015",
+    "building_1026/denver_0312",
+    "building_1004/minneapolis_0312",
+    "building_1019/minneapolis_0129",
+    "building_1076/atlanta_1015",
+    "building_1063/*fairbanks*",
+    "building_1005/minneapolis_1126",
+    "--steps",
+    "2016",
+    "--workers",
+    "12",
+    "--run",
+    "m4_outliers"
+  ],
+  "repo_sha": "18b6ff36bc3c5b39549d46b1c4a83aad0fee8ccd",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": null,
+  "splits": [
+    "val",
+    "test"
+  ],
+  "scenarios": [
+    "building_1026/denver_0312",
+    "building_1063/fairbanks_1119",
+    "building_1004/minneapolis_0312",
+    "building_1019/minneapolis_0129",
+    "building_1076/atlanta_1015",
+    "building_1076/denver_0319",
+    "building_1005/minneapolis_1126",
+    "building_1076/fairbanks_1015"
+  ],
+  "policies": [
+    "sbx.controller.tunable:TunablePolicy@results/m3_probe/params/default.json"
+  ],
+  "max_steps": 2016,
+  "workers": 12,
+  "started": "2026-11-28T17:39:47"
+}

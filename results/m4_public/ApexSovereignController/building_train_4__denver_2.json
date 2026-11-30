@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_4/denver_2",
+  "policy": "sbx.controller.apex:ApexSovereignController",
+  "max_steps": null,
+  "steps": 8641,
+  "terminated_naturally": true,
+  "total_reward": -40.51408759871265,
+  "mean_reward": -0.0046885878484796495,
+  "score": 0.0046885878484796495,
+  "mean_comfort": -6.58612011854367e-05,
+  "mean_elec_cost": -0.0002546774931720067,
+  "mean_gas_cost": -0.0010761555457013039,
+  "mean_elec_carbon": -6.038525471947746e-05,
+  "mean_gas_carbon": -0.0032315082972621412,
+  "terms_residual_max": 1.1126369936498293e-08,
+  "worst_step_reward": -0.16658873856067657,
+  "num_ahus": 6,
+  "num_zones": 54,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 10.509221200001775,
+    "policy_init": 0.8443644910003059,
+    "policy": 59.990533909003716,
+    "sim": 1019.6158095351675,
+    "reward_terms": 87.35581340791032,
+    "wall": 1178.364480973003
+  }
+}

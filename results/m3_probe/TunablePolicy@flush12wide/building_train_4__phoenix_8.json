@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_4/phoenix_8",
+  "policy": "sbx.controller.tunable:TunablePolicy@results/m3_probe/params/flush12wide.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -2.7643468318419764,
+  "mean_reward": -0.001371203785635901,
+  "score": 0.001371203785635901,
+  "mean_comfort": -2.480645485725935e-05,
+  "mean_elec_cost": -0.0009376136760595783,
+  "mean_gas_cost": -4.73485772596289e-05,
+  "mean_elec_carbon": -0.00022375161153734442,
+  "mean_gas_carbon": -0.00013768344358901867,
+  "terms_residual_max": 8.729272044788461e-10,
+  "worst_step_reward": -0.02563926950097084,
+  "num_ahus": 6,
+  "num_zones": 54,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 4.726147628000035,
+    "policy_init": 0.4595145759994921,
+    "policy": 5.988953491014399,
+    "sim": 132.98971333298323,
+    "reward_terms": 9.8822500790111,
+    "wall": 154.05920051799967
+  }
+}

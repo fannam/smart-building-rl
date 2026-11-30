@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1075/atlanta_0312",
+  "policy": "sbx.controller.tunable:TunablePolicy@results/m4_checks/params/vertex_g20_mean.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -10.348932127286389,
+  "mean_reward": -0.005133398872661899,
+  "score": 0.005133398872661899,
+  "mean_comfort": -0.00010223489237208988,
+  "mean_elec_cost": -0.00020140900346279686,
+  "mean_gas_cost": -0.001178502440737562,
+  "mean_elec_carbon": -4.7877479399759726e-05,
+  "mean_gas_carbon": -0.003603374980734728,
+  "terms_residual_max": 2.8558206632833816e-09,
+  "worst_step_reward": -0.07928133010864258,
+  "num_ahus": 6,
+  "num_zones": 53,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 11.94231007801136,
+    "policy_init": 1.1394174879969796,
+    "policy": 19.196648242213996,
+    "sim": 225.09512745602115,
+    "reward_terms": 24.344395702020847,
+    "wall": 281.78249764100474
+  }
+}

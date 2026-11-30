@@ -1,0 +1,482 @@
+[
+ {
+  "scenario": "building_train_1/atlanta_2",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.004098156431858851,
+  "comfort_regret": 0.005697403950262375
+ },
+ {
+  "scenario": "building_train_1/denver_7",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.004459270484995426,
+  "comfort_regret": 0.005471349490632981
+ },
+ {
+  "scenario": "building_train_1/fairbanks_1",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.06438139308761132,
+  "comfort_regret": 0.04337823513664758
+ },
+ {
+  "scenario": "building_train_1/phoenix_5",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.02639262201808465,
+  "comfort_regret": 0.02477356697527612
+ },
+ {
+  "scenario": "building_train_1/singapore_8",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.016582263641642687,
+  "comfort_regret": 0.01693612365017583
+ },
+ {
+  "scenario": "building_train_2/atlanta_3",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.00798448896751411,
+  "comfort_regret": 0.010172267983394604
+ },
+ {
+  "scenario": "building_train_2/denver_8",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.008654997785462968,
+  "comfort_regret": 0.007143271212333856
+ },
+ {
+  "scenario": "building_train_2/fairbanks_2",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.026333190144273863,
+  "comfort_regret": 0.02190511885569755
+ },
+ {
+  "scenario": "building_train_2/phoenix_6",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.018172560640110417,
+  "comfort_regret": 0.017995990122552662
+ },
+ {
+  "scenario": "building_train_2/singapore_1",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.011660214703812333,
+  "comfort_regret": 0.012567992470939898
+ },
+ {
+  "scenario": "building_train_4/atlanta_5",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.021426857197487454,
+  "comfort_regret": 0.02696307355459602
+ },
+ {
+  "scenario": "building_train_4/denver_2",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.00789046915403762,
+  "comfort_regret": 0.00839560101349896
+ },
+ {
+  "scenario": "building_train_4/fairbanks_4",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.007161701599024748,
+  "comfort_regret": 0.010266675930599678
+ },
+ {
+  "scenario": "building_train_4/phoenix_8",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.010094847593184872,
+  "comfort_regret": 0.015153534330733145
+ },
+ {
+  "scenario": "building_train_4/singapore_3",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.0227783892366879,
+  "comfort_regret": 0.02763722718863843
+ },
+ {
+  "scenario": "building_train_5/atlanta_6",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.011522414171979887,
+  "comfort_regret": 0.011962934735993856
+ },
+ {
+  "scenario": "building_train_5/denver_3",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.0060181880088268575,
+  "comfort_regret": 0.004873291480029266
+ },
+ {
+  "scenario": "building_train_5/fairbanks_5",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.004404262194444051,
+  "comfort_regret": 0.0051377948046601365
+ },
+ {
+  "scenario": "building_train_5/phoenix_1",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.002471721698102989,
+  "comfort_regret": 0.0020339708135839853
+ },
+ {
+  "scenario": "building_train_5/singapore_4",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.012439951129578283,
+  "comfort_regret": 0.012594377191283083
+ },
+ {
+  "scenario": "building_train_7/atlanta_8",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.010368344426138171,
+  "comfort_regret": 0.009908928570283729
+ },
+ {
+  "scenario": "building_train_7/denver_5",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.013268219584403149,
+  "comfort_regret": 0.019093467782323074
+ },
+ {
+  "scenario": "building_train_7/fairbanks_7",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.013779283456895226,
+  "comfort_regret": 0.015582580223111105
+ },
+ {
+  "scenario": "building_train_7/phoenix_3",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.023336821241649715,
+  "comfort_regret": 0.03247755458681511
+ },
+ {
+  "scenario": "building_train_7/singapore_6",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.01872195659026537,
+  "comfort_regret": 0.02375301787463923
+ },
+ {
+  "scenario": "building_train_8/atlanta_1",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.005312574874295255,
+  "comfort_regret": 0.005622267059091235
+ },
+ {
+  "scenario": "building_train_8/denver_6",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.015053197370348027,
+  "comfort_regret": 0.01959213748168784
+ },
+ {
+  "scenario": "building_train_8/fairbanks_8",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.029124595184796254,
+  "comfort_regret": 0.02573952642853219
+ },
+ {
+  "scenario": "building_train_8/phoenix_4",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.025026578899527637,
+  "comfort_regret": 0.027969219312187724
+ },
+ {
+  "scenario": "building_train_8/singapore_7",
+  "mode": "noisy",
+  "accuracy": 0.3,
+  "steps": 2016,
+  "score": 0.01673937981416072,
+  "comfort_regret": 0.01911031866396037
+ },
+ {
+  "scenario": "building_train_1/atlanta_2",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.002728751759818012,
+  "comfort_regret": 0.0034085406394658837
+ },
+ {
+  "scenario": "building_train_1/denver_7",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.0028737145147001036,
+  "comfort_regret": 0.0028454113107531363
+ },
+ {
+  "scenario": "building_train_1/fairbanks_1",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.05824860273527058,
+  "comfort_regret": 0.03308559089679738
+ },
+ {
+  "scenario": "building_train_1/phoenix_5",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.021100265084521473,
+  "comfort_regret": 0.01588508360119175
+ },
+ {
+  "scenario": "building_train_1/singapore_8",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.012795359317344322,
+  "comfort_regret": 0.010601643394432174
+ },
+ {
+  "scenario": "building_train_2/atlanta_3",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.005091570911396221,
+  "comfort_regret": 0.00533863894114477
+ },
+ {
+  "scenario": "building_train_2/denver_8",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.006602146569176757,
+  "comfort_regret": 0.0037087258859783683
+ },
+ {
+  "scenario": "building_train_2/fairbanks_2",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.020507607483344664,
+  "comfort_regret": 0.012121334519235718
+ },
+ {
+  "scenario": "building_train_2/phoenix_6",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.012741294806211218,
+  "comfort_regret": 0.008855173156818965
+ },
+ {
+  "scenario": "building_train_2/singapore_1",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.008008963799915768,
+  "comfort_regret": 0.0064499378301233
+ },
+ {
+  "scenario": "building_train_4/atlanta_5",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.01368324564608638,
+  "comfort_regret": 0.013980728260678334
+ },
+ {
+  "scenario": "building_train_4/denver_2",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.006127206534388495,
+  "comfort_regret": 0.005413114235692894
+ },
+ {
+  "scenario": "building_train_4/fairbanks_4",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.004363036117977586,
+  "comfort_regret": 0.005583689974546615
+ },
+ {
+  "scenario": "building_train_4/phoenix_8",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.005839424422259663,
+  "comfort_regret": 0.008026144368035682
+ },
+ {
+  "scenario": "building_train_4/singapore_3",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.01480754921823742,
+  "comfort_regret": 0.014277457904556614
+ },
+ {
+  "scenario": "building_train_5/atlanta_6",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.00894892543919201,
+  "comfort_regret": 0.00766248317453506
+ },
+ {
+  "scenario": "building_train_5/denver_3",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.005605414036245921,
+  "comfort_regret": 0.004226389048638349
+ },
+ {
+  "scenario": "building_train_5/fairbanks_5",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.003796417069598387,
+  "comfort_regret": 0.0041217892720412114
+ },
+ {
+  "scenario": "building_train_5/phoenix_1",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.0027240614676270884,
+  "comfort_regret": 0.0024757777524158863
+ },
+ {
+  "scenario": "building_train_5/singapore_4",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.00941574235970158,
+  "comfort_regret": 0.0075342962350601755
+ },
+ {
+  "scenario": "building_train_7/atlanta_8",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.007248157154331167,
+  "comfort_regret": 0.004716155255566592
+ },
+ {
+  "scenario": "building_train_7/denver_5",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.006827961147553738,
+  "comfort_regret": 0.00831126276794759
+ },
+ {
+  "scenario": "building_train_7/fairbanks_7",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.00809280516929022,
+  "comfort_regret": 0.0060969140891691115
+ },
+ {
+  "scenario": "building_train_7/phoenix_3",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.013088627960863209,
+  "comfort_regret": 0.015351339376320224
+ },
+ {
+  "scenario": "building_train_7/singapore_6",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.010914228365378684,
+  "comfort_regret": 0.010699246739348054
+ },
+ {
+  "scenario": "building_train_8/atlanta_1",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.004003943571101373,
+  "comfort_regret": 0.003425812729178895
+ },
+ {
+  "scenario": "building_train_8/denver_6",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.008997524825154249,
+  "comfort_regret": 0.009406105257293273
+ },
+ {
+  "scenario": "building_train_8/fairbanks_8",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.02131556610267205,
+  "comfort_regret": 0.012688175286659735
+ },
+ {
+  "scenario": "building_train_8/phoenix_4",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.01602485490416762,
+  "comfort_regret": 0.01285303534274633
+ },
+ {
+  "scenario": "building_train_8/singapore_7",
+  "mode": "noisy",
+  "accuracy": 0.6,
+  "steps": 2016,
+  "score": 0.010802944167932895,
+  "comfort_regret": 0.009148333969725012
+ }
+]

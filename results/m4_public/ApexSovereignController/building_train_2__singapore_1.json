@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_2/singapore_1",
+  "policy": "sbx.controller.apex:ApexSovereignController",
+  "max_steps": null,
+  "steps": 8641,
+  "terminated_naturally": true,
+  "total_reward": -40.600003675049265,
+  "mean_reward": -0.004698530688004776,
+  "score": 0.004698530688004776,
+  "mean_comfort": -6.204201142746425e-05,
+  "mean_elec_cost": -0.0037312078858835122,
+  "mean_gas_cost": -8.385047003320151e-07,
+  "mean_elec_carbon": -0.0009020757761464289,
+  "mean_gas_carbon": -2.366445293030393e-06,
+  "terms_residual_max": 8.871191281567548e-09,
+  "worst_step_reward": -0.2046644240617752,
+  "num_ahus": 9,
+  "num_zones": 85,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 13.959672073997353,
+    "policy_init": 1.4775075819998165,
+    "policy": 79.51696826308398,
+    "sim": 1523.489242069918,
+    "reward_terms": 136.59062945072583,
+    "wall": 1755.1341877009982
+  }
+}
