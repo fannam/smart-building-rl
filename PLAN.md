@@ -352,7 +352,25 @@ its average rise since it first fell behind (update bounded to ×0.5..×2). Vers
 −1.3..−2.4%), per-morning learning (kept). On top of the gen-20 parameters, 7 d: rate 4 K/h, safety 1, margin 0.1 K
 gives large deep cold +3.3% / small −0.23%; **rate 6 K/h gives large deep cold +2.4% / small +0.19% cold-weighted
 (worse on 6/30, worst −0.8%)**, chosen as the safe variant (`results/m4_checks/params/osm6lean.json`). Fixed longer
-lead (lead4): large +2.9%. Wide check running: all 56 test_large and 112 val/test, 7 d.
+lead (lead4): large +2.9%.
+
+Wide check (Nov 30, Vertex, 7 d, osm6lean vs gen-20 mean, cold-weighted; `results/m4_large`, `results/m4_valtest7`):
+
+| Set | n | gen-20 → osm6lean | Gain | Better / worse | Worst |
+|---|---|---|---|---|---|
+| test | 56 | 0.00887 → 0.00875 | +1.32% | 12 / 18 | −0.88% |
+| val | 56 | 0.00905 → 0.00901 | +0.41% | 11 / 20 | −1.35% |
+| test_large (mean) | 56 | 0.01276 → 0.01265 | +0.83% | 9 / 4 | −0.27% |
+| shipped 30 | 30 | | +0.19% | | −0.8% |
+
+- By climate (val+test): deep cold +1.27% (12/12), cold +0.49%, mild −0.14%, hot unchanged. test_large deep cold
+  +1.97% (8/0; 2006/fairbanks_0205 +4.2%).
+- Mechanism: comfort loss −32%, gas +1.1% (val+test): the earlier per-zone warm-up costs gas but removes cold
+  arrivals. Best cases are deep-cold mornings (1027/fairbanks_0205 +8.0%, 1075/denver_0129 +4.0%).
+- Many small losses (37/112 val+test worse) but none beyond −1.35%. Same gate outcome as gen-20 (misses ≥ 80%
+  better, far inside the −10% worst case); positive on every held-out set. **Decision: ship osm6lean**
+  (`python -m submission.build --params results/m4_large/params/osm6lean.json`; inference SHA256 `439050e8…`).
+  Expected public gain ≈ +1% (≈ 0.0097), inside the ±0.0005 board noise.
 
 M5 oracle (Nov 29, `sbx/oracle/planner.py`, `results/m5_oracle/shift1h`): clairvoyant one-step improvement over
 TunablePolicy defaults. Every hour, branch the simulator bit-exactly (`sbx/oracle/branch.py`, verified identical

@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1075/denver_0129",
+  "policy": "sbx.controller.tunable:TunablePolicy@results/m3_probe/params/default.json",
+  "max_steps": 8640,
+  "steps": 8640,
+  "terminated_naturally": false,
+  "total_reward": -89.7009752982267,
+  "mean_reward": -0.010382057326183644,
+  "score": 0.010382057326183644,
+  "mean_comfort": -0.0003463370930190845,
+  "mean_elec_cost": -0.0003506863504868265,
+  "mean_gas_cost": -0.0024914137099075737,
+  "mean_elec_carbon": -8.442883971370047e-05,
+  "mean_gas_carbon": -0.007109191198371526,
+  "terms_residual_max": 1.8533721557467686e-08,
+  "worst_step_reward": -0.4469990134239197,
+  "num_ahus": 6,
+  "num_zones": 53,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 21.323634868997033,
+    "policy_init": 1.4595444529986707,
+    "policy": 114.21837641448656,
+    "sim": 1336.2917748146574,
+    "reward_terms": 149.35442965051334,
+    "wall": 1622.8079600859928
+  }
+}

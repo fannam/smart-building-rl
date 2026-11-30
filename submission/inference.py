@@ -2235,6 +2235,14 @@ PARAMS: dict[str, Spec] = dict([
     ("flush_min_delta_k", Spec(2.0, 0.5, 8.0, "new", doc="K, group zone mean minus outside air needed to flush")),
     ("flush_target_offset_k", Spec(1.0, 0.0, 4.0, "new", doc="K below the comfort high limit where flushing stops")),
     ("flush_damper", Spec(1.0, 0.1, 1.0, "new", doc="VAV damper fraction while flushing")),
+    # Adaptive per-zone optimum start (off unless ostart_rate > 0, see TunablePolicy._optimum_start): each zone
+    # starts heating when (comfort low + margin - T) / rate * safety reaches the hours left before a workday start;
+    # its warm-up rate (K/h) is learned from previous mornings.
+    ("ostart_rate", Spec(0.0, 0.0, 8.0, "new", doc="K/h initial zone warm-up rate; 0 = optimum start off")),
+    ("ostart_safety", Spec(1.3, 1.0, 3.0, "new", doc="multiplier on the hours a zone needs")),
+    ("ostart_max_hours", Spec(8.0, 2.0, 12.0, "new", doc="earliest optimum start, h before the workday start")),
+    ("ostart_learn", Spec(0.5, 0.0, 1.0, "new", doc="weight of each morning's measured warm-up rate")),
+    ("ostart_margin_k", Spec(0.3, -1.0, 1.0, "new", doc="K above (below if < 0) the comfort low limit to reach by the start")),
 ])
 
 DEFAULTS = {k: s.default for k, s in PARAMS.items()}
@@ -2356,10 +2364,10 @@ class TunablePolicy(BASE):
         p = self.params
         now = bool(obs[self.comfort_now_index] > 0.5) if self.comfort_now_index is not None else mode
         soon = bool(obs[self.comfort_soon_index] > 0.5) if self.comfort_soon_index is not None else now
-        if now:
-            return low, high, mode
         hour = self._hour(obs)
         weekday = self._weekday(obs)
+        if now:
+            return low, high, mode
         outside = self._outside_now(obs)
         cold = max(0.0, p["cold_ref_k"] - outside) if np.isfinite(outside) else 0.0
         recovery = max(1.0, float(self.parameters["recovery_steps"]))
@@ -2388,7 +2396,48 @@ class TunablePolicy(BASE):
                 ramp = base + progress * (self.comfort_band[0] - base)
                 ramp_target = np.minimum(ramp, temperature + np.maximum((ramp - temperature) / recovery, 0.0))
                 low = np.maximum(low, np.minimum(ramp_target, high - 0.05))
+        if p["ostart_rate"] > 0.0:
+            low = self._optimum_start(low, high, temperature, hour, weekday)
         return low, high, mode
+
+    # -- adaptive optimum start ------------------------------------------------------------------------------------
+    def _optimum_start(self, low, high, temperature, hour, weekday):
+        """Per-zone warm-up floor: stay above target - rate * hours_left / safety before a workday start.
+
+        A zone ahead of the trajectory coasts (the setback holds); a zone that falls behind is heated. Each zone's
+        warm-up rate is re-estimated once per morning from its average rise since it first fell behind, with the
+        change bounded to a factor of 2, so controller and sensor lags at the start of heating cannot collapse it.
+        """
+        p = self.params
+        if getattr(self, "_os_rate", None) is None:
+            self._os_rate = np.full(self.n_zones, float(p["ostart_rate"]))
+            self._os_t0 = np.full(self.n_zones, np.nan)  # temperature when first behind this morning
+            self._os_h0 = np.zeros(self.n_zones)          # hours left at that moment
+            self._os_last = None
+        remaining = (self.start_hour - hour) % 24.0
+        start_day = weekday if hour < self.start_hour else (None if weekday is None else (weekday + 1) % 7)
+        active = 1e-6 < remaining <= p["ostart_max_hours"] and (start_day is None or start_day in WORKDAYS)
+        if not active:
+            if self._os_last is not None:  # the warm-up window just ended: learn from this morning
+                self._os_learn(self._os_last)
+                self._os_last = None
+            return low
+        self._os_last = temperature.copy()
+        target = self.comfort_band[0] + p["ostart_margin_k"]
+        floor = target - self._os_rate * remaining / p["ostart_safety"]
+        first = (floor - temperature > 0.3) & ~np.isfinite(self._os_t0)
+        self._os_t0 = np.where(first, temperature, self._os_t0)
+        self._os_h0 = np.where(first, remaining, self._os_h0)
+        return np.maximum(low, np.minimum(floor, high - 0.05))
+
+    def _os_learn(self, temperature):
+        a = self.params["ostart_learn"]
+        for i in np.flatnonzero(np.isfinite(self._os_t0)):
+            if self._os_h0[i] >= 0.5:
+                measured = (temperature[i] - self._os_t0[i]) / self._os_h0[i]
+                old = self._os_rate[i]
+                self._os_rate[i] = (1.0 - a) * old + a * float(np.clip(measured, 0.5 * old, 2.0 * old))
+        self._os_t0[:] = np.nan
 
 TUNED_PARAMS = {
     "COIL_CAPACITY_HEADROOM": 0.9433512020793446,
@@ -2413,6 +2462,9 @@ TUNED_PARAMS = {
     "gas_cost_ratio": 0.405817270410348,
     "hot_water_target": 347.67270575665094,
     "model_residual_gain": 0.08116812311923191,
+    "ostart_margin_k": 0.1,
+    "ostart_rate": 6.0,
+    "ostart_safety": 1.0,
     "precondition_hours": 1.0,
     "recovery_steps": 1.1249355522555065,
     "response_scale": 0.6804615932840707,

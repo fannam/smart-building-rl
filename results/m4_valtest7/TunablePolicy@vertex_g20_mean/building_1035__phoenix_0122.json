@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1035/phoenix_0122",
+  "policy": "sbx.controller.tunable:TunablePolicy@results/m4_checks/params/vertex_g20_mean.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -1.8973352574830642,
+  "mean_reward": -0.0009411385205769168,
+  "score": 0.0009411385205769168,
+  "mean_comfort": -6.694413183255887e-05,
+  "mean_elec_cost": -0.00039217987701214345,
+  "mean_gas_cost": -0.00010370440112084361,
+  "mean_elec_carbon": -9.825356849839518e-05,
+  "mean_gas_carbon": -0.0002800565301624816,
+  "terms_residual_max": 1.226933429854249e-09,
+  "worst_step_reward": -0.051896508783102036,
+  "num_ahus": 7,
+  "num_zones": 65,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 15.237185450998368,
+    "policy_init": 1.5547576590033714,
+    "policy": 21.975750219804468,
+    "sim": 322.9593385388871,
+    "reward_terms": 32.973630853317445,
+    "wall": 394.74586070500663
+  }
+}

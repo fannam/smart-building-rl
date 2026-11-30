@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1005/singapore_0604",
+  "policy": "sbx.controller.tunable:TunablePolicy@results/m3_probe/params/default.json",
+  "max_steps": 8640,
+  "steps": 8640,
+  "terminated_naturally": false,
+  "total_reward": -59.11006032215073,
+  "mean_reward": -0.006841442166915594,
+  "score": 0.006841442166915594,
+  "mean_comfort": -5.738999521106454e-05,
+  "mean_elec_cost": -0.005512924994860136,
+  "mean_gas_cost": -6.39411374586733e-07,
+  "mean_elec_carbon": -0.0012684505539908865,
+  "mean_gas_carbon": -2.0371090653163512e-06,
+  "terms_residual_max": 8.188042216472624e-09,
+  "worst_step_reward": -0.22438935935497284,
+  "num_ahus": 8,
+  "num_zones": 74,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 22.2444895029912,
+    "policy_init": 2.611866788007319,
+    "policy": 94.70611317919975,
+    "sim": 2111.0122489800997,
+    "reward_terms": 187.66971432256105,
+    "wall": 2418.328570505997
+  }
+}

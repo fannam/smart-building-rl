@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1004/minneapolis_0312",
+  "policy": "sbx.controller.tunable:TunablePolicy@results/m3_probe/params/default.json",
+  "max_steps": 8640,
+  "steps": 8640,
+  "terminated_naturally": false,
+  "total_reward": -94.89224011825354,
+  "mean_reward": -0.010982898161834901,
+  "score": 0.010982898161834901,
+  "mean_comfort": -0.00010559936247533676,
+  "mean_elec_cost": -0.0004054423504679089,
+  "mean_gas_cost": -0.0025529140971676514,
+  "mean_elec_carbon": -9.424770748657108e-05,
+  "mean_gas_carbon": -0.007824694463382308,
+  "terms_residual_max": 1.7113381267641614e-08,
+  "worst_step_reward": -0.3484596014022827,
+  "num_ahus": 8,
+  "num_zones": 74,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 43.46391141100321,
+    "policy_init": 3.8795712380087934,
+    "policy": 125.29134484136011,
+    "sim": 2743.135280209608,
+    "reward_terms": 234.44443041473278,
+    "wall": 3150.3226866399928
+  }
+}
