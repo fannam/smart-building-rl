@@ -5,7 +5,7 @@ import pytest
 import yaml
 
 from sbx import paths
-from sbx.scenarios import SUITE, weights
+from sbx.scenarios import SPLITS, STRIP_POOL, SUITE, weights
 
 
 def test_weights_give_deep_cold_its_share():
@@ -25,12 +25,12 @@ def test_suite_manifest_integrity():
     per_building = defaultdict(list)
     for s in m["scenarios"]:
         per_building[s["building"]].append(s)
-        expected = "test" if s["split"] == "test_large" else s["split"]
+        expected = STRIP_POOL.get(s["split"], s["split"])
         assert strip_split[s["weather"]] == expected, f"strip {s['weather']} crosses splits"
     splits = {b["name"]: b["split"] for b in m["buildings"]}
     for b, sc in per_building.items():
         assert len(sc) == 7 and len({s["weather"] for s in sc}) == 7
         assert {s["split"] for s in sc} == {splits[b]}
         assert sum(s["climate"] == "deep_cold" for s in sc) >= 1
-    assert {s: sum(v == s for v in splits.values()) for s in ("tune", "val", "test", "test_large")} == \
-        {"tune": 24, "val": 8, "test": 8, "test_large": 8}
+    assert {s: sum(v == s for v in splits.values()) for s in SPLITS} == \
+        {"tune": 24, "val": 8, "test": 8, "test_large": 8, "tune_large": 8}

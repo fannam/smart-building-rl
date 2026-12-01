@@ -63,7 +63,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--scenarios", nargs="*", default=None, help="glob patterns on 'building/weather' (default: all)")
     ap.add_argument("--scenario-root", type=Path, default=paths.TRAINING_SCENARIOS)
     ap.add_argument("--split", nargs="+", default=None,
-                    help="suite split(s) from manifests/suite.yaml (tune, val, test, test_large) instead of --scenario-root")
+                    help="suite split(s) from manifests/suite.yaml (tune, val, test, test_large, tune_large) instead of --scenario-root")
     ap.add_argument("--steps", type=int, default=paths.FULL_STEPS)
     ap.add_argument("--until-done", action="store_true", help="ignore --steps; run until the env terminates (gateway)")
     ap.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1))

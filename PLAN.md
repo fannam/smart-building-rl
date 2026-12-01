@@ -232,6 +232,12 @@ the suite).
 2. Every 5 generations, score the best candidate on **val** (full episodes). Stop or restart if the val score stops
    improving while the tune score keeps falling.
 3. **Round 2:** add the context parameters, warm-started from round 1.
+   **Setup (Dec 1):** round 1 never saw large buildings, where the remaining loss is (test_large, optimum start).
+   New `tune_large` split: 8 kit-default buildings (seeds 2100+) × tune strips, 56 scenarios (13 deep cold),
+   appended to the manifest (existing splits unchanged). `sbx.tune --split tune:6 tune_large:2` draws fixed counts
+   per split. Round 2 tunes all 38 parameters (incl. `ostart_*` and `flush_*`) from osm6lean, sigma 0.05;
+   selection on val/test/test_large as before. The tuner now aborts if the start parameters get the 1.0 crash
+   penalty (it used to optimize noise silently; seen locally with stale absolute paths in old scenario configs).
 4. **Robustness check** of the best candidate on the test split, by station and building size. **Gate:** it beats
    the M1 controller on at least 80% of test scenarios and never loses by more than 10%. If it fails, add a penalty
    on worst-case scenarios to the objective.
