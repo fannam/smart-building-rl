@@ -7,6 +7,16 @@ Final submission deadline 2027-01-15; accept the rules by 2027-01-03.
 Earlier work (learned dynamics model / latent MPC, phases 0–2C) is at commit `b984845` (the tag
 `archive/learned-model-phase2c` was never pushed).
 
+## Setup
+
+```bash
+uv venv --python 3.12 .venv
+VIRTUAL_ENV=.venv uv pip install -r requirements.txt   # pulls the starter kit at the pinned commit
+.venv/bin/python -m pytest -q                          # SBX_SLOW=1 adds the simulator tests
+```
+
+The kit's weather and building data are read from `starter-kit/` (a clone at the same commit, gitignored).
+
 ## Where we stand (2026-11-24)
 
 - The public leaderboard was reset. #1 is now ≈ **0.008**. Earlier top scores of ≈ 0.0045 came from a gas-billing

@@ -371,6 +371,9 @@ Wide check (Nov 30, Vertex, 7 d, osm6lean vs gen-20 mean, cold-weighted; `result
   better, far inside the −10% worst case); positive on every held-out set. **Decision: ship osm6lean**
   (`python -m submission.build --params results/m4_large/params/osm6lean.json`; inference SHA256 `439050e8…`).
   Expected public gain ≈ +1% (≈ 0.0097), inside the ±0.0005 board noise.
+  **Public leaderboard (2026-12-01): osm6lean build (`81ab079`) 0.00970** (gen-20 build 0.00977), as predicted.
+  Local check: `submission.inference:SafePolicy` and `TunablePolicy@osm6lean` give identical rewards over 576 steps
+  of building_train_1/fairbanks_1.
 
 M5 oracle (Nov 29, `sbx/oracle/planner.py`, `results/m5_oracle/shift1h`): clairvoyant one-step improvement over
 TunablePolicy defaults. Every hour, branch the simulator bit-exactly (`sbx/oracle/branch.py`, verified identical
