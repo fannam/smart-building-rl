@@ -1,7 +1,7 @@
 """CMA-ES tuning of TunablePolicy on windowed rollouts (PLAN.md, M4).
 
-Objective per generation: the mean score of the first `--days` days over `--scenarios` scenarios drawn from the
-tune split. Scenarios are drawn with the cold-weighted probabilities (sbx.scenarios.weights), so the plain mean over
+Objective per generation: the mean score of the first `--days` days over scenarios drawn from the tune split
+(or several splits with fixed counts, e.g. `--split tune:6 tune_large:2`). Scenarios are drawn with the cold-weighted probabilities (sbx.scenarios.weights), so the plain mean over
 the draw is an unbiased estimate of the cold-weighted objective. Every candidate of a generation sees the same
 draw (common random numbers): CMA-ES only uses ranks within a generation, so the draw-to-draw shift cancels.
 M2 showed 7-day windows rank controllers like full episodes (Spearman 0.964 on close controllers).
@@ -12,6 +12,7 @@ defaults (or `--init`). State is saved every generation, so re-running the same 
     python -m sbx.tune --run r1 --generations 20 --popsize 12 --scenarios 8 --workers 12
     python -m sbx.tune --run r1 ... --max-hours 7.5   # stop cleanly between generations; same command resumes
     python -m sbx.tune --run r1 --report          # generation table + best/mean parameters -> results/tune/r1/
+    python -m sbx.tune --run r3 --split tune:6 tune_large:2 --init params.json --sigma 0.05   # mixed draw
 """
 from __future__ import annotations
 
@@ -77,12 +78,22 @@ def draw_scenarios(rng: np.random.Generator, split: str, k: int) -> list[str]:
     return [str(scenario_dir(entries[i])) for i in sorted(pick)]
 
 
+def parse_splits(specs: list[str], default_k: int) -> list[tuple[str, int]]:
+    """['tune:6', 'tune_large:2'] -> [('tune', 6), ('tune_large', 2)]; a bare name draws `default_k`."""
+    out = []
+    for spec in specs:
+        name, _, k = spec.partition(":")
+        out.append((name, int(k) if k else default_k))
+    return out
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", required=True)
-    ap.add_argument("--split", default="tune")
+    ap.add_argument("--split", nargs="+", default=["tune"],
+                    help="split[:count] ... scenarios drawn per generation from each split (count default: --scenarios)")
     ap.add_argument("--days", type=int, default=7)
-    ap.add_argument("--scenarios", type=int, default=8, help="scenarios drawn per generation")
+    ap.add_argument("--scenarios", type=int, default=8, help="scenarios drawn per generation (per bare --split)")
     ap.add_argument("--popsize", type=int, default=12)
     ap.add_argument("--generations", type=int, default=20)
     ap.add_argument("--sigma", type=float, default=0.15, help="initial step size in normalized units")
@@ -119,6 +130,7 @@ def main(argv: list[str] | None = None) -> None:
         (out / "config.json").write_text(json.dumps({**vars(a), "init": str(a.init), "names": names,
                                                      "start": start}, indent=2))
     steps = a.days * STEPS_PER_DAY
+    splits = parse_splits(a.split, a.scenarios)
 
     started, last_gen = time.time(), 0.0
     with ProcessPoolExecutor(a.workers) as pool:
@@ -131,9 +143,13 @@ def main(argv: list[str] | None = None) -> None:
             xs = es.ask()
             # Also score the current mean and the start point on the same draw: tracks progress across generations.
             cands = [decode(x, names, start) for x in xs] + [decode(es.mean, names, start), dict(start)]
-            dirs = draw_scenarios(rng, a.split, a.scenarios)
+            dirs = [d for split, k in splits for d in draw_scenarios(rng, split, k)]
             futs = [[pool.submit(score_job, d, c, steps) for d in dirs] for c in cands]
             scores = np.array([[f.result() for f in row] for row in futs])
+            if (scores[-1] >= 1.0).any():  # the start point never crashes: the setup is broken, not the candidate
+                bad = [d for d, s in zip(dirs, scores[-1]) if s >= 1.0]
+                raise SystemExit(f"the start parameters failed on {bad}: check the scenario data (run "
+                                 "sbx.evaluate on one of them for the traceback); state not advanced")
             fit = scores.mean(axis=1)
             es.tell(xs, fit[: len(xs)].tolist())
             best = int(np.argmin(fit[: len(xs)]))

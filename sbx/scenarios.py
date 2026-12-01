@@ -8,7 +8,8 @@ Design (see PLAN.md, M2):
 - Buildings come from the kit's generator (geometry from the seed, materials stratified across the batch, the
   kit's sliver-zone check). Two size profiles: "shipped" fits the ranges of the six shipped buildings, which are
   smaller than the generator's current defaults; "kit_default" is those defaults (larger, 2-3x slower to simulate)
-  and is used only in the test_large split, as a robustness check.
+  and is used in the test_large split (robustness check) and the tune_large split (added for M4 round 2, so the
+  tuner sees large buildings; appended last, so the earlier splits' buildings and pairings are unchanged).
 - Weather: the hidden set uses strips that are not among the 48 shipped. Shipped strips are 30-day windows of
   the 2023 station CSVs starting Sundays at 06:00, and together they use each Sunday from Jan 1 to Nov 26 exactly
   once. Per station, the 40 unused Sundays become new strips, split by date (3 of every 5 to tune, 1 to val,
@@ -46,7 +47,10 @@ PROFILES = {
     "kit_default": None,  # smart_buildings.run_floor_generator.DEFAULT_RANGES
 }
 # (profile, split, number of buildings, first seed)
-BUILDING_PLAN = [("shipped", None, 40, 1000), ("kit_default", "test_large", 8, 2000)]
+BUILDING_PLAN = [("shipped", None, 40, 1000), ("kit_default", "test_large", 8, 2000),
+                 ("kit_default", "tune_large", 8, 2100)]
+SPLITS = ("tune", "val", "test", "test_large", "tune_large")
+STRIP_POOL = {"test_large": "test", "tune_large": "tune"}  # large-building splits reuse these splits' strips
 SHIPPED_SPLITS = ("tune", "tune", "tune", "val", "test")  # building i -> SHIPPED_SPLITS[i % 5]: 24 / 8 / 8
 STRIP_SPLITS = ("tune", "tune", "tune", "val", "test")    # same pattern over each station's unused Sundays
 
@@ -143,12 +147,12 @@ def build_manifest() -> dict:
              "convection_coefficient": s["convection_coefficient"], "start_timestamp": s["start"]},
             sort_keys=False))
 
-    # Pair: each building gets one strip per station from its split's strips (test_large uses test strips).
+    # Pair: each building gets one strip per station from its split's strips (STRIP_POOL for the large splits).
     rng = np.random.default_rng(2026)
     scenarios = []
-    for split in ("tune", "val", "test", "test_large"):
+    for split in SPLITS:
         bs = [b for b in buildings if b["split"] == split]
-        pool_split = "test" if split == "test_large" else split
+        pool_split = STRIP_POOL.get(split, split)
         for st in STATIONS:
             pool = [s for s in strips if s["station"] == st and s["split"] == pool_split]
             order = np.concatenate([rng.permutation(len(pool)) for _ in range(-(-len(bs) // len(pool)))])
@@ -245,7 +249,7 @@ def generate(splits: list[str] | None, workers: int) -> None:
 def summary() -> None:
     m = load_manifest()
     print(f"{len(m['buildings'])} buildings, {len(m['strips'])} new strips, {len(m['scenarios'])} scenarios")
-    for split in ("tune", "val", "test", "test_large"):
+    for split in SPLITS:
         sc = [s for s in m["scenarios"] if s["split"] == split]
         cls = {c: sum(s["climate"] == c for s in sc) for c in ("deep_cold", "cold", "mild", "hot")}
         nb = len({s["building"] for s in sc})

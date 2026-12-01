@@ -232,6 +232,12 @@ the suite).
 2. Every 5 generations, score the best candidate on **val** (full episodes). Stop or restart if the val score stops
    improving while the tune score keeps falling.
 3. **Round 2:** add the context parameters, warm-started from round 1.
+   **Setup (Dec 1):** round 1 never saw large buildings, where the remaining loss is (test_large, optimum start).
+   New `tune_large` split: 8 kit-default buildings (seeds 2100+) × tune strips, 56 scenarios (13 deep cold),
+   appended to the manifest (existing splits unchanged). `sbx.tune --split tune:6 tune_large:2` draws fixed counts
+   per split. Round 2 tunes all 38 parameters (incl. `ostart_*` and `flush_*`) from osm6lean, sigma 0.05;
+   selection on val/test/test_large as before. The tuner now aborts if the start parameters get the 1.0 crash
+   penalty (it used to optimize noise silently; seen locally with stale absolute paths in old scenario configs).
 4. **Robustness check** of the best candidate on the test split, by station and building size. **Gate:** it beats
    the M1 controller on at least 80% of test scenarios and never loses by more than 10%. If it fails, add a penalty
    on worst-case scenarios to the objective.
@@ -371,6 +377,9 @@ Wide check (Nov 30, Vertex, 7 d, osm6lean vs gen-20 mean, cold-weighted; `result
   better, far inside the −10% worst case); positive on every held-out set. **Decision: ship osm6lean**
   (`python -m submission.build --params results/m4_large/params/osm6lean.json`; inference SHA256 `439050e8…`).
   Expected public gain ≈ +1% (≈ 0.0097), inside the ±0.0005 board noise.
+  **Public leaderboard (2026-12-01): osm6lean build (`81ab079`) 0.00970** (gen-20 build 0.00977), as predicted.
+  Local check: `submission.inference:SafePolicy` and `TunablePolicy@osm6lean` give identical rewards over 576 steps
+  of building_train_1/fairbanks_1.
 
 M5 oracle (Nov 29, `sbx/oracle/planner.py`, `results/m5_oracle/shift1h`): clairvoyant one-step improvement over
 TunablePolicy defaults. Every hour, branch the simulator bit-exactly (`sbx/oracle/branch.py`, verified identical
