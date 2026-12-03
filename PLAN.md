@@ -259,6 +259,15 @@ the suite).
    - The cold-weighted gain is within noise and negative where the hidden set leans (deep cold). **Decision: do
      not ship r3.** Next check: osm6lean + only the four r3 `flush_*` values
      (`results/m4_r3/params/osm6lean_flush.json`), which should keep osm6lean's deep cold and add the flush gain.
+   **osm6lean_flush (Dec 3, Vertex, `results/m4_r3/vertex_flush.log`), cold-weighted vs osm6lean:** val 0.00901 →
+   0.00898 (**+0.30%**, 17 better / 3 worse, worst −1.19%), test 0.00875 → 0.00871 (**+0.42%**, 23 / 7, worst
+   −0.49%), test_large 0.01361 → 0.01352 (**+0.65%**, 26 / 6, worst −1.30% 2003/fairbanks_1015). By climate
+   (small / large): hot +1.3% / +1.3%, mild +0.8% / +2.1%, cold 0.0% / −0.1%, deep cold 0.0% / 0.0%. Flush only acts
+   on mild/hot nights, so deep cold is untouched; the gain matches r3_g20_mean's without its deep-cold loss.
+   **Decision: ship osm6lean_flush** (`python -m submission.build --params
+   results/m4_r3/params/osm6lean_flush.json`; inference SHA256 `dcedd530…`). Local check: `SafePolicy` and
+   `TunablePolicy@osm6lean_flush` give identical rewards over 576 steps of building_train_1/fairbanks_1 and
+   phoenix_5. Expected public change ≈ −0.3..−0.5% (≈ 0.0097 → 0.0096), inside board noise.
 4. **Robustness check** of the best candidate on the test split, by station and building size. **Gate:** it beats
    the M1 controller on at least 80% of test scenarios and never loses by more than 10%. If it fails, add a penalty
    on worst-case scenarios to the objective.
