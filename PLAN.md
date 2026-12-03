@@ -245,6 +245,20 @@ the suite).
    `hot_water_target` 345 → 355 (upper bound), `comfort_cost` 65k → 40k, `MAX_DISCHARGE_K` 311.6 (no physical
    effect, see the fairbanks_1 note). Validation: `results/m4_r3/params/r3_g20_mean.json` and `r3_g20_noflush.json`
    (same, flush off) on val/test/test_large, 7 d, against osm6lean's `m4_valtest7` / `m4_large` runs.
+   **r3 validation (Dec 3, Vertex, `results/m4_r3.log`; 336 jobs, no failures), cold-weighted vs osm6lean:**
+
+   | Set | n | r3_g20_mean | r3_g20_noflush | mean: better / worse, worst |
+   |---|---|---|---|---|
+   | val | 56 | 0.00901 → 0.00900 (+0.07%) | −0.23% | 35 / 15, −3.73% (1050/fairbanks_0827) |
+   | test | 56 | 0.00875 → 0.00873 (+0.16%) | −0.24% | 38 / 10, −3.36% (1027/fairbanks_0205) |
+   | test_large | 56 | 0.01361 → 0.01352 (+0.63%) | −0.01% | 47 / 5, −1.48% (2006/fairbanks_0205) |
+
+   - By climate (mean, plain sums): small/large mild +1.5% / +2.8%, hot +1.2% / +1.6%, cold +0.6% / +0.8%,
+     **deep cold −0.5% / −0.5%** (17 better / 16 worse). Without flush, mild/hot drop to ≈ 0..+0.8% and deep cold
+     is unchanged: the night flush gives the mild/hot gain, the other parameter moves cost deep cold 0.5%.
+   - The cold-weighted gain is within noise and negative where the hidden set leans (deep cold). **Decision: do
+     not ship r3.** Next check: osm6lean + only the four r3 `flush_*` values
+     (`results/m4_r3/params/osm6lean_flush.json`), which should keep osm6lean's deep cold and add the flush gain.
 4. **Robustness check** of the best candidate on the test split, by station and building size. **Gate:** it beats
    the M1 controller on at least 80% of test scenarios and never loses by more than 10%. If it fails, add a penalty
    on worst-case scenarios to the objective.
