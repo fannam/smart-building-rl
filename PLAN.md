@@ -268,6 +268,7 @@ the suite).
    results/m4_r3/params/osm6lean_flush.json`; inference SHA256 `dcedd530…`). Local check: `SafePolicy` and
    `TunablePolicy@osm6lean_flush` give identical rewards over 576 steps of building_train_1/fairbanks_1 and
    phoenix_5. Expected public change ≈ −0.3..−0.5% (≈ 0.0097 → 0.0096), inside board noise.
+   **Public leaderboard (2026-12-03): osm6lean_flush build (`2e62c4b`) 0.0096, about rank 160; #1 0.00837 (gap 13%).**
 4. **Robustness check** of the best candidate on the test split, by station and building size. **Gate:** it beats
    the M1 controller on at least 80% of test scenarios and never loses by more than 10%. If it fails, add a penalty
    on worst-case scenarios to the objective.
