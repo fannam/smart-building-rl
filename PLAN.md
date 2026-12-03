@@ -427,6 +427,14 @@ tank loss + tank storage + coil heat, coil heat vs ventilation load m·(1−r)·
   inefficiency there. Remaining levers: the overheated tail of zones, and pre-occupancy recovery / setback depth
   (10–24% of gas, already tuned). Together they are unlikely to reach the ≈ 6% needed for 0.0090.
 
+Public notebook HeatBalanceDispatchPolicy (Dec 3, `sbx/controller/hbd.py`, LB 0.00953 vs our 0.0096;
+`results/m4_hbd/vertex_hbd.log`, 7 d) vs osm6lean_flush, cold-weighted: val **+2.04%** (41 better / 11 worse),
+test **+1.38%** (42 / 8), test_large **−0.98%** (20 / 28, worst −10.6% 2000/denver_0903). Small buildings: deep cold
++2.0% (never worse), cold +2.5%, mild +2.0%, hot +0.8%; large: −0.6..−2.0% in every climate.
+Mechanism on 1063/fairbanks_1119 (+6.3%): same gas (0.02215 vs 0.02214), comfort 0.00156 → 0.00006. Our comfort loss
+is all cold arrivals at 06–09 h (person-K below band 501 vs 19): its warm-up finishes before arrival at no extra gas
+(per-zone heat-balance model with a one-step delay bridge, ramped warm-up targets, lead self-tuned daily ×1.3 when late).
+
 M5 oracle (Nov 29, `sbx/oracle/planner.py`, `results/m5_oracle/shift1h`): clairvoyant one-step improvement over
 TunablePolicy defaults. Every hour, branch the simulator bit-exactly (`sbx/oracle/branch.py`, verified identical
 rewards), try a building-wide band shift of −1/−0.5/0/+0.5/+1 K for one hour, score 6 h ahead, apply the best.
