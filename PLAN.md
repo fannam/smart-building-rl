@@ -412,6 +412,21 @@ Wide check (Nov 30, Vertex, 7 d, osm6lean vs gen-20 mean, cold-weighted; `result
   Local check: `submission.inference:SafePolicy` and `TunablePolicy@osm6lean` give identical rewards over 576 steps
   of building_train_1/fairbanks_1.
 
+Deep-cold gas audit (Dec 3, osm6lean_flush, 8 deep-cold scenarios × 7 d incl. 2 test_large; per-step burner =
+tank loss + tank storage + coil heat, coil heat vs ventilation load m·(1−r)·cp·(Tzone−Tout)):
+- Gas is 85–96% of the deep-cold score (comfort 1–2%, except 2006/fairbanks_0205 11%). Tank loss 0.2–1.1%.
+- By period: occupied hours 76–89% of gas, pre-occupancy recovery 10–24%, nights and weekends ≈ 0–2%.
+- **Ventilation is 45–76% of coil heat** (38–71% of all gas is ventilation during occupied hours). The air handler
+  only cools, so all heat is VAV reheat, and the simulator hard-limits discharge air to 35 °C, recirculation to 0.7,
+  damper ≥ 0.1 and static pressure ≥ 200 Pa. Our controller already sits at every limit: pressure at 200 Pa
+  throughout occupied hours, recirculation 0.7, 65–85% of the ventilation load through boxes discharging at 35 °C,
+  the rest the forced minimum flow of boxes that are not heating. Supply-fan on/off only affects cooling.
+- Occupied zones: median 0.14–0.16 K above the heating setpoint (below it 1–2% of occupied time), but the 90th
+  percentile is +1.5–2.2 K (mean +0.43–0.67 K). Trimming that to the median is worth ≈ 1% of deep-cold gas.
+- Conclusion: occupied-hour deep-cold gas is near the floor the simulator allows; there is no large structural
+  inefficiency there. Remaining levers: the overheated tail of zones, and pre-occupancy recovery / setback depth
+  (10–24% of gas, already tuned). Together they are unlikely to reach the ≈ 6% needed for 0.0090.
+
 M5 oracle (Nov 29, `sbx/oracle/planner.py`, `results/m5_oracle/shift1h`): clairvoyant one-step improvement over
 TunablePolicy defaults. Every hour, branch the simulator bit-exactly (`sbx/oracle/branch.py`, verified identical
 rewards), try a building-wide band shift of −1/−0.5/0/+0.5/+1 K for one hour, score 6 h ahead, apply the best.
