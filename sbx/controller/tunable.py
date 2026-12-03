@@ -92,6 +92,15 @@ PARAMS: dict[str, Spec] = dict([
     ("ostart_max_hours", Spec(8.0, 2.0, 12.0, "new", doc="earliest optimum start, h before the workday start")),
     ("ostart_learn", Spec(0.5, 0.0, 1.0, "new", doc="weight of each morning's measured warm-up rate")),
     ("ostart_margin_k", Spec(0.3, -1.0, 1.0, "new", doc="K above (below if < 0) the comfort low limit to reach by the start")),
+    # Shortfall integral (off unless shortfall_gain > 0, see TunablePolicy._shortfall): while a zone stays below the
+    # comfort low limit during comfort hours, raise its heating target by gain x accumulated shortfall (K*h).
+    # Delay-bridge clip (neutral at 8 K, the reference's own clip): the reference predicts each zone one step ahead
+    # from its learned model to bridge the one-step-old reading; a wrong model gain can keep that prediction
+    # 1-2 K above the reading for hours (cold corner zones after a deep setback), so the zone is never heated.
+    ("bridge_clip_k", Spec(8.0, 0.05, 8.0, "new", doc="K, max distance of the bridged zone temperature from the reading")),
+    ("shortfall_gain", Spec(0.0, 0.0, 8.0, "new", doc="K of target lift per K*h of accumulated shortfall; 0 = off")),
+    ("shortfall_max_k", Spec(2.0, 0.25, 5.0, "new", doc="K, cap on the target lift")),
+    ("shortfall_decay_h", Spec(0.5, 0.05, 4.0, "new", doc="h, time constant of the lift's decay once a zone is back")),
 ])
 
 DEFAULTS = {k: s.default for k, s in PARAMS.items()}
@@ -207,6 +216,38 @@ class TunablePolicy(BASE):
 
     # -- new behaviours --------------------------------------------------------------------------------------------
     def _band(self, obs: np.ndarray, temperature: np.ndarray):
+        if self._new_active and self.params["bridge_clip_k"] < 8.0:
+            # In place: the caller keeps using this array for the drift forecast and the dispatch.
+            observed = self._zone_temperatures(obs)
+            c = self.params["bridge_clip_k"]
+            np.clip(temperature, observed - c, observed + c, out=temperature)
+        low, high, mode = self._band_inner(obs, temperature)
+        if self._new_active and self.params["shortfall_gain"] > 0.0:
+            low = self._shortfall(obs, low, high, temperature)
+        return low, high, mode
+
+    def _shortfall(self, obs, low, high, temperature):
+        """Integral action on persistent per-zone shortfall below the comfort low limit in comfort hours.
+
+        The zone model can underestimate a zone's losses for hours (seen on cold corner zones after a deep setback:
+        the damper and valve stay part-open while the zone sits 1-1.6 K below the band). The lift accumulates while
+        the zone is below the limit, decays with `shortfall_decay_h` once it is back, and resets outside comfort hours.
+        """
+        p = self.params
+        dt = 5.0 / 60.0
+        if getattr(self, "_sf_acc", None) is None:
+            self._sf_acc = np.zeros(self.n_zones)
+        now = bool(obs[self.comfort_now_index] > 0.5) if self.comfort_now_index is not None else True
+        if not now:
+            self._sf_acc[:] = 0.0
+            return low
+        gap = self.comfort_band[0] - temperature
+        self._sf_acc = np.where(gap > 0.0, self._sf_acc + gap * dt,
+                                self._sf_acc * math.exp(-dt / p["shortfall_decay_h"]))
+        lift = np.minimum(p["shortfall_gain"] * self._sf_acc, p["shortfall_max_k"])
+        return np.maximum(low, np.minimum(low + lift, high - 0.05))
+
+    def _band_inner(self, obs: np.ndarray, temperature: np.ndarray):
         low, high, mode = super()._band(obs, temperature)
         if not self._new_active:
             return low, high, mode
