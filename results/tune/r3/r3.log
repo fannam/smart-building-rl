@@ -1,0 +1,88 @@
+nohup: ignoring input
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/tune.py", line 185, in <module>
+    main()
+  File "/home/jupyter/namph32/smart-building/smart-building-rl/sbx/tune.py", line 115, in main
+    import cma
+ModuleNotFoundError: No module named 'cma'
+nohup: ignoring input
+resumed r3 at generation 8
+gen   9  best 0.01246  median 0.01254  mean-candidate 0.01252  start 0.01251  (-0.1%)  sigma 0.046  4039s
+gen  10  best 0.00938  median 0.00944  mean-candidate 0.00939  start 0.00945  (+0.6%)  sigma 0.046  3795s
+gen  11  best 0.00631  median 0.00636  mean-candidate 0.00631  start 0.00634  (+0.5%)  sigma 0.047  2806s
+gen  12  best 0.01340  median 0.01355  mean-candidate 0.01347  start 0.01339  (-0.6%)  sigma 0.048  3356s
+gen  13  best 0.00845  median 0.00850  mean-candidate 0.00846  start 0.00852  (+0.7%)  sigma 0.049  3465s
+gen  14  best 0.00593  median 0.00602  mean-candidate 0.00596  start 0.00603  (+1.2%)  sigma 0.049  3658s
+gen  15  best 0.00874  median 0.00878  mean-candidate 0.00874  start 0.00879  (+0.6%)  sigma 0.050  4388s
+gen  16  best 0.01074  median 0.01086  mean-candidate 0.01079  start 0.01077  (-0.2%)  sigma 0.050  3684s
+gen  17  best 0.00487  median 0.00491  mean-candidate 0.00487  start 0.00495  (+1.6%)  sigma 0.052  3091s
+gen  18  best 0.01382  median 0.01390  mean-candidate 0.01384  start 0.01395  (+0.8%)  sigma 0.053  2812s
+gen  19  best 0.01222  median 0.01233  mean-candidate 0.01223  start 0.01222  (-0.1%)  sigma 0.054  2860s
+gen  20  best 0.00955  median 0.00959  mean-candidate 0.00956  start 0.00966  (+1.0%)  sigma 0.056  4367s
+gen   1  mean-candidate 0.00824  start 0.00824  (-0.0%)  sigma 0.047
+gen   1  mean-candidate 0.00824  start 0.00824  (-0.0%)  sigma 0.047
+gen   2  mean-candidate 0.01135  start 0.01136  (+0.1%)  sigma 0.045
+gen   2  mean-candidate 0.01135  start 0.01136  (+0.1%)  sigma 0.045
+gen   3  mean-candidate 0.00453  start 0.00454  (+0.0%)  sigma 0.044
+gen   3  mean-candidate 0.00453  start 0.00454  (+0.0%)  sigma 0.044
+gen   4  mean-candidate 0.00746  start 0.00744  (-0.3%)  sigma 0.043
+gen   4  mean-candidate 0.00746  start 0.00744  (-0.3%)  sigma 0.043
+gen   5  mean-candidate 0.00625  start 0.00623  (-0.3%)  sigma 0.043
+gen   5  mean-candidate 0.00625  start 0.00623  (-0.3%)  sigma 0.043
+gen   6  mean-candidate 0.01150  start 0.01153  (+0.2%)  sigma 0.044
+gen   6  mean-candidate 0.01150  start 0.01153  (+0.2%)  sigma 0.044
+gen   7  mean-candidate 0.01038  start 0.01041  (+0.3%)  sigma 0.044
+gen   7  mean-candidate 0.01038  start 0.01041  (+0.3%)  sigma 0.044
+gen   8  mean-candidate 0.00924  start 0.00931  (+0.7%)  sigma 0.044
+gen   8  mean-candidate 0.00924  start 0.00931  (+0.7%)  sigma 0.044
+gen   9  mean-candidate 0.01252  start 0.01251  (-0.1%)  sigma 0.046
+gen  10  mean-candidate 0.00939  start 0.00945  (+0.6%)  sigma 0.046
+gen  11  mean-candidate 0.00631  start 0.00634  (+0.5%)  sigma 0.047
+gen  12  mean-candidate 0.01347  start 0.01339  (-0.6%)  sigma 0.048
+gen  13  mean-candidate 0.00846  start 0.00852  (+0.7%)  sigma 0.049
+gen  14  mean-candidate 0.00596  start 0.00603  (+1.2%)  sigma 0.049
+gen  15  mean-candidate 0.00874  start 0.00879  (+0.6%)  sigma 0.050
+gen  16  mean-candidate 0.01079  start 0.01077  (-0.2%)  sigma 0.050
+gen  17  mean-candidate 0.00487  start 0.00495  (+1.6%)  sigma 0.052
+gen  18  mean-candidate 0.01384  start 0.01395  (+0.8%)  sigma 0.053
+gen  19  mean-candidate 0.01223  start 0.01222  (-0.1%)  sigma 0.054
+gen  20  mean-candidate 0.00956  start 0.00966  (+1.0%)  sigma 0.056
+
+latest mean parameters -> /home/jupyter/namph32/smart-building/smart-building-rl/results/tune/r3/mean_params.json
+   COIL_CAPACITY_HEADROOM             0.9500 ->       0.9533
+   EMPTY_CONFIRMATION_HOURS           0.5000 ->       0.3959
+   FIXED_MARGIN_FRACTION              0.5000 ->       0.4143
+   GUARD_GAIN                         0.5000 ->       0.5887
+   GUARD_LIMIT_K                      0.2500 ->       0.1558
+   MAX_DISCHARGE_K                  308.1500 ->     311.5621
+   MAX_RECIRCULATION                  0.7000 ->       0.7681
+   MIN_DAMPER                         0.1000 ->       0.0593
+   MIN_HEATING_TARGET_K             320.0000 ->     322.6997
+   MIN_PRESSURE                     200.0000 ->     192.1777
+   TARGET_HEADROOM_K                  2.0000 ->       3.4804
+   cold_ref_k                       283.1500 ->     279.8654
+   comfort_cost                   65000.0000 ->   40337.5783
+   comfort_margin                     0.0800 ->       0.0700
+   disturbance_rate                   0.3500 ->       0.2789
+   early_lead_cold_slope              0.0000 ->       0.0440
+   early_lead_hours                   0.0000 ->       0.2805
+   early_lead_max_hours               4.0000 ->       3.8946
+   flush_damper                       1.0000 ->       0.9091
+   flush_min_delta_k                  2.0000 ->       3.4204
+   flush_target_offset_k              1.0000 ->       0.7954
+   flush_window_hours                 0.0000 ->       3.7515
+   forgetting_factor                  0.9970 ->       0.9923
+   gas_cost_ratio                     0.3000 ->       0.2586
+   hot_water_target                 345.0000 ->     355.0000
+   model_residual_gain                0.1600 ->       0.0931
+   ostart_learn                       0.5000 ->       0.5195
+   ostart_margin_k                    0.3000 ->       0.2888
+   ostart_max_hours                   8.0000 ->       8.6735
+   ostart_rate                        0.0000 ->       7.8063
+   ostart_safety                      1.3000 ->       1.0000
+   response_scale                     0.7500 ->       0.6743
+   standby_cold_slope                 0.0000 ->       0.0063
+   standby_maximum                  307.0000 ->     310.5891
+   standby_minimum                  274.0000 ->     268.5967

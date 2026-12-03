@@ -238,6 +238,13 @@ the suite).
    per split. Round 2 tunes all 38 parameters (incl. `ostart_*` and `flush_*`) from osm6lean, sigma 0.05;
    selection on val/test/test_large as before. The tuner now aborts if the start parameters get the 1.0 crash
    penalty (it used to optimize noise silently; seen locally with stale absolute paths in old scenario configs).
+   **Run r3 (Dec 1–3, Vertex, 20 generations, popsize 14, 16 workers; `results/tune/r3`):** generations 1–8 ran
+   twice in parallel by mistake (identical, deterministic; logged twice). Mean vs osm6lean on each generation's
+   draw: +0.34% over all 20, +0.70% over the last 8 (single draws are ±0.5% noisy). Sigma rose 0.044 → 0.056: no
+   convergence. Notable moves: night flush on (`flush_window_hours` 0 → 3.75, ΔT ≥ 3.4 K), `ostart_rate` 6 → 7.8,
+   `hot_water_target` 345 → 355 (upper bound), `comfort_cost` 65k → 40k, `MAX_DISCHARGE_K` 311.6 (no physical
+   effect, see the fairbanks_1 note). Validation: `results/m4_r3/params/r3_g20_mean.json` and `r3_g20_noflush.json`
+   (same, flush off) on val/test/test_large, 7 d, against osm6lean's `m4_valtest7` / `m4_large` runs.
 4. **Robustness check** of the best candidate on the test split, by station and building size. **Gate:** it beats
    the M1 controller on at least 80% of test scenarios and never loses by more than 10%. If it fails, add a penalty
    on worst-case scenarios to the objective.
