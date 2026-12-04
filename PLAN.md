@@ -435,6 +435,17 @@ Mechanism on 1063/fairbanks_1119 (+6.3%): same gas (0.02215 vs 0.02214), comfort
 is all cold arrivals at 06–09 h (person-K below band 501 vs 19): its warm-up finishes before arrival at no extra gas
 (per-zone heat-balance model with a one-step delay bridge, ramped warm-up targets, lead self-tuned daily ×1.3 when late).
 
+Delay-bridge clip (Dec 4, `results/m5_bridge/vertex_bridge.log`, 7 d, vs osm6lean_flush, cold-weighted): `bc03`
+(bridge_clip_k 0.3) val +0.25%, test +0.12%, test_large −0.04%; `bc03_sf4` (+ shortfall_gain 4) +0.51% / −0.01% /
+−0.28% (worse on 20 of 56 large). The 1063/fairbanks_1119 fault (+3.6% there) is rare: not shipped. HBD stays 1.3–1.8%
+ahead on val/test.
+
+**Building size (Dec 4): the kit's own training buildings have 2.2–3.7k interior cells per zone, like our val/test
+(2.1–5.2k) and tune (2.3–4.8k) buildings, not like test_large (4.3–11.5k, seven of eight above 7k).** The hidden set
+most likely resembles the kit buildings, so val/test are the relevant sets and test_large mostly guards robustness.
+This also explains HBD's better public score (0.00953 vs 0.0096). A hybrid (ours above 6000 cells/zone, else HBD):
+val +2.04%, test +1.38%, test_large +0.15% vs osm6lean_flush.
+
 M5 oracle (Nov 29, `sbx/oracle/planner.py`, `results/m5_oracle/shift1h`): clairvoyant one-step improvement over
 TunablePolicy defaults. Every hour, branch the simulator bit-exactly (`sbx/oracle/branch.py`, verified identical
 rewards), try a building-wide band shift of −1/−0.5/0/+0.5/+1 K for one hour, score 6 h ahead, apply the best.
