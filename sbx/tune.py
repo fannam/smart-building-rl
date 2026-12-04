@@ -13,6 +13,7 @@ defaults (or `--init`). State is saved every generation, so re-running the same 
     python -m sbx.tune --run r1 ... --max-hours 7.5   # stop cleanly between generations; same command resumes
     python -m sbx.tune --run r1 --report          # generation table + best/mean parameters -> results/tune/r1/
     python -m sbx.tune --run r3 --split tune:6 tune_large:2 --init params.json --sigma 0.05   # mixed draw
+    python -m sbx.tune --run h1 --policy sbx.controller.hbd_tunable:TunableHBD ...   # another policy class
 """
 from __future__ import annotations
 
@@ -28,17 +29,27 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import importlib
+
 import numpy as np
 
 from sbx import paths
-from sbx.controller.tunable import DEFAULTS, PARAMS
+
+DEFAULT_POLICY = "sbx.controller.tunable:TunablePolicy"
+
+
+def load_policy(spec: str):
+    """'module:Class' -> (class, PARAMS, DEFAULTS); the module must define PARAMS and DEFAULTS."""
+    module, name = spec.split(":", 1)
+    mod = importlib.import_module(module)
+    return getattr(mod, name), mod.PARAMS, mod.DEFAULTS
 
 STEPS_PER_DAY = 288
 OUT = paths.RESULTS / "tune"
 
 
 # -- parameter encoding ----------------------------------------------------------------------------------------------
-def encode(params: dict[str, float], names: list[str]) -> np.ndarray:
+def encode(params: dict[str, float], names: list[str], PARAMS: dict) -> np.ndarray:
     x = []
     for k in names:
         s, v = PARAMS[k], params[k]
@@ -47,7 +58,7 @@ def encode(params: dict[str, float], names: list[str]) -> np.ndarray:
     return np.clip(np.array(x), 0.0, 1.0)
 
 
-def decode(x: np.ndarray, names: list[str], fixed: dict[str, float]) -> dict[str, float]:
+def decode(x: np.ndarray, names: list[str], fixed: dict[str, float], PARAMS: dict) -> dict[str, float]:
     p = dict(fixed)
     for k, u in zip(names, np.clip(x, 0.0, 1.0)):
         s = PARAMS[k]
@@ -57,12 +68,12 @@ def decode(x: np.ndarray, names: list[str], fixed: dict[str, float]) -> dict[str
 
 
 # -- evaluation ------------------------------------------------------------------------------------------------------
-def score_job(scenario_dir: str, params: dict, steps: int) -> float:
-    from sbx.controller.tunable import TunablePolicy
+def score_job(scenario_dir: str, params: dict, steps: int, policy: str = DEFAULT_POLICY) -> float:
     from sbx.env import rollout
 
+    cls = load_policy(policy)[0]
     try:
-        summary, _ = rollout(Path(scenario_dir), lambda m, s: TunablePolicy(m, s, params), paths.KIT, steps)
+        summary, _ = rollout(Path(scenario_dir), lambda m, s: cls(m, s, params), paths.KIT, steps)
         return float(summary["score"]) if all(v == 0 for v in summary["sanitizer_fixes"].values()) else 1.0
     except Exception:
         return 1.0  # a crash is the worst possible candidate
@@ -90,6 +101,8 @@ def parse_splits(specs: list[str], default_k: int) -> list[tuple[str, int]]:
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", required=True)
+    ap.add_argument("--policy", default=DEFAULT_POLICY,
+                    help="module:Class to tune; the module defines PARAMS and DEFAULTS (e.g. sbx.controller.hbd_tunable:TunableHBD)")
     ap.add_argument("--split", nargs="+", default=["tune"],
                     help="split[:count] ... scenarios drawn per generation from each split (count default: --scenarios)")
     ap.add_argument("--days", type=int, default=7)
@@ -109,8 +122,12 @@ def main(argv: list[str] | None = None) -> None:
     out = OUT / a.run
     out.mkdir(parents=True, exist_ok=True)
     log_path, state_path = out / "generations.jsonl", out / "state.pkl"
+    config_path = out / "config.json"
+    if config_path.exists():  # a resumed run keeps the policy it started with
+        a.policy = json.loads(config_path.read_text()).get("policy", DEFAULT_POLICY)
+    _, PARAMS, DEFAULTS = load_policy(a.policy)
     if a.report:
-        return report(out)
+        return report(out, DEFAULTS)
 
     import cma
 
@@ -123,7 +140,7 @@ def main(argv: list[str] | None = None) -> None:
         es, rng, names, start = pickle.loads(state_path.read_bytes())
         print(f"resumed {a.run} at generation {es.countiter}")
     else:
-        es = cma.CMAEvolutionStrategy(encode(start, names), a.sigma,
+        es = cma.CMAEvolutionStrategy(encode(start, names, PARAMS), a.sigma,
                                       {"bounds": [0.0, 1.0], "popsize": a.popsize, "seed": a.seed + 1,
                                        "verbose": -9})
         rng = np.random.default_rng(a.seed)
@@ -142,9 +159,9 @@ def main(argv: list[str] | None = None) -> None:
             t0 = time.time()
             xs = es.ask()
             # Also score the current mean and the start point on the same draw: tracks progress across generations.
-            cands = [decode(x, names, start) for x in xs] + [decode(es.mean, names, start), dict(start)]
+            cands = [decode(x, names, start, PARAMS) for x in xs] + [decode(es.mean, names, start, PARAMS), dict(start)]
             dirs = [d for split, k in splits for d in draw_scenarios(rng, split, k)]
-            futs = [[pool.submit(score_job, d, c, steps) for d in dirs] for c in cands]
+            futs = [[pool.submit(score_job, d, c, steps, a.policy) for d in dirs] for c in cands]
             scores = np.array([[f.result() for f in row] for row in futs])
             if (scores[-1] >= 1.0).any():  # the start point never crashes: the setup is broken, not the candidate
                 bad = [d for d, s in zip(dirs, scores[-1]) if s >= 1.0]
@@ -165,10 +182,10 @@ def main(argv: list[str] | None = None) -> None:
             print(f"gen {es.countiter:3d}  best {rec['best']:.5f}  median {rec['median']:.5f}  "
                   f"mean-candidate {rec['mean_candidate']:.5f}  start {rec['start']:.5f}  "
                   f"({rec['gain_vs_start']:+.1%})  sigma {es.sigma:.3f}  {rec['seconds']}s", flush=True)
-    report(out)
+    report(out, DEFAULTS)
 
 
-def report(out: Path) -> None:
+def report(out: Path, DEFAULTS: dict) -> None:
     recs = [json.loads(line) for line in (out / "generations.jsonl").read_text().splitlines()]
     for r in recs:
         print(f"gen {r['generation']:3d}  mean-candidate {r['mean_candidate']:.5f}  start {r['start']:.5f}  "
