@@ -1,0 +1,46 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--policies",
+    "sbx.controller.hbd_night:Night10h8",
+    "sbx.controller.hbd_night:Night13h8",
+    "sbx.controller.hbd_night:Night16h8",
+    "sbx.controller.hbd_night:Night13h14",
+    "sbx.controller.hbd_night:Night16h14",
+    "sbx.controller.hbd_night:Night19h4",
+    "--scenarios",
+    "building_train_1/fairbanks_1",
+    "building_train_8/fairbanks_8",
+    "building_train_2/fairbanks_2",
+    "building_train_2/denver_8",
+    "building_train_7/atlanta_8",
+    "--steps",
+    "2016",
+    "--workers",
+    "15",
+    "--run",
+    "m6_hbd_kit"
+  ],
+  "repo_sha": "afc4e3891b808e0c00647eaf74a444cf627c34ae",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/starter-kit/smart_buildings/training_scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_train_1/fairbanks_1",
+    "building_train_2/denver_8",
+    "building_train_2/fairbanks_2",
+    "building_train_7/atlanta_8",
+    "building_train_8/fairbanks_8"
+  ],
+  "policies": [
+    "sbx.controller.hbd_night:Night10h8",
+    "sbx.controller.hbd_night:Night13h8",
+    "sbx.controller.hbd_night:Night16h8",
+    "sbx.controller.hbd_night:Night13h14",
+    "sbx.controller.hbd_night:Night16h14",
+    "sbx.controller.hbd_night:Night19h4"
+  ],
+  "max_steps": 2016,
+  "workers": 15,
+  "started": "2026-12-05T16:33:21"
+}

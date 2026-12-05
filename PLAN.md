@@ -470,6 +470,25 @@ myopic search is at the physical corner. The electricity tariff is on local time
 **−0.9% (1 K) to −5% (2.5 K + night)**, electricity up in every variant: the extra envelope and ventilation load
 outweighs the 10–20% price difference. Cooling is not a lever either.
 
+**HBD loss anatomy and night floor (Dec 5, local, kit 30 scenarios, 7 d; `results/m6_hbd_kit`,
+`results/energy/hbd.json`).** HBD kit score 0.00593 (plain mean): comfort 0.1%, gas 49%, electricity 51%. Cold-weighted
+0.00860: gas 69% (deep cold 96%), cooling 26% (other climates 71%), fans 5%. By hour, 03–08 h is ~38% of the score
+(morning warm-up gas); 09–18 h flat; nights ~0.
+- Cold mornings (fairbanks_1/2/8, denver_8, atlanta_8, step logs): HBD never heats while idle (SETBACK_COLD only acts
+  when the building empties in comfort hours), zones free-float to 6–13 C (fairbanks_2 −3 C), heating starts 04:30–05:00
+  and the air is in band ≈ 06:10. The 02–09 h window is 42–89% of the day's gas; after 06 h gas decays slowly
+  (900 → 300 kW fairbanks_1) as the thermal mass recharges. With the 0.7 recirculation cap one useful W into a 21 C
+  zone at −35 C outside costs ≈ 2.2 W of gas (≈ 1.75 W at 15 C). Late on the coldest mornings: fairbanks_2 ready 1–1.5 h
+  late on Mon/Tue, nearly all its comfort loss.
+- **Night floor (`sbx/controller/hbd_night.py`, negative):** hold zones at a floor while idle before workdays, to move
+  mass recharge to cheaper night heat. 10/13/16 C for 8 h, 13/16 C for 14 h, 19 C for 4 h, on the five scenarios above:
+  **−3.1 / −5.3 / −6.5 / −6.7 / −9.7 / −5.2%**, worse everywhere except one neutral cell. Extra envelope loss outweighs the
+  cheaper heat: free-floating overnight is right.
+- Hot (phoenix_4/5, singapore_8, atlanta_5): cooling flat 06–18 h (~7%/h), zones at 23.8 C; phoenix cooling peaks at
+  06 h (mass discharge). Reward bands equal the metadata window on workdays (294–297 K; 289–298 K otherwise): no slack.
+- Conclusion: on kit buildings HBD sits near the plant/band floor; what is left is tuning-sized (h1: +1.2..+2.2% outside
+  Fairbanks winter). Next: capacity-limited scenarios (late mornings, large buildings), the one structural lead.
+
 ## Compute
 
 | Resource | Use |
