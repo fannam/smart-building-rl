@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--policies",
+    "sbx.controller.hbd_ostart:OptimalStartHBD",
+    "--scenarios",
+    "building_train_*/fairbanks_*",
+    "building_train_2/denver_8",
+    "building_train_7/atlanta_8",
+    "building_train_1/phoenix_5",
+    "building_train_1/atlanta_2",
+    "--steps",
+    "2016",
+    "--workers",
+    "5",
+    "--run",
+    "m6_hbd_kit"
+  ],
+  "repo_sha": "7e35539575e682a3be26a9ba5140aa2b95d2b9d2",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/starter-kit/smart_buildings/training_scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_train_1/atlanta_2",
+    "building_train_1/fairbanks_1",
+    "building_train_1/phoenix_5",
+    "building_train_2/denver_8",
+    "building_train_2/fairbanks_2",
+    "building_train_4/fairbanks_4",
+    "building_train_5/fairbanks_5",
+    "building_train_7/atlanta_8",
+    "building_train_7/fairbanks_7",
+    "building_train_8/fairbanks_8"
+  ],
+  "policies": [
+    "sbx.controller.hbd_ostart:OptimalStartHBD"
+  ],
+  "max_steps": 2016,
+  "workers": 5,
+  "started": "2026-12-05T17:54:17"
+}

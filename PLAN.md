@@ -489,6 +489,19 @@ outweighs the 10–20% price difference. Cooling is not a lever either.
 - Conclusion: on kit buildings HBD sits near the plant/band floor; what is left is tuning-sized (h1: +1.2..+2.2% outside
   Fairbanks winter). Next: capacity-limited scenarios (late mornings, large buildings), the one structural lead.
 
+**Capacity-limited mornings and optimal start (Dec 5, local, 7 d; `results/m6_cap`, `sbx/controller/hbd_ostart.py`,
+negative).** On the 10 worst deep-cold suite scenarios HBD's comfort is 6–17% of the score in 1027/fairbanks_0205,
+2000/2007 fairbanks_1126, 2006/1040 fairbanks_0205 (0–2% elsewhere); the coldest zones reach the band at 10–15 h or
+never. Heating starts ≈ 03:05 (LEAD_MAX_HOURS cap). Zone trace (1027, Monday): water already 350 K, valve open, coil at
+its water-side cap (~43 kW) and the 308 K discharge limit at ~1 m3/s, supply air −2..+5 C, net ~24 kW: the largest
+zones (416, 378 m2) warm 0.9 K/h from 1–2 C after the weekend. So the plant is at its limit; only an earlier start helps.
+- `lead8` / `hw350` / both: +0.03 / −0.18 / +0.13% on the 10 (water is already 350 K; the lead cap is not the issue).
+- Per-zone optimal start (simulate each zone with HBD's own model at full capacity, start when it would miss the
+  comfort start, up to 30 h ahead): latched −1.70%, just-in-time −1.01%, aim 2 K short **+0.21%** (4 better / 5 worse),
+  4 K short +0.13%, 12 h horizon −0.78%. Always +6..+10% on 1027 and +2..+5% on 2000, always −2..−9% on 1040 and 2006:
+  preheating a capacity-limited zone for 15–20 h at −38 C costs about the comfort it buys back. Kit (10 scenarios):
+  just-in-time −0.18% (unchanged on 8). Not pursued; a per-zone cost test would need per-zone occupancy, which HBD lacks.
+
 ## Compute
 
 | Resource | Use |
