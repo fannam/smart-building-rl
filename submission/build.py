@@ -2,6 +2,7 @@
 
     python -m submission.build                      # reference controller (M1)
     python -m submission.build --params best.json   # TunablePolicy with tuned parameters (M3+)
+    python -m submission.build --hbd --params h1.json   # public HeatBalanceDispatchPolicy with tuned constants
 
 Writes
 - submission/inference.py: controller source + action sanitizer + SafePolicy wrapper (NumPy only). It is also
@@ -24,6 +25,8 @@ CONTROLLER = ROOT / "sbx" / "controller" / "reference.py"
 CONTROLLER_CLASS = "WideHotStorageReservePolicy"
 TUNABLE = ROOT / "sbx" / "controller" / "tunable.py"
 TUNABLE_BASE = "SmoothRefinedRecoveryPolicy"
+HBD = ROOT / "sbx" / "controller" / "hbd.py"
+HBD_CLASS = "HeatBalanceDispatchPolicy"
 
 WRAPPER = '''
 
@@ -90,20 +93,45 @@ def _tunable_source(params: dict) -> str:
             f"        super().__init__(building_meta_data, action_spec, TUNED_PARAMS)\n")
 
 
-def load_params(path: Path | None) -> dict | None:
+def _hbd_source(params: dict) -> str:
+    """hbd.py without our one-line port note, plus a TunedPolicy setting the tuned constants per instance.
+
+    Mirrors sbx.controller.hbd_tunable.TunableHBD: constants become instance attributes before the base constructor
+    runs, and only values that differ from the notebook's are set."""
+    lines = HBD.read_text().splitlines(keepends=True)
+    assert lines[0].startswith('"""Port of the public notebook'), "hbd.py header changed"
+    fixed = json.dumps(params, indent=4, sort_keys=True)
+    return ("".join(lines[1:]).rstrip() + "\n\n\n"
+            f"# {'-' * 111}\n# Tuned constants (ours): CMA-ES over the notebook's own constants, sbx/tune.py\n"
+            f"# {'-' * 111}\nTUNED_PARAMS = {fixed}\n\n\nclass TunedPolicy({HBD_CLASS}):\n"
+            "    def __init__(self, building_meta_data, action_spec=None):\n"
+            "        for k, v in TUNED_PARAMS.items():\n"
+            f"            if v != getattr({HBD_CLASS}, k):\n"
+            "                setattr(self, k, v)\n"
+            "        super().__init__(building_meta_data, action_spec)\n")
+
+
+def load_params(path: Path | None, hbd: bool = False) -> dict | None:
     if path is None:
         return None
     params = json.loads(Path(path).read_text())
     params = params.get("params", params)
-    from sbx.controller.tunable import PARAMS
+    if hbd:
+        from sbx.controller.hbd_tunable import PARAMS
+    else:
+        from sbx.controller.tunable import PARAMS
     unknown = set(params) - set(PARAMS)
     if unknown:
         raise ValueError(f"unknown parameters in {path}: {sorted(unknown)}")
     return {k: float(v) for k, v in params.items()}
 
 
-def build_inference(params: dict | None = None) -> str:
+def build_inference(params: dict | None = None, hbd: bool = False) -> str:
     sanitizer = inspect.getsource(sbx_env.Sanitizer)
+    if hbd:
+        if params is None:
+            raise ValueError("--hbd needs --params (the untuned notebook is public already)")
+        return _hbd_source(params) + WRAPPER.format(sanitizer=sanitizer.rstrip(), controller="TunedPolicy")
     code, controller = CONTROLLER.read_text().rstrip() + "\n", CONTROLLER_CLASS
     if params is not None:
         code, controller = code + _tunable_source(params), "TunedPolicy"
@@ -121,17 +149,24 @@ def main(argv: list[str] | None = None) -> None:
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--params", type=Path, default=None, help="TunablePolicy parameters (JSON); default: M1 reference")
+    ap.add_argument("--hbd", action="store_true", help="HeatBalanceDispatchPolicy with TunableHBD parameters")
     a = ap.parse_args(argv)
-    params = load_params(a.params)
-    code = build_inference(params)
+    params = load_params(a.params, a.hbd)
+    code = build_inference(params, a.hbd)
     (HERE / "inference.py").write_text(code)
     sha = hashlib.sha256(code.encode()).hexdigest()
     what = CONTROLLER_CLASS if params is None else f"TunablePolicy over {TUNABLE_BASE} ({len(params)} tuned parameters)"
-    header = (f"# Smart Buildings submission: `{what}` + safety layer\n\n"
-              "The controller is a public analytical controller written by other competitors (Daniel Wu, jazivxt, "
+    credit = ("The controller is a public analytical controller written by other competitors (Daniel Wu, jazivxt, "
               "penguin069 and the author of the *Hot Storage340 Nov14* notebook), embedded unmodified; see the "
               "attribution comments at the top of the code cell. The tunable wrapper, sanitizer and fallback "
-              f"wrapper after it are ours.\n\nInference code SHA256: `{sha}`.")
+              "wrapper after it are ours.")
+    if a.hbd:
+        what = f"{HBD_CLASS} with {len(params)} tuned constants"
+        credit = ("The controller is the public notebook *Smart Buildings: Heat-Balance Dispatch + Thermal Occupancy "
+                  "Sensing* written by another competitor, embedded unmodified. Ours: the tuned values of its own "
+                  "constants (`TUNED_PARAMS`), the sanitizer and the fallback wrapper after it.")
+    header = (f"# Smart Buildings submission: `{what}` + safety layer\n\n"
+              f"{credit}\n\nInference code SHA256: `{sha}`.")
     nb = {"cells": [cell("markdown", header), cell("code", SETUP_CELL), cell("code", code),
                     cell("code", SERVER_CELL)],
           "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},

@@ -58,7 +58,8 @@ def test_built_inference_is_current():
     text = (build.HERE / "inference.py").read_text()
     # A tuned build embeds its parameters; rebuild with the same ones.
     m = re.search(r"^TUNED_PARAMS = (\{.*?^\})", text, re.S | re.M)
-    assert text == build.build_inference(json.loads(m.group(1)) if m else None)
+    hbd = f"class {build.HBD_CLASS}" in text
+    assert text == build.build_inference(json.loads(m.group(1)) if m else None, hbd)
 
 
 def test_tuned_inference_matches_tunable_policy(tmp_path):
@@ -80,3 +81,36 @@ def test_tuned_inference_matches_tunable_policy(tmp_path):
     assert mod.TUNED_PARAMS == params
     assert set(mod.PARAMS) == set(tunable.PARAMS) and mod.TunablePolicy.__mro__[1].__name__ == tunable.BASE.__name__
     assert issubclass(mod.SafePolicy, mod.TunedPolicy)
+
+
+def _load_module(path, name):
+    import importlib.util
+    import sys
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod  # dataclasses look their module up here
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.modules.pop(name, None)
+    return mod
+
+
+def test_hbd_inference_sets_the_same_constants_as_tunable_hbd(tmp_path):
+    """The inlined TunedPolicy must configure HeatBalanceDispatchPolicy exactly as TunableHBD does."""
+    from sbx.controller.hbd_tunable import DEFAULTS, PARAMS, TunableHBD
+
+    params = {k: (s.low + s.high) / 2 for k, s in PARAMS.items()}
+    params["SETBACK_COLD"] = DEFAULTS["SETBACK_COLD"]  # an unchanged value stays a class attribute
+    path = tmp_path / "inference_hbd.py"
+    path.write_text(build.build_inference(params, hbd=True))
+    mod = _load_module(path, "inference_hbd")
+    assert mod.TUNED_PARAMS == params and issubclass(mod.SafePolicy, mod.TunedPolicy)
+    probe, ref = object.__new__(mod.TunedPolicy), object.__new__(TunableHBD)
+    for cls, obj in ((mod.TunedPolicy, probe), (TunableHBD, ref)):
+        try:
+            cls.__init__(obj, {}, None, params) if cls is TunableHBD else cls.__init__(obj, {}, None)
+        except Exception:
+            pass  # the base constructor fails on empty metadata, after the constants are set
+    assert {k: getattr(probe, k) for k in PARAMS} == {k: getattr(ref, k) for k in PARAMS} == params
+    assert "SETBACK_COLD" not in vars(probe)
