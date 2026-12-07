@@ -14,6 +14,8 @@ defaults (or `--init`). State is saved every generation, so re-running the same 
     python -m sbx.tune --run r1 --report          # generation table + best/mean parameters -> results/tune/r1/
     python -m sbx.tune --run r3 --split tune:6 tune_large:2 --init params.json --sigma 0.05   # mixed draw
     python -m sbx.tune --run h1 --policy sbx.controller.hbd_tunable:TunableHBD ...   # another policy class
+    python -m sbx.tune --run h2_cold --policy sbx.controller.hbd_regime_tune:RegimeColdHBD --regime-filter cold ...
+        # one RegimeHBD set: draw only scenarios where that set is active (sbx.scenarios.regime_cold_share)
 """
 from __future__ import annotations
 
@@ -79,10 +81,32 @@ def score_job(scenario_dir: str, params: dict, steps: int, policy: str = DEFAULT
         return 1.0  # a crash is the worst possible candidate
 
 
-def draw_scenarios(rng: np.random.Generator, split: str, k: int) -> list[str]:
+def regime_keep(split: str, which: str | None) -> set[str] | None:
+    """Scenario dirs of `split` where RegimeHBD's `which` set is active for at least one step (None: no filter)."""
+    if which is None:
+        return None
+    from sbx.controller.hbd_regime_tune import base_regime
+    from sbx.scenarios import load_manifest, regime_cold_share, scenario_dir
+
+    cfg = base_regime()
+    kw = {k: float(cfg[k]) for k in ("threshold_c", "hysteresis_k", "tau_hours") if k in cfg}
+    keep = set()
+    for s in load_manifest()["scenarios"]:
+        if s["split"] == split:
+            share = regime_cold_share(scenario_dir(s), **kw)
+            if (share > 0) if which == "cold" else (share < 1):
+                keep.add(str(scenario_dir(s)))
+    return keep
+
+
+def draw_scenarios(rng: np.random.Generator, split: str, k: int, keep: set[str] | None = None) -> list[str]:
     from sbx.scenarios import load_manifest, scenario_dir, weights
 
     entries = [s for s in load_manifest()["scenarios"] if s["split"] == split]
+    if keep is not None:
+        entries = [s for s in entries if str(scenario_dir(s)) in keep]
+        if len(entries) < k:
+            raise SystemExit(f"--regime-filter leaves {len(entries)} scenarios in {split}, fewer than the {k} drawn")
     keys = [f"{s['building']}/{s['weather']}" for s in entries]
     w = weights(keys, {k: s for k, s in zip(keys, entries)})
     pick = rng.choice(len(keys), size=k, replace=False, p=w)
@@ -116,6 +140,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max-hours", type=float, default=None,
                     help="stop after the last generation that fits in this wall time (resume later with the same command)")
+    ap.add_argument("--regime-filter", choices=("mild", "cold"), default=None,
+                    help="draw only scenarios where RegimeHBD's mild (cold) set is active; with RegimeMildHBD/RegimeColdHBD")
     ap.add_argument("--report", action="store_true")
     a = ap.parse_args(argv)
 
@@ -123,8 +149,10 @@ def main(argv: list[str] | None = None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     log_path, state_path = out / "generations.jsonl", out / "state.pkl"
     config_path = out / "config.json"
-    if config_path.exists():  # a resumed run keeps the policy it started with
-        a.policy = json.loads(config_path.read_text()).get("policy", DEFAULT_POLICY)
+    if config_path.exists():  # a resumed run keeps the policy and scenario filter it started with
+        saved = json.loads(config_path.read_text())
+        a.policy = saved.get("policy", DEFAULT_POLICY)
+        a.regime_filter = saved.get("regime_filter")
     _, PARAMS, DEFAULTS = load_policy(a.policy)
     if a.report:
         return report(out, DEFAULTS)
@@ -148,6 +176,9 @@ def main(argv: list[str] | None = None) -> None:
                                                      "start": start}, indent=2))
     steps = a.days * STEPS_PER_DAY
     splits = parse_splits(a.split, a.scenarios)
+    keeps = {split: regime_keep(split, a.regime_filter) for split, _ in splits}
+    if a.regime_filter:
+        print("regime filter", a.regime_filter, {s: len(k) for s, k in keeps.items()}, flush=True)
 
     started, last_gen = time.time(), 0.0
     with ProcessPoolExecutor(a.workers) as pool:
@@ -160,7 +191,7 @@ def main(argv: list[str] | None = None) -> None:
             xs = es.ask()
             # Also score the current mean and the start point on the same draw: tracks progress across generations.
             cands = [decode(x, names, start, PARAMS) for x in xs] + [decode(es.mean, names, start, PARAMS), dict(start)]
-            dirs = [d for split, k in splits for d in draw_scenarios(rng, split, k)]
+            dirs = [d for split, k in splits for d in draw_scenarios(rng, split, k, keeps[split])]
             futs = [[pool.submit(score_job, d, c, steps, a.policy) for d in dirs] for c in cands]
             scores = np.array([[f.result() for f in row] for row in futs])
             if (scores[-1] >= 1.0).any():  # the start point never crashes: the setup is broken, not the candidate

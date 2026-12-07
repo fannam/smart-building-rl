@@ -273,3 +273,33 @@ def main(argv: list[str] | None = None) -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def regime_cold_share(scenario_dir: Path, threshold_c: float = -16.0, hysteresis_k: float = 4.0,
+                      tau_hours: float = 24.0, days: int = 7) -> float:
+    """Share of 5-minute steps RegimeHBD would spend on its `cold` set, replayed from the scenario's weather file.
+    `days` is the evaluated window (7 days = 2016 steps, as in sbx.evaluate and sbx.tune), not the full episode.
+
+    Mirrors sbx.controller.hbd_regime (EMA of the outdoor temperature, first reading sets the regime, hysteresis)
+    on the hourly weather interpolated to the step grid. Approximate: the policy averages the outdoor sensors it is
+    given, and the episode start is read as UTC; good enough to sort scenarios into mild / cold / mixed."""
+    import re
+
+    gin = (Path(scenario_dir) / "config.gin").read_text()
+    csv = re.search(r"^weather_csv_path = '([^']+)'", gin, re.M).group(1)
+    start = pd.Timestamp(re.search(r"^start_timestamp = '([^']+)'", gin, re.M).group(1))
+    df = pd.read_csv(paths.KIT / csv)
+    t = pd.to_datetime(df["Time"], format="%Y%m%d-%H%M")
+    hours = ((t - start) / pd.Timedelta(hours=1)).to_numpy()
+    step_h = np.arange(days * 288) / 12.0
+    temps = np.interp(step_h, hours, df["TempC"].to_numpy())
+    alpha, half = 1.0 / max(1.0, tau_hours * 12.0), 0.5 * hysteresis_k
+    ema, cold, n_cold = temps[0], temps[0] < threshold_c, 0
+    for x in temps:
+        ema += alpha * (x - ema)
+        if not cold and ema < threshold_c - half:
+            cold = True
+        elif cold and ema > threshold_c + half:
+            cold = False
+        n_cold += cold
+    return n_cold / len(temps)

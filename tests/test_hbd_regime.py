@@ -59,3 +59,29 @@ def test_a_regime_held_from_the_start_is_that_set(regime):
            "threshold_c": 100.0 if regime == "cold" else -100.0}
     pol = _same_actions(lambda m, s: RegimeHBD(m, s, cfg), lambda m, s: TunableHBD(m, s, p))
     assert pol.regime == regime
+
+
+def test_mild_and_cold_variants_put_params_on_one_side():
+    from sbx.controller.hbd_regime import _checked
+    from sbx.controller.hbd_regime_tune import RegimeColdHBD, RegimeMildHBD, base_regime
+
+    cfg, p = base_regime(), {"SETBACK_WARM": 7.0}
+    for cls, side, other in ((RegimeMildHBD, "mild", "cold"), (RegimeColdHBD, "cold", "mild")):
+        obj = object.__new__(cls)
+        try:
+            cls.__init__(obj, {}, None, p)
+        except Exception:
+            pass  # the base constructor fails on empty metadata, after the sets are configured
+        assert obj.sets[side] == _checked(p, side) and obj.sets[other] == _checked(cfg[other], other)
+        assert obj.threshold_k == 273.15 + float(cfg["threshold_c"])
+
+
+def test_regime_cold_share_window():
+    from sbx.scenarios import load_manifest, regime_cold_share, scenario_dir
+
+    s = next((s for s in load_manifest()["scenarios"] if s["building"] == "building_1026"
+              and s["weather"] == "fairbanks_1119"), None)
+    if s is None or not scenario_dir(s).exists():
+        pytest.skip("suite scenarios not generated")
+    assert regime_cold_share(scenario_dir(s)) == 1.0  # RegimeHBD ran this week on its cold set throughout
+    assert regime_cold_share(scenario_dir(s), threshold_c=-60.0) == 0.0
