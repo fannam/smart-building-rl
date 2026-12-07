@@ -57,6 +57,10 @@ def test_built_inference_is_current():
 
     text = (build.HERE / "inference.py").read_text()
     # A tuned build embeds its parameters; rebuild with the same ones.
+    r = re.search(r"^REGIME_PARAMS = (\{.*?^\})", text, re.S | re.M)
+    if r:
+        assert text == build.build_inference(regime=json.loads(r.group(1)))
+        return
     m = re.search(r"^TUNED_PARAMS = (\{.*?^\})", text, re.S | re.M)
     hbd = f"class {build.HBD_CLASS}" in text
     assert text == build.build_inference(json.loads(m.group(1)) if m else None, hbd)
@@ -114,3 +118,25 @@ def test_hbd_inference_sets_the_same_constants_as_tunable_hbd(tmp_path):
             pass  # the base constructor fails on empty metadata, after the constants are set
     assert {k: getattr(probe, k) for k in PARAMS} == {k: getattr(ref, k) for k in PARAMS} == params
     assert "SETBACK_COLD" not in vars(probe)
+
+
+def test_regime_inference_matches_regime_hbd(tmp_path):
+    """The inlined RegimeHBD must hold the same sets and switching settings as sbx.controller.hbd_regime."""
+    from sbx.controller.hbd_regime import RegimeHBD
+    from sbx.controller.hbd_tunable import DEFAULTS, PARAMS
+
+    cfg = build.load_regime(build.ROOT / "results" / "m6_regime" / "params" / "regime_m16_lead.json")
+    path = tmp_path / "inference_regime.py"
+    path.write_text(build.build_inference(regime=cfg))
+    mod = _load_module(path, "inference_regime")
+    assert mod.REGIME_PARAMS == cfg and issubclass(mod.SafePolicy, mod.TunedPolicy)
+    assert sorted(mod.PARAMS) == sorted(PARAMS) and mod.DEFAULTS == DEFAULTS
+    probe, ref = object.__new__(mod.TunedPolicy), object.__new__(RegimeHBD)
+    for cls, obj in ((mod.TunedPolicy, probe), (RegimeHBD, ref)):
+        try:
+            cls.__init__(obj, {}, None, cfg) if cls is RegimeHBD else cls.__init__(obj, {}, None)
+        except Exception:
+            pass  # the base constructor fails on empty metadata, after the regime is configured
+    for attr in ("sets", "threshold_k", "hysteresis_k", "alpha", "regime"):
+        assert getattr(probe, attr) == getattr(ref, attr), attr
+    assert {k: getattr(probe, k) for k in PARAMS} == {k: getattr(ref, k) for k in PARAMS}

@@ -3,6 +3,7 @@
     python -m submission.build                      # reference controller (M1)
     python -m submission.build --params best.json   # TunablePolicy with tuned parameters (M3+)
     python -m submission.build --hbd --params h1.json   # public HeatBalanceDispatchPolicy with tuned constants
+    python -m submission.build --regime regime.json      # RegimeHBD: two HBD constant sets switched by outdoor temperature
 
 Writes
 - submission/inference.py: controller source + action sanitizer + SafePolicy wrapper (NumPy only). It is also
@@ -27,6 +28,8 @@ TUNABLE = ROOT / "sbx" / "controller" / "tunable.py"
 TUNABLE_BASE = "SmoothRefinedRecoveryPolicy"
 HBD = ROOT / "sbx" / "controller" / "hbd.py"
 HBD_CLASS = "HeatBalanceDispatchPolicy"
+REGIME = ROOT / "sbx" / "controller" / "hbd_regime.py"
+REGIME_START = "REGIME_KEYS = "
 
 WRAPPER = '''
 
@@ -111,6 +114,43 @@ def _hbd_source(params: dict) -> str:
             "        super().__init__(building_meta_data, action_spec)\n")
 
 
+def _regime_source(cfg: dict) -> str:
+    """hbd.py as in _hbd_source, then sbx/controller/hbd_regime.py from REGIME_KEYS on, with the names it imports from
+    sbx.controller.hbd_tunable (BASE, PARAMS, DEFAULTS) defined inline, plus a TunedPolicy fixing the regime config."""
+    from sbx.controller.hbd_tunable import PARAMS
+
+    lines = HBD.read_text().splitlines(keepends=True)
+    assert lines[0].startswith('"""Port of the public notebook'), "hbd.py header changed"
+    src = REGIME.read_text()
+    assert src.count(REGIME_START) == 1, "hbd_regime.py layout changed"
+    body = src[src.index(REGIME_START):]
+    names = json.dumps(sorted(PARAMS))
+    fixed = json.dumps(cfg, indent=4, sort_keys=True)
+    bar = "# " + "-" * 111
+    return ("".join(lines[1:]).rstrip() + "\n\n\n"
+            f"{bar}\n# Weather regime (ours): sbx/controller/hbd_regime.py. Two sets of the notebook's own constants,\n"
+            f"# tuned by CMA-ES (sbx/tune.py), chosen by a 24 h average of the outdoor temperature.\n{bar}\n"
+            "from typing import Any, Mapping  # noqa: E402\n\n"
+            f"BASE = {HBD_CLASS}\nPARAMS = {names}\nDEFAULTS = {{k: float(getattr(BASE, k)) for k in PARAMS}}\n\n\n"
+            f"{body.rstrip()}\n\n\nREGIME_PARAMS = {fixed}\n\n\nclass TunedPolicy(RegimeHBD):\n"
+            "    def __init__(self, building_meta_data, action_spec=None):\n"
+            "        super().__init__(building_meta_data, action_spec, REGIME_PARAMS)\n")
+
+
+def load_regime(path: Path) -> dict:
+    from sbx.controller.hbd_regime import REGIME_KEYS, _checked
+
+    cfg = json.loads(Path(path).read_text())
+    cfg = dict(cfg.get("params", cfg))
+    unknown = set(cfg) - REGIME_KEYS
+    if unknown:
+        raise ValueError(f"unknown regime keys in {path}: {sorted(unknown)}")
+    for which in ("mild", "cold"):
+        _checked(cfg.get(which), which)
+        cfg[which] = {k: float(v) for k, v in (cfg.get(which) or {}).items()}
+    return {k: (v if k in ("mild", "cold") else float(v)) for k, v in cfg.items()}
+
+
 def load_params(path: Path | None, hbd: bool = False) -> dict | None:
     if path is None:
         return None
@@ -126,8 +166,10 @@ def load_params(path: Path | None, hbd: bool = False) -> dict | None:
     return {k: float(v) for k, v in params.items()}
 
 
-def build_inference(params: dict | None = None, hbd: bool = False) -> str:
+def build_inference(params: dict | None = None, hbd: bool = False, regime: dict | None = None) -> str:
     sanitizer = inspect.getsource(sbx_env.Sanitizer)
+    if regime is not None:
+        return _regime_source(regime) + WRAPPER.format(sanitizer=sanitizer.rstrip(), controller="TunedPolicy")
     if hbd:
         if params is None:
             raise ValueError("--hbd needs --params (the untuned notebook is public already)")
@@ -150,9 +192,13 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--params", type=Path, default=None, help="TunablePolicy parameters (JSON); default: M1 reference")
     ap.add_argument("--hbd", action="store_true", help="HeatBalanceDispatchPolicy with TunableHBD parameters")
+    ap.add_argument("--regime", type=Path, default=None, help="RegimeHBD parameter file (mild/cold sets, threshold)")
     a = ap.parse_args(argv)
+    if a.regime and (a.params or a.hbd):
+        ap.error("--regime takes its own parameter file; do not combine with --params/--hbd")
     params = load_params(a.params, a.hbd)
-    code = build_inference(params, a.hbd)
+    regime = load_regime(a.regime) if a.regime else None
+    code = build_inference(params, a.hbd, regime)
     (HERE / "inference.py").write_text(code)
     sha = hashlib.sha256(code.encode()).hexdigest()
     what = CONTROLLER_CLASS if params is None else f"TunablePolicy over {TUNABLE_BASE} ({len(params)} tuned parameters)"
@@ -165,6 +211,13 @@ def main(argv: list[str] | None = None) -> None:
         credit = ("The controller is the public notebook *Smart Buildings: Heat-Balance Dispatch + Thermal Occupancy "
                   "Sensing* written by another competitor, embedded unmodified. Ours: the tuned values of its own "
                   "constants (`TUNED_PARAMS`), the sanitizer and the fallback wrapper after it.")
+    if regime is not None:
+        what = (f"{HBD_CLASS} with two tuned constant sets ({len(regime['mild'])} mild, {len(regime['cold'])} cold), "
+                f"switched at {regime.get('threshold_c', -12.0):g} °C")
+        credit = ("The controller is the public notebook *Smart Buildings: Heat-Balance Dispatch + Thermal Occupancy "
+                  "Sensing* written by another competitor, embedded unmodified. Ours: the weather regime that switches "
+                  "between two tuned sets of its own constants (`RegimeHBD`, `REGIME_PARAMS`), the sanitizer and "
+                  "the fallback wrapper after it.")
     header = (f"# Smart Buildings submission: `{what}` + safety layer\n\n"
               f"{credit}\n\nInference code SHA256: `{sha}`.")
     nb = {"cells": [cell("markdown", header), cell("code", SETUP_CELL), cell("code", code),
