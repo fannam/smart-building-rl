@@ -540,7 +540,24 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
    `results/m8_chain.done`.
 3. Next candidate: mild = h1 observer group + notebook margins + only those H2 changes that survive 2; cold from H2
    only if it does not hurt large deep cold. Validate with 30-day kit runs before any submission.
-4. Find the ≥ 5% structural gain the field has (see context above): large buildings in deep cold are the lead
+4. Public probes round 2 (built Dec 9, `results/probes/p2_*`, params `results/m6_regime/params/probe2_*.json`; all on
+   top of the 0.00944 best = m16_lead + notebook margins, mild set only): `observer15` (observer group 1.5× h1's move
+   from the notebook), `widemargin` (BASE_MARGIN 0.10, MAX_MARGIN 0.7), `nblead` (mild LEAD_* at notebook values).
+   Read: ≤ 0.00942 the change helps, ≥ 0.00946 it hurts.
+   Also `h2mild` (regime_h2_mild as is: H2 mild set + m16_lead cold) and `h2mild_nbmargin` (same with notebook
+   margins BASE 0.06 / SIGMA 2.5 / MAX 0.5), built after the item-2 results below.
+
+**Results of items 1–2 (Dec 9).**
+- Large deep cold (7 d, 14 scenarios, mean score): HBD 0.02376 (comfort 7.6%), m16_lead 0.02339 (+2.1% mean
+  per-scenario gain, comfort 7.3%), regime_h2 0.02447 (+0.1%, comfort 14.2%). The weak spot is real for HBD but
+  confined to 3 mid-winter strips (2000/2007 fairbanks_1126, 2006 fairbanks_0205: 11–17% comfort, 0.045–0.072 score);
+  comfort loss is 06–09 h (warm-up late). Dec 5 per-zone optimal-start test says extra warm-up costs ~as much gas as
+  it saves, so this is a ceiling (~7% on this set), not a cheap gain.
+- **H2 cold set rejected:** fixed 0.47 h lead doubles comfort loss on large deep cold (2006 fairbanks_0205 29%).
+- 30-day kit (15 scenarios, mean per-scenario gain vs HBD): m16_lead +0.85%, regime_h2 +1.99%, **regime_h2_mild
+  +2.16%** (+1.30% vs m16_lead; mean score 0.00899 vs 0.00911). Best local candidate so far, but its mild margins
+  move against the public signal (MARGIN_SIGMA 0) — hence the two h2mild probes.
+5. Find the ≥ 5% structural gain the field has (see context above): large buildings in deep cold are the lead
    hypothesis (most expensive scenarios, comfort-limited warm-up, hidden building sizes).
 
 ## Compute

@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--split",
+    "test_large",
+    "--scenarios",
+    "*/fairbanks_1126",
+    "*/fairbanks_1015",
+    "*/fairbanks_0205",
+    "*/fairbanks_0319",
+    "*/minneapolis_0205",
+    "*/minneapolis_1126",
+    "--policies",
+    "sbx.controller.hbd:HeatBalanceDispatchPolicy",
+    "sbx.controller.hbd_regime:RegimeHBD@results/m6_regime/params/regime_m16_lead.json",
+    "--steps",
+    "2016",
+    "--workers",
+    "10",
+    "--run",
+    "m8_large_cold"
+  ],
+  "repo_sha": "4c912460c07147c82d3bcadf22fa295e0fd9c6c7",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": null,
+  "splits": [
+    "test_large"
+  ],
+  "scenarios": [
+    "building_2004/fairbanks_0319",
+    "building_2005/fairbanks_0205",
+    "building_2006/fairbanks_1015",
+    "building_2007/fairbanks_1126",
+    "building_2006/minneapolis_0205",
+    "building_2007/minneapolis_1126",
+    "building_2000/fairbanks_1126",
+    "building_2001/fairbanks_1015",
+    "building_2002/fairbanks_1015",
+    "building_2003/fairbanks_1015",
+    "building_2004/fairbanks_0205",
+    "building_2005/fairbanks_1015",
+    "building_2006/fairbanks_0205",
+    "building_2007/fairbanks_1015"
+  ],
+  "policies": [
+    "sbx.controller.hbd:HeatBalanceDispatchPolicy",
+    "sbx.controller.hbd_regime:RegimeHBD@results/m6_regime/params/regime_m16_lead.json"
+  ],
+  "max_steps": 2016,
+  "workers": 10,
+  "started": "2026-12-09T02:53:52"
+}
