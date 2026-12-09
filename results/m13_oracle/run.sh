@@ -14,7 +14,7 @@ PY=${PY:-python}   # the active environment; set PY=.venv/bin/python to use the 
 WORKERS=${WORKERS:-10}
 SET=${SET:-core}   # core = the 10 below; wide = core + 20 more (use with WORKERS=30)
 $PY -m sbx.scenarios generate --splits test_large test
-S=data/scenarios
+S=$PWD/data/scenarios
 EXTRA=""
 if [ "$SET" = wide ]; then
   # 20 more: other large / small cold scenarios, plus hot and mild ones for contrast.

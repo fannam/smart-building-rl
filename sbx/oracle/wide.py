@@ -122,7 +122,7 @@ def _name(scenario: str) -> str:
 def _scenario_path(s: str) -> Path:
     p = Path(s)
     if p.exists():
-        return p
+        return p.resolve()  # load_env changes into the kit, so a relative path would break
     return paths.TRAINING_SCENARIOS / s
 
 
