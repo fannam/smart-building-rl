@@ -5,12 +5,12 @@
 # ~0.25 s/step for large buildings). Each scenario checkpoints to <name>.partial.json after every decision, so a
 # job stopped at its time limit still leaves usable results.
 #
-#   bash results/m13_oracle/run.sh                      # 10 scenarios, 10 workers
+#   bash results/m13_oracle/run.sh                      # 10 scenarios, 10 workers (PY=python by default)
 #   SET=wide WORKERS=30 bash results/m13_oracle/run.sh  # 30 scenarios, 30 workers (~30-45 GB RAM)
 # then zip results/m13_oracle and results/m13_oracle.log
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-PY=${PY:-.venv/bin/python}
+PY=${PY:-python}   # the active environment; set PY=.venv/bin/python to use the repo venv
 WORKERS=${WORKERS:-10}
 SET=${SET:-core}   # core = the 10 below; wide = core + 20 more (use with WORKERS=30)
 $PY -m sbx.scenarios generate --splits test_large test
