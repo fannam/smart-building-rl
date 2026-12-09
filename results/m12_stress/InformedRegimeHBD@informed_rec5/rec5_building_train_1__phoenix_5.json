@@ -1,0 +1,32 @@
+{
+  "scenario": "rec5_building_train_1/phoenix_5",
+  "policy": "sbx.controller.hbd_informed:InformedRegimeHBD@results/stress/informed_rec5.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -27.74116005934775,
+  "mean_reward": -0.013760496061184398,
+  "score": 0.013760496061184398,
+  "mean_comfort": -2.9736878356981242e-05,
+  "mean_elec_cost": -0.011155486084406547,
+  "mean_gas_cost": 0.0,
+  "mean_elec_carbon": -0.002575272896816761,
+  "mean_gas_carbon": 0.0,
+  "terms_residual_max": 3.6421773583206196e-09,
+  "worst_step_reward": -0.04861218482255936,
+  "num_ahus": 4,
+  "num_zones": 39,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 7.491136067000298,
+    "policy_init": 0.24154085600002873,
+    "policy": 2.544757943011973,
+    "sim": 103.52552107599422,
+    "reward_terms": 8.631822386010754,
+    "wall": 122.46104231899972
+  }
+}

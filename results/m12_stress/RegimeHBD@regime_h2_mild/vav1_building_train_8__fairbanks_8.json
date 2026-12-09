@@ -1,0 +1,32 @@
+{
+  "scenario": "vav1_building_train_8/fairbanks_8",
+  "policy": "sbx.controller.hbd_regime:RegimeHBD@results/m6_regime/params/regime_h2_mild.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -26.470425787039858,
+  "mean_reward": -0.013130171521349135,
+  "score": 0.013130171521349135,
+  "mean_comfort": -1.383854847748605e-05,
+  "mean_elec_cost": -0.000709288198408225,
+  "mean_gas_cost": -0.0029076404317681516,
+  "mean_elec_carbon": -0.00015995621568040184,
+  "mean_gas_carbon": -0.009339447961238765,
+  "terms_residual_max": 1.1274406852557206e-08,
+  "worst_step_reward": -0.22470173239707947,
+  "num_ahus": 3,
+  "num_zones": 30,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 2.922073095000087,
+    "policy_init": 0.0863163940002778,
+    "policy": 2.7927016780204212,
+    "sim": 84.32558072298525,
+    "reward_terms": 7.531398765001541,
+    "wall": 97.6721066580003
+  }
+}

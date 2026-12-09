@@ -557,6 +557,50 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
 - 30-day kit (15 scenarios, mean per-scenario gain vs HBD): m16_lead +0.85%, regime_h2 +1.99%, **regime_h2_mild
   +2.16%** (+1.30% vs m16_lead; mean score 0.00899 vs 0.00911). Best local candidate so far, but its mild margins
   move against the public signal (MARGIN_SIGMA 0) — hence the two h2mild probes.
+- **Group ablation (`results/m9_abl`, 30-day kit, mean per-scenario gain vs probe_mild_margin = public 0.00944):**
+  h2mild +0.64%, +H2 observer group (`abl_obs`) +0.58%, h2mild_nbmargin +0.49%, +H2 weights +0.06%, +H2 hot water
+  −0.01%, +H2 setback/occ 0.00%, +H2 lead −0.13%. H2's gain is almost all the observer group. Calibration: local
+  30-day puts probe_mild_margin +0.72% over m16_lead; public gave +0.85% (0.00952 → 0.00944). Same direction.
+  New probe `p2_h2obs` = probe_mild_margin + H2 observer group (params `probe2_h2obs.json`).
+- **Round-2 public results (Dec 9, base 0.00944):** observer15 (Kaggle notebook 91da9bed83 v5) **0.00943**, nblead (v4)
+  **0.00943**, widemargin (v6) **0.00948**. Observer 1.5× and notebook lead: neutral (within noise). Wider margins hurt,
+  and h1's narrower ones hurt too, so the notebook margins sit near the public optimum. Mild-set constant tuning has
+  ~0 public headroom left; pending: h2obs, h2mild, h2mild_nbmargin.
+- **Comfort on generated small buildings (`results/m10_test_comfort`, probe_mild_margin, test split, 56 × 7 d):**
+  mean 0.00751, comfort 2.3% of score, 39% of it at 06 h, 25% at 07 h. Only two scenarios lose much: 1027/fairbanks_0205
+  17.7% and 1040/fairbanks_0205 7.0%; all others ≤ 3%, 41 of 56 ≤ 0.1%. So comfort is not a hidden 5% on small
+  buildings either; it sits in deep-cold February Monday warm-ups (capacity-limited, see Dec 5).
+- **h2mild public (Dec 9): `p2_h2mild` 0.00935 (new best; inference.py sha 38899367), `p2_h2mild_nbmargin` 0.00936.**
+  Public gain vs 0.00944: +1.0% / +0.85%; local 30-day predicted +0.64% / +0.49%: same order, public slightly larger.
+  With H2's observer group the margins no longer matter (MARGIN_SIGMA 0 is fine). 30-day kit ranking keeps
+  transferring. Pending: `p2_h2obs` (local +0.58%).
+- **Wide oracle (Dec 9, `sbx/oracle/wide.py`, `results/m11_wide/`, over regime_h2_mild):** hourly bit-exact branching on
+  weekdays 02–19 h, 12 arms held 1 h (band ±0.5 K, hot water 320/350 K, comfort weight ×0.3/×3, electricity weight
+  ×0.5/×2, all AHUs off "coast", preheat, 15 C floor), scored on 6 h lookahead. Base-only replay reproduces the plain
+  score exactly. Gains: fairbanks_8 −0.14% (2 d), phoenix_4 +0.17% (2 d), atlanta_8 +2.20% (3 d; one Tuesday 05:00
+  "coast" = warm-up started too early), singapore_8 +0.18% (3 d). (First smoke run's +11.9% on atlanta_8 was an
+  end-of-horizon artifact: a decision in the last hour saved warm-up energy whose comfort cost fell after the run; fixed
+  by not deciding within one lookahead of the end.) **Clairvoyant hourly mode choice is worth ~0–2% on kit buildings:
+  the 5% is not in operating decisions of this kind.** Kit configs fix all device constants (fan 0.9, VAV 2.0 m3/s,
+  water factor 0.108, recirc 0.7) and vary only envelope/mass and occupancy (1 or 2 per zone).
+- **Device stress suite (Dec 9, `results/stress/` build.py + run.sh, `results/m12_stress`, regime_h2_mild, 6 kit
+  scenarios × 8 variants × 7 d; `sbx/controller/hbd_informed.py` = same controller told the true constants).** Score
+  change vs unmodified (mean over 6): VAV max flow 1.0 −0.7%, 4.0 +8.9% worse; reheat water factor ×0.5 +84% worse
+  (heating scenarios +67..+361%, comfort 4–12%), ×2 +4.8%; fan efficiency 0.6 +3.0%; recirculation cap 0.5 +22%; AHU
+  max flow 6 m3/s 0%. Informed vs plain: water ×0.5 +26.6% (40–78% on heating scenarios), water ×2 +4.6%, recirc 0.5
+  +4.2% (up to 13%), fan 0.6 +0.2%. HBD's hard-coded COIL_WK (0.108) and RECIRCULATION_CAP are fragile; the
+  recirculation cap is observable (outside-air / supply-air flow sensors), the water factor is not (no water-flow or
+  return-water sensor). **But the organisers' generator (`smart_control/utils/scenario_generator.py`) hard-codes
+  vav_reheat_water_flowrate 0.108, VAV_MAX_AIR_FLOWRATE 2.0 and max_recirculation 0.7 (fan_efficiency default 0.9), so
+  hidden scenarios almost surely use the kit constants: this fragility probably does not explain the public gap.**
+  What the generator does vary: floor plan (size, shape, floors, room sizes), zones per AHU / number of AHUs,
+  materials, weather, occupancy.
+- **Next (Vertex, `bash results/m13_oracle/run.sh`):** wide oracle over regime_h2_mild on the 10 most expensive
+  deep-cold scenarios (7 large: 2000/2007 fairbanks_1126, 2004/2005/2006 fairbanks_0205, 2001 fairbanks_1015,
+  2006 minneapolis_0205; 3 small: 1027/1040/1012 fairbanks_0205), 7 d, 9 arms (dropped shift+, cw3, ew0.5: never won),
+  6 h lookahead. Large-building smoke test (2006/fairbanks_0205, 2 d, 2 arms): 0.25 s/step incl. copies, replay exact.
+  Estimate 5–7 h on 10 cores; `<name>.partial.json` checkpoints after each decision. These scenarios score 0.03–0.07
+  vs ~0.005 typical, so they dominate a plain mean: >= 10% here would be the 5% overall.
 5. Find the ≥ 5% structural gain the field has (see context above): large buildings in deep cold are the lead
    hypothesis (most expensive scenarios, comfort-limited warm-up, hidden building sizes).
 

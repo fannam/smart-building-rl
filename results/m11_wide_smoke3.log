@@ -1,0 +1,3 @@
+building_train_7/atlanta_8         base 0.00526 oracle 0.00514 gain +2.20%  wins {'base': 11, 'hw350': 4, 'cw0.3': 4, 'hw320': 10, 'ew2': 2, 'coast': 1, 'cw3': 2}  984s
+building_train_1/singapore_8       base 0.00519 oracle 0.00518 gain +0.18%  wins {'base': 32, 'coast': 1, 'cw0.3': 1}  1492s
+2 scenarios done -> results/m11_wide/smoke3
