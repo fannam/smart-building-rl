@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_7/phoenix_3",
+  "policy": "sbx.controller.hbd:HeatBalanceDispatchPolicy",
+  "max_steps": null,
+  "steps": 8641,
+  "terminated_naturally": true,
+  "total_reward": -46.191091728469445,
+  "mean_reward": -0.005345572471758991,
+  "score": 0.005345572471758991,
+  "mean_comfort": -2.2304875622324744e-05,
+  "mean_elec_cost": -0.004313849704174183,
+  "mean_gas_cost": -1.7363905684390836e-06,
+  "mean_elec_carbon": -0.0010020979793203745,
+  "mean_gas_carbon": -5.583438977293159e-06,
+  "terms_residual_max": 1.861007487002908e-09,
+  "worst_step_reward": -0.0416889525949955,
+  "num_ahus": 4,
+  "num_zones": 36,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 2.374214133000123,
+    "policy_init": 0.08984282699998403,
+    "policy": 9.142348662009454,
+    "sim": 249.87543756099922,
+    "reward_terms": 23.839572124003098,
+    "wall": 285.3406932400003
+  }
+}

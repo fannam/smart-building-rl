@@ -502,6 +502,47 @@ zones (416, 378 m2) warm 0.9 K/h from 1–2 C after the weekend. So the plant is
   preheating a capacity-limited zone for 15–20 h at −38 C costs about the comfort it buys back. Kit (10 scenarios):
   just-in-time −0.18% (unchanged on 8). Not pursued; a per-zone cost test would need per-zone occupancy, which HBD lacks.
 
+**Public probes and 30-day transfer (Dec 8–9).** Public LB (lower is better): notebook HBD 0.00953, h1 0.00951,
+RegimeHBD m16 0.00948, m16_lead 0.00946 (b8432aa). Mild-group probes (m16_lead with one group of the mild set back
+at notebook values; `results/probes/mild_*`, `results/m6_regime/params/probe_mild_*.json`): **margin 0.00944 (current
+best: Kaggle notebook 69c7385d02 v2)**, observer 0.00952, occupancy 0.00946, hot water 0.00947. So h1's public gain is
+the observer / zone-model group (ZONE_J, MASS_W, MASS_RATE, GAIN_STEP, DISTURBANCE_RATE, GAIN_RATE); h1's smaller
+margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5) in any new mild set.
+- 30-day kit check (`results/m7_30d`, 15 kit scenarios × 8640 steps, m16_lead vs HBD; mean of per-scenario gains):
+  days 0–7 +3.2%, days 7–30 +0.4%, **full +0.81%** vs public +0.7%. **Use 30-day kit runs (~20 min locally, 8–10
+  workers) to validate candidates; 7-day gains run ~4× optimistic.** The gain sits in the Monday 03–06 h warm-up
+  (+11..+40% on those hours; h1's mild LEAD_* pins the lead at 0.75 h, the notebook's lead_scale walks down 4%/day
+  to its 0.5 floor by ~day 17). Weekends score exactly 0 (HVAC off; the reward has no weekend mask). Monday 06–06 costs
+  ~1.6× a normal weekday (reheat after the weekend, ~10–15% of the score).
+- Warm-starting HBD's online estimates (lead_scale 0.5, gain 0.65×) on days 0–7: +0.26% only. Under m16_lead the zone
+  gain never settles (drifts to 1.1–2.5×) and the score barely depends on it. Not pursued.
+- m16_lead score by term (30 d, kit): electricity cost 47%, gas carbon 29%, electricity carbon 11%, gas cost 10%,
+  comfort 3%; occupied hours 87%, pre-open warm-up 13%. Device-model audit: chiller = airflow × (mixed − supply) / COP
+  3.5 (constant), fans linear in flow × pressure, boiler bills burner heat 1:1 (no efficiency curve), VAV coil
+  effectiveness capped at 1 and discharge at 308.15 K, max_recirculation 0.7 set in every scenario config. HBD is at
+  every cooling corner; no accounting gap found. Per-zone occupancy is 1 occupant per zone (empty 26–46% of occupied
+  zone-steps) but not observable; oracle bounds stand (~1% supervisory, ~3.7% occupancy).
+- Context: the public leader is 0.00837 and 100+ teams are below 0.0090, so a structural gain of ≥ 5% exists that we
+  have not found. Kaggle discussion pages need JavaScript (not readable by our fetch); thread title seen: "Round 2
+  rules: per-zone state estimation, state between scenarios, hidden building sizes" (content unknown; ask the user).
+- H2 (Vertex, 20 gens, popsize 14, 7 d, `results/tune/h2_mild`, `h2_cold`): mean-candidate gain vs start in gens 16–20
+  ~+1.0% (mild) and ~+1.3% (cold) on 7-day windows. Mild set moves margins the wrong way per the probes (MARGIN_SIGMA
+  → 0) and GAIN_RATE −81%; cold set sets LEAD_BASE = LEAD_PER_K = 0 (fixed 0.47 h warm-up in deep cold, tuned on small
+  buildings only) and GAIN_RATE −98%. Param files: `results/m6_regime/params/regime_h2.json` (both H2 sets),
+  `regime_h2_mild.json` (H2 mild + m16_lead cold).
+
+**Open (Dec 9):**
+1. `results/m8_large_cold` (HBD and m16_lead, test_large deep/cold winter strips, 14 scenarios × 7 d): is the large
+   deep-cold comfort weak spot (10–19% of score, seen on TunablePolicy) also there for HBD? Analysis:
+   `python results/m8_large.py results/m8_large_cold` (per-scenario score, comfort share, comfort by hour).
+2. `results/m8_chain.sh` (queued after 1): 30-day kit runs of regime_h2 and regime_h2_mild into `results/m7_30d`
+   (compare with `RegimeHBD@regime_m16_lead` there), then regime_h2 on the large cold set. Done-flag:
+   `results/m8_chain.done`.
+3. Next candidate: mild = h1 observer group + notebook margins + only those H2 changes that survive 2; cold from H2
+   only if it does not hurt large deep cold. Validate with 30-day kit runs before any submission.
+4. Find the ≥ 5% structural gain the field has (see context above): large buildings in deep cold are the lead
+   hypothesis (most expensive scenarios, comfort-limited warm-up, hidden building sizes).
+
 ## Compute
 
 | Resource | Use |
