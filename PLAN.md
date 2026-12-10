@@ -601,6 +601,22 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   6 h lookahead. Large-building smoke test (2006/fairbanks_0205, 2 d, 2 arms): 0.25 s/step incl. copies, replay exact.
   Estimate 5–7 h on 10 cores; `<name>.partial.json` checkpoints after each decision. These scenarios score 0.03–0.07
   vs ~0.005 typical, so they dominate a plain mean: >= 10% here would be the 5% overall.
+- **m13 result (Dec 10, Vertex, SET=wide, 30 scenarios × 7 d, 9 arms, 6 h lookahead; `results/m13_oracle/out`,
+  log `results/m13_oracle.log`; large buildings took ~12.5 h):** realized oracle vs plain regime_h2_mild: plain mean
+  0.02044 → 0.02044 (**−0.02%**), mean of per-scenario gains +0.70%. On the six costliest (0.040–0.069: 2000/2007
+  fairbanks_1126, 2006/2004/2005/1040 fairbanks_0205) the oracle is **worse** (−0.1..−2.2%), although each decision's
+  own 6 h lookahead predicted +1.7..+4.5%. Best realized: 1027/fairbanks_0205 +3.9%, 2003/fairbanks_1015 +3.6%,
+  1027/fairbanks_0319 +3.6%, 2001/fairbanks_1015 +3.2%; hot/mild ±0.9% (denver_0319 +1.8%). Predicted gain by arm:
+  coast 54%, cw0.3 20%, hw320 12%, floor15 6%, ew2 5%. Reading: in deep cold the arms that look good over 6 h
+  (coasting, lower comfort weight) borrow heat from the building mass and repay it later, beyond the lookahead, at a
+  higher price; a greedy clairvoyant over these modes cannot beat the controller where the score is decided.
+  **No sign of a >= 5% gain from operating decisions in any regime tested (kit, small, large; cold, mild, hot).**
+- **H3 (set up Dec 10, Vertex: `bash results/h3/run.sh`):** CMA-ES on the mild set only, full 30-day windows, tune split
+  (mild-active, cold-weighted draw), 8 scenarios × popsize 14, sigma 0.05, start = regime_h2_mild's mild set
+  (`results/h3/init_mild.json`), cold set / threshold from regime_h2_mild (SBX_REGIME_BASE). 30 workers, --max-hours 11,
+  resumable. Output `results/tune/h3_mild`, log `results/h3.log`. Afterwards: regime file = H3 mean mild + h2 cold,
+  30-day kit check against regime_h2_mild (`results/m7_30d`) before any submission. Hot water is already tuned
+  (HOT_WATER_ACTIVE/IDLE); the oracle's 15 C pre-Monday floor is not added (a night floor lost 3–10% on kit, Dec 5).
 5. Find the ≥ 5% structural gain the field has (see context above): large buildings in deep cold are the lead
    hypothesis (most expensive scenarios, comfort-limited warm-up, hidden building sizes).
 
