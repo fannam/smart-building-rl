@@ -856,6 +856,7 @@ class TrackedRegimeHBD(RegimeHBD):
         self.unsure = True                 # until an empty building gives a known start
         self.coil_day = []                 # building reheat (W) over the last 24 h, per step
         self.blocked = np.zeros(n, dtype=bool)   # zones an ambiguous event may have touched today
+        self.arrival_evidence = np.zeros(n)      # largest pulse each zone showed at an arrival today
         self.parent_state = None
         self.tstats = {"rows": 0, "events": 0, "fallbacks": 0, "trusted_rows": 0, "unsure_events": 0}
 
@@ -908,6 +909,9 @@ class TrackedRegimeHBD(RegimeHBD):
             if np.isfinite(dC) and dC != 0:
                 k = int(round(abs(dC)))
                 step = np.zeros(self.nz)
+                if dC > 0:
+                    # Arrival evidence per zone today: a zone that lost an arrival to a neighbour still shows a pulse.
+                    self.arrival_evidence = np.maximum(self.arrival_evidence, pulse)
                 if dC > 0:                                   # arrivals: the largest positive pulses
                     for _ in range(k):
                         z = int(np.argmax(pulse - step * 1.0))
@@ -944,6 +948,7 @@ class TrackedRegimeHBD(RegimeHBD):
                 self.nhat[:] = 0
                 self.unsure = False
                 self.blocked[:] = False
+                self.arrival_evidence[:] = 0.0
         self._rls(x, y)
         self.rows += 1
         self.tstats["rows"] += 1
@@ -1005,7 +1010,7 @@ class TrackedRegimeHBD(RegimeHBD):
         self.tstats["trusted_rows"] += 1
         gone = self.entered & ~occupied & ~self.blocked
         if self.tracker_cfg["mode"] == "gone+never" and hour >= float(self.tracker_cfg["never_hour"]):
-            gone |= ~self.entered & ~self.blocked
+            gone |= ~self.entered & ~self.blocked & (self.arrival_evidence < float(self.tracker_cfg["min_margin"]))
         # Never release less than the parent would on its own: blocked or untracked zones keep its own releases.
         own_released, own_leaving, own_day_off = self.parent_state
         if own_leaving and not own_day_off:
@@ -1015,7 +1020,7 @@ class TrackedRegimeHBD(RegimeHBD):
         self.day_off = False
 
 
-TRACKER = {'heating_off': False, 'min_outside_c': 0.0, 'mode': 'gone'}
+TRACKER = {'heating_off': False, 'min_outside_c': 0.0, 'mode': 'gone+never', 'never_hour': 13.0}
 
 
 class TunedPolicy(TrackedRegimeHBD):

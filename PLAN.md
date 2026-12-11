@@ -707,6 +707,17 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   Candidate `results/probes/p5_tracked_warm` (sha 668b73bd; `--tracker '{"mode": "gone", "heating_off": false,
   "min_outside_c": 0.0}'`), = evaluated controller step for step (atlanta_8, denver_6). Supersedes p4_tracked.
   Expected public ≈ 0.00935 × (1 − 0.9..1.3%) ≈ 0.0092.
+- **More release rules (Dec 11, evening).** Occupants never return the same day (6 scenarios, ~950 departures: 0
+  returns). Ceilings (oracle, 15 kit × 30 d): deeper release (released zones at the idle setback) = no change (+2.64%
+  → +2.64%; the release depth never binds); "vacant" (release every currently empty zone, pre-arrival too) −18.3%
+  (zones cannot recover after arrival) — dead ends. Tracker gone+never: released from 12:00 +0.57% / +0.29% (missed
+  arrivals); + arrival evidence (a never-entered zone must show no arrival pulse ≥ 0.3 today) +1.69% / +0.94%
+  (phoenix_5 +0.25%: occupants arriving 12:10/12:40 into zones already released). All 30 kit configs have
+  latest_expected_arrival_hour = 12 and arrivals are drawn while the local hour ≤ 12, so the window closes at 13:00:
+  **never_hour 13: kit +1.89% mean / +1.21% plain, 14/15, worst −0.11%; holdout train_2/4/5 +1.60% / +1.17%, 14/15,
+  worst 0.00%** (gone: kit +1.60/+1.05, holdout +1.13/+0.86). Candidate `results/probes/p6_never13` (sha 778dd501;
+  `--tracker '{"mode": "gone+never", "never_hour": 13.0, "heating_off": false, "min_outside_c": 0.0}'`) = evaluated
+  controller over 1440 steps (phoenix_3, phoenix_5). Expected public ≈ 0.00935 × (1 − 1.2..1.8%) ≈ 0.0092.
 - 30-day device split, all 30 kit scenarios (`results/energy/h2mild_30d.json`): mean 0.00657; gas 49.8%, cooling
   41.8%, fans 6.3%, comfort 1.0%; fairbanks_1 (0.0418): 00–06 h 24%, 06–09 h 29%.
 5. Find the ≥ 5% structural gain the field has (see context above): large buildings in deep cold are the lead

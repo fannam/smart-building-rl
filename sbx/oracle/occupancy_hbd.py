@@ -29,7 +29,7 @@ from sbx.controller.hbd_regime import RegimeHBD
 
 
 class OracleOccHBD(RegimeHBD):
-    mode = "gone"          # "gone" or "gone+never"
+    mode = "gone"          # "gone", "gone+never", or "vacant" (every currently empty zone)
     never_hour = 12.0
     true_occ = None        # per-zone occupancy of the previous step, set by the harness
 
@@ -51,6 +51,8 @@ class OracleOccHBD(RegimeHBD):
         gone = self._occ_seen & ~occ
         if self.mode == "gone+never" and hour >= self.never_hour:
             gone |= ~self._occ_seen
+        if self.mode == "vacant":                 # every zone empty right now, before arrival as well as after departure
+            gone = ~occ
         self.released = gone
         self.leaving = bool(gone.any())
         self.day_off = False
