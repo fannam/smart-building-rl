@@ -1,0 +1,33 @@
+30 scenarios, 30 d.  cold-weighted score 0.00950  (comfort 0.00020)
+                              blower  air_conditioning              pump  electric_heating        gas_boiler
+cold-weighted         0.00047 (  5%)    0.00229 ( 24%)    0.00005 (  1%)    0.00000 (  0%)    0.00649 ( 68%)
+deep cold             0.00074 (  3%)    0.00000 (  0%)    0.00020 (  1%)    0.00000 (  0%)    0.02256 ( 93%)
+other                 0.00038 (  8%)    0.00305 ( 66%)    0.00001 (  0%)    0.00000 (  0%)    0.00113 ( 24%)
+
+cold-weighted loss by local hour (all devices) and the biggest device:
+  00h 0.00000  gas_boiler
+  01h 0.00000  gas_boiler
+  02h 0.00000  gas_boiler
+  03h 0.00010  gas_boiler
+  04h 0.00031  gas_boiler
+  05h 0.00127  gas_boiler
+  06h 0.00142  gas_boiler
+  07h 0.00099  gas_boiler
+  08h 0.00078  gas_boiler
+  09h 0.00059  gas_boiler
+  10h 0.00056  gas_boiler
+  11h 0.00051  gas_boiler
+  12h 0.00048  gas_boiler
+  13h 0.00045  gas_boiler
+  14h 0.00042  gas_boiler
+  15h 0.00039  gas_boiler
+  16h 0.00036  gas_boiler
+  17h 0.00034  gas_boiler
+  18h 0.00032  gas_boiler
+  19h 0.00003  gas_boiler
+  20h 0.00000  gas_boiler
+  21h 0.00000  gas_boiler
+  22h 0.00000  gas_boiler
+  23h 0.00000  gas_boiler
+
+occupied-step share of each device's loss: {'blower': '86%', 'air_conditioning': '94%', 'pump': '64%', 'electric_heating': '0%', 'gas_boiler': '75%'}

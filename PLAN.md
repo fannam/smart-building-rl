@@ -637,6 +637,63 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   scenarios (≈ one scenario if the board uses ~7–11), hot (> 30 C) ≈ 41–46%. With public scores ~0.02–0.04 for a
   deep-cold kit scenario vs ~0.005–0.014 for others, the one deep-cold scenario likely carries 25–45% of the public
   mean. Public ≈ kit 30-day: h2mild kit 30 d mean 0.00899 (15 scenarios) vs public 0.00935.
+- **Perfect occupancy sensing ceiling (Dec 11, `sbx/oracle/occupancy_hbd.py`, `results/m17_occ`, 15 kit × 30 d vs
+  regime_h2_mild):** HBD's own release logic fed the true per-zone occupancy one step late. "gone" (release zones whose
+  occupants left for the day): **+2.64%** mean per-scenario, +2.17% plain mean, better on 15/15 (phoenix_3 +5.3%,
+  denver_5 +4.6%, fairbanks_1 +1.5%). "gone+never" (also zones nobody entered by 12:00): **+3.50%** / +2.66%, 15/15
+  (phoenix_3 +8.7%, denver_5 +7.4%). With public ≈ 1.2–1.5× local gains, that is ~0.0090–0.0091: the gap. HBD's own
+  detector (notebook's thermal sensing) captures little of it. Next: build a sharper per-zone detector (the zone
+  readings are nearly noise-free; one occupant = 70 W) and measure how much of the ceiling it reaches.
+- **Detector anatomy (Dec 11, `sbx/oracle/occ_log_hbd.py` logs in `data/occ_logs_hbd`, 6 kit × 7 d):** the
+  num_occupants observation equals the true total exactly 2 steps earlier (6/6 scenarios), so the time of every
+  arrival/departure is known; only the zone is unknown. HBD's own sensing (13–19 h, 4 scenarios): **precision 1.00**
+  (never released an occupied zone), recall 0.46–0.61 of empty zone-time, credits 55–78% of departures. Attribution by
+  the change of HBD's per-zone load estimate across an isolated single departure: true zone −65 W median (≈ one
+  occupant) but other zones' changes have heavy tails (5% below −92 W, 1% below −177 W): top-1 only 0.44, worse than
+  HBD. A per-zone linear regression on HBD's logged inputs leaves 14–20 mK/step residual vs an occupant effect of
+  0–6 mK (closed-loop cancellation). The noise is HBD's approximate HVAC heat model (delivered heat per zone), not the
+  sensors. Path to the ceiling: an exact replica of the simulator's VAV/coil/AHU equations from observable commands and
+  sensors, so each zone's delivered heat is known exactly and the residual is mostly the occupant.
+- **Exact zone heat + per-zone occupancy tracker (Dec 11, `sbx/controller/zone_heat.py`):** the simulator's box,
+  coil and mixing equations evaluated on the observation reproduce each zone's HVAC heat to float precision (validated
+  vs the simulator on 3 scenarios × 2 days: conductance, supply temperature, coil and air heat errors < 0.02 W). Decoding
+  traps: the AHU supply-temperature sensor echoes the setpoint (true supply = min(setpoint, recirc mix) while on; mix
+  uses the flow-weighted start-of-step zone temperatures); the outside sensor reads one step ahead; the water
+  temperature the coils saw is the previous observation's; pressures/temperatures arrive raw, damper/valve normalized;
+  meta floor_plan/zone_map do not give room areas, so internal gains (10 W/m² × 1.0/0.2 comfort schedule) are learned
+  per zone. Per-zone ARX(3) on [known heat incl. 70 W × count/nz, own temperature lags, comfort-schedule lags, outside,
+  mean of other zones], fitted on days 1–3 only (no labels): innovation noise 0.10–0.16 person-equivalents per step; an
+  arrival/departure is a one-step pulse of ≈ +0.9–1.0 person in the true zone, one step after the num_occupants change.
+  Online tracker (pulse vs mean of the previous 3 steps, integer steps constrained to the count change, reset when the
+  count is 0), held-out days 4–7, 08–19 h, 6 kit scenarios: **occupied-status accuracy 0.968–1.000** (2 scenarios
+  perfect). Analysis scripts in the session scratchpad; logs in `data/occ_replica`. Next: online RLS version inside
+  RegimeHBD driving the release logic (the "gone+never" ceiling was +3.5% local), then 30-day kit.
+- **TrackedRegimeHBD 30-day kit (Dec 11, `sbx/controller/hbd_tracked.py`, `results/m7_30d`, vs regime_h2_mild):**
+  online RLS version of the tracker; people regressor = count spread evenly (feeding back its own guesses compounded
+  errors: 79–91% accuracy); arms only at an empty building. Versions:
+  1. no safety: gone −8.8%, gone+never −17.6% (comfort; fairbanks_1 comfort ×18).
+  2. day kill on any ambiguous event (margin < 0.5): +0.62% / +0.74%, 15/15 wins, but in control on few days.
+  3. per-zone blocking (margin < 0.3 blocks the zones involved for the day) + off in RegimeHBD's cold set:
+     **gone +0.99% mean per-scenario (ceiling +2.64%), plain mean only +0.25%, 10/15 wins**; mild/hot scenarios
+     reach most of their ceiling (phoenix_5 +2.54/2.87, denver_7 +2.42/3.23, denver_6 +2.36/4.10, singapore_8
+     +1.02/1.22), heating-season ones lose on comfort (fairbanks_8 −2.6%, fairbanks_1 −0.4, fairbanks_7 −0.5,
+     atlanta_2 −0.5). gone+never +0.14% (never-entered releases cost comfort): dropped.
+  Margin calibration (~2,200 events, 5 scenarios): mild weather wrong assignments all have margin ≤ 0.14, correct
+  ones ≥ 0.5 in 94%; deep cold 71–88% correct and some wrong ones have margins up to 2.7. Per-event accuracy by outside
+  temperature: fairbanks_8 80% below −10 °C, 93% at −10..0, 100% above 0; atlanta_2 95–99%; not tied to reheat.
+  Mechanism of the remaining loss: a few confident wrong releases per day; in heating a released occupied zone costs
+  more comfort than the release saves. Not a submission candidate yet (plain-mean +0.25%).
+- **Heating gate (Dec 11):** per-weekday effect of tracker releases (version 3) vs the base run's heating share of
+  the day's cost, 315 weekdays: no heating (135 days) +0.10% of the scenario score per day, 67% positive; any heating
+  ≈ 0 (−0.008..+0.02%). Rule `heating_off`: releases only if the building's reheat over the last 24 h (from ZoneHeat)
+  averaged below 70 W. 30-day kit, gone: **+0.97% mean per-scenario, plain mean +0.78%, 13/15 wins**; deep cold
+  neutral (+0.05%); losses atlanta_2 −1.32% (one weekday, 09–12 h comfort: a confident wrong release) and denver_7
+  −0.01%. Submission candidate `results/probes/p4_tracked` (inference sha aa3933bd; `python -m submission.build
+  --regime results/m6_regime/params/regime_h2_mild.json --tracker '{"mode": "gone"}'`); built notebook = evaluated
+  controller step for step (phoenix_5, denver_6, 864 steps, 0 controller errors). Expected public ≈ 0.00935 × (1 −
+  0.8..1.2%) ≈ 0.0092–0.00928. Not yet the 0.0090 target: the rest of the ceiling is in heating days and arrivals.
+- 30-day device split, all 30 kit scenarios (`results/energy/h2mild_30d.json`): mean 0.00657; gas 49.8%, cooling
+  41.8%, fans 6.3%, comfort 1.0%; fairbanks_1 (0.0418): 00–06 h 24%, 06–09 h 29%.
 5. Find the ≥ 5% structural gain the field has (see context above): large buildings in deep cold are the lead
    hypothesis (most expensive scenarios, comfort-limited warm-up, hidden building sizes).
 

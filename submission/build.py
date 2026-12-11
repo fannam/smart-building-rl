@@ -116,9 +116,13 @@ def _hbd_source(params: dict) -> str:
 
 MARKER = ROOT / "sbx" / "controller" / "hbd_marker.py"
 MARKER_START = "SATURDAY = 5"
+ZONE_HEAT = ROOT / "sbx" / "controller" / "zone_heat.py"
+ZONE_HEAT_START = "AIR_CP, AIR_RHO"
+TRACKED = ROOT / "sbx" / "controller" / "hbd_tracked.py"
+TRACKED_START = "LAGS = 3"
 
 
-def _regime_source(cfg: dict, marker: dict | None = None) -> str:
+def _regime_source(cfg: dict, marker: dict | None = None, tracker: dict | None = None) -> str:
     """hbd.py as in _hbd_source, then sbx/controller/hbd_regime.py from REGIME_KEYS on, with the names it imports from
     sbx.controller.hbd_tunable (BASE, PARAMS, DEFAULTS) defined inline, plus a TunedPolicy fixing the regime config."""
     from sbx.controller.hbd_tunable import PARAMS
@@ -136,10 +140,28 @@ def _regime_source(cfg: dict, marker: dict | None = None) -> str:
             f"# tuned by CMA-ES (sbx/tune.py), chosen by a 24 h average of the outdoor temperature.\n{bar}\n"
             "from typing import Any, Mapping  # noqa: E402\n\n"
             f"BASE = {HBD_CLASS}\nPARAMS = {names}\nDEFAULTS = {{k: float(getattr(BASE, k)) for k in PARAMS}}\n\n\n"
-            f"{body.rstrip()}\n\n\nREGIME_PARAMS = {fixed}\n\n\n" + _tuned_class(marker))
+            f"{body.rstrip()}\n\n\nREGIME_PARAMS = {fixed}\n\n\n" + _tuned_class(marker, tracker))
 
 
-def _tuned_class(marker: dict | None) -> str:
+def _tracker_source(tracker: dict) -> str:
+    """sbx/controller/zone_heat.py and hbd_tracked.py from their constants on, plus a TunedPolicy over TrackedRegimeHBD."""
+    bar = "# " + "-" * 111
+    heat, tracked = ZONE_HEAT.read_text(), TRACKED.read_text()
+    assert heat.count(ZONE_HEAT_START) == 1 and tracked.count(TRACKED_START) == 1, "tracker layout changed"
+    return (f"{bar}\n# Per-zone occupancy tracker (ours): sbx/controller/zone_heat.py rebuilds each zone's HVAC heat from the\n"
+            f"# observation; sbx/controller/hbd_tracked.py learns per-zone models online and releases zones it tracked as left.\n"
+            f"{bar}\nimport math  # noqa: E402\nimport re  # noqa: E402\n\n"
+            f"{heat[heat.index(ZONE_HEAT_START):].rstrip()}\n\n\n"
+            f"{tracked[tracked.index(TRACKED_START):].rstrip()}\n\n\nTRACKER = {json.dumps(tracker, sort_keys=True)}\n\n\n"
+            "class TunedPolicy(TrackedRegimeHBD):\n"
+            "    def __init__(self, building_meta_data, action_spec=None):\n"
+            "        super().__init__(building_meta_data, action_spec, {**REGIME_PARAMS, \"tracker\": TRACKER})\n")
+
+
+def _tuned_class(marker: dict | None, tracker: dict | None = None) -> str:
+    if tracker is not None:
+        assert marker is None, "--marker and --tracker do not combine"
+        return _tracker_source(tracker)
     if marker is None:
         return ("class TunedPolicy(RegimeHBD):\n"
                 "    def __init__(self, building_meta_data, action_spec=None):\n"
@@ -185,10 +207,10 @@ def load_params(path: Path | None, hbd: bool = False) -> dict | None:
 
 
 def build_inference(params: dict | None = None, hbd: bool = False, regime: dict | None = None,
-                    marker: dict | None = None) -> str:
+                    marker: dict | None = None, tracker: dict | None = None) -> str:
     sanitizer = inspect.getsource(sbx_env.Sanitizer)
     if regime is not None:
-        return _regime_source(regime, marker) + WRAPPER.format(sanitizer=sanitizer.rstrip(), controller="TunedPolicy")
+        return _regime_source(regime, marker, tracker) + WRAPPER.format(sanitizer=sanitizer.rstrip(), controller="TunedPolicy")
     if hbd:
         if params is None:
             raise ValueError("--hbd needs --params (the untuned notebook is public already)")
@@ -214,6 +236,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--regime", type=Path, default=None, help="RegimeHBD parameter file (mild/cold sets, threshold)")
     ap.add_argument("--marker", type=json.loads, default=None,
                     help='with --regime: measurement probe, e.g. \'{"class": "large", "hours": [0, 6], "min_area_m2": 10000}\'')
+    ap.add_argument("--tracker", type=json.loads, default=None,
+                    help='with --regime: per-zone occupancy tracker config, e.g. \'{"mode": "gone"}\'')
     a = ap.parse_args(argv)
     if a.regime and (a.params or a.hbd):
         ap.error("--regime takes its own parameter file; do not combine with --params/--hbd")
@@ -221,7 +245,9 @@ def main(argv: list[str] | None = None) -> None:
     regime = load_regime(a.regime) if a.regime else None
     if a.marker is not None and regime is None:
         ap.error("--marker needs --regime")
-    code = build_inference(params, a.hbd, regime, a.marker)
+    if a.tracker is not None and regime is None:
+        ap.error("--tracker needs --regime")
+    code = build_inference(params, a.hbd, regime, a.marker, a.tracker)
     (HERE / "inference.py").write_text(code)
     sha = hashlib.sha256(code.encode()).hexdigest()
     what = CONTROLLER_CLASS if params is None else f"TunablePolicy over {TUNABLE_BASE} ({len(params)} tuned parameters)"
@@ -241,6 +267,10 @@ def main(argv: list[str] | None = None) -> None:
                   "Sensing* written by another competitor, embedded unmodified. Ours: the weather regime that switches "
                   "between two tuned sets of its own constants (`RegimeHBD`, `REGIME_PARAMS`), the sanitizer and "
                   "the fallback wrapper after it.")
+    if a.tracker is not None:
+        what += " + per-zone occupancy tracker"
+        credit += (" Also ours: the per-zone occupancy tracker (`ZoneHeat`, `TrackedRegimeHBD`), which rebuilds each "
+                   "zone's HVAC heat from the observation and releases zones whose occupants it tracked leaving.")
     header = (f"# Smart Buildings submission: `{what}` + safety layer\n\n"
               f"{credit}\n\nInference code SHA256: `{sha}`.")
     nb = {"cells": [cell("markdown", header), cell("code", SETUP_CELL), cell("code", code),

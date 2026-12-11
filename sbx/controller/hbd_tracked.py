@@ -1,0 +1,210 @@
+"""RegimeHBD with a per-zone occupancy tracker (PLAN.md, Dec 11).
+
+Each zone's HVAC heat is reconstructed exactly from the observation (`zone_heat.ZoneHeat`). A per-zone linear model,
+learned online by recursive least squares, predicts the zone's next temperature change from that heat (plus 70 W per
+person it believes is there), its own temperature lags, the comfort schedule (internal gains), the outside temperature
+and the other zones' mean. An arrival or departure leaves a one-step pulse of about one person in its zone's
+prediction error, one step after the building's num_occupants count moves. The tracker assigns the count change to
+the zones with the largest pulses, keeping integer per-zone counts that are reset whenever the building is empty.
+
+The release rule is the one whose ceiling was measured with true occupancy (sbx/oracle/occupancy_hbd.py): a zone is
+released once everyone who came in today has left ("gone"), and with `never_hour` also when nobody has entered it by
+that hour. Until the model is trustworthy (a day of data and a low pulse noise, armed at an empty building), and for
+while RegimeHBD runs its cold set (`cold_off`), the parent's own sensing decides. An ambiguous assignment (the
+chosen zones beat the next candidate by less than `min_margin` persons) blocks the zones involved for the day. With
+`heating_off`, releases are used only if the building's reheat over the last 24 h averaged below one occupant's heat
+(70 W): on the 30-day kit, tracker releases helped on heating-free weekdays and were neutral to harmful otherwise.
+
+params["tracker"] = {"mode": "gone" | "gone+never", "never_hour": 12.0, "warmup_rows": 288, "max_noise": 0.25}
+"""
+from __future__ import annotations
+
+import numpy as np
+
+from sbx.controller.hbd_regime import RegimeHBD
+from sbx.controller.zone_heat import PERSON_W, ZoneHeat
+
+LAGS = 3          # heat and temperature lags
+BASELINE = 3      # rows the pulse is measured against
+Q_SCALE = 1000.0  # W -> kW keeps the least-squares well conditioned
+T_REF = 293.15
+
+
+class TrackedRegimeHBD(RegimeHBD):
+    TRACKER = {"mode": "gone+never", "never_hour": 12.0, "warmup_rows": 288, "max_noise": 0.25, "forget": 1.0,
+               "min_margin": 0.3, "cold_off": True, "heating_off": True}
+
+    def __init__(self, meta, spec, params=None):
+        params = dict(params or {})
+        self.tracker_cfg = {**self.TRACKER, **(params.pop("tracker", None) or {})}
+        self._meta_for_heat = meta
+        super().__init__(meta, spec, params)
+
+    def reset(self):
+        super().reset()
+        n = self.nz
+        self.heat = ZoneHeat(self._meta_for_heat, self.zones)
+        self.dim = LAGS + LAGS + 4 + 3
+        self.theta = np.zeros((n, self.dim))
+        self.cov = np.repeat(np.eye(self.dim)[None] * 1e3, n, axis=0)
+        self.hist = []                     # per obs: dict(T0, G, Ts, coil, fr, out, count)
+        self.people = []                   # per row: occupants assumed in the heat regressor
+        self.J = []                        # per row: prediction error in person units
+        self.nhat = np.zeros(n)
+        self.rows = 0
+        self.noise_track = 0.5
+        self.entered = np.zeros(n, dtype=bool)
+        self.track_hour = None
+        self.unsure = True                 # until an empty building gives a known start
+        self.coil_day = []                 # building reheat (W) over the last 24 h, per step
+        self.blocked = np.zeros(n, dtype=bool)   # zones an ambiguous event may have touched today
+        self.parent_state = None
+        self.tstats = {"rows": 0, "events": 0, "fallbacks": 0, "trusted_rows": 0, "unsure_events": 0}
+
+    # ------------------------------------------------------------ tracker
+    def _features(self, r):
+        h = self.hist
+        q = []
+        for lag in range(LAGS):
+            k = r - lag
+            air = h[k]["G"] * (h[k]["Ts"] - h[k + 1]["T0"])
+            q.append((h[k]["coil"] + air + PERSON_W * self.people[k]) / Q_SCALE)
+        t = [h[r - lag]["T0"] - T_REF for lag in range(LAGS)]
+        fr = [np.full(self.nz, h[r + d]["fr"]) for d in (-2, -1, 0, 1)]
+        t0 = h[r]["T0"]
+        others = (t0.sum() - t0) / max(self.nz - 1, 1) - T_REF
+        rest = [np.full(self.nz, h[r]["out"] - T_REF), others, np.ones(self.nz)]
+        return np.stack(q + t + fr + rest, axis=1)      # (nz, dim)
+
+    def _track(self, obs):
+        G, Ts, coil, internal = self.heat(obs)
+        T0 = np.array([self.heat._get(obs, f"{z}_zone_air_temperature_sensor", "zone_air_temperature_sensor")
+                       for z in self.zones])
+        fr = 1.0 if (self.now_col is None or obs[self.now_col] > 0.5) else 0.2
+        count = float(obs[self.count_col]) if self.count_col is not None else np.nan
+        self.coil_day.append(float(np.sum(np.maximum(coil, 0.0))))
+        if len(self.coil_day) > 288:
+            del self.coil_day[0]
+        self.hist.append({"T0": T0, "G": G, "Ts": Ts, "coil": coil, "fr": fr,
+                          "out": float(np.mean(self.heat.out_prev)), "count": count})
+        self.people.append(np.zeros(self.nz))
+        m = len(self.hist) - 1
+        if m >= 1 and np.isfinite(count):
+            # The count reported now is the building total during the row that just completed (it lags 2 steps and
+            # the row needs the next reading). Spread evenly: no feedback from the tracker's own guesses.
+            self.people[m - 1] = np.full(self.nz, count / self.nz)
+        r = m - 1                                        # the row whose end temperature just arrived
+        if r < LAGS + 1:
+            return
+        x = self._features(r)
+        y = self.hist[r + 1]["T0"] - self.hist[r]["T0"]
+        b0 = self.theta[:, 0] * PERSON_W / Q_SCALE       # K per step per person
+        valid = b0 > 1e-4
+        err = y - np.einsum("zd,zd->z", x, self.theta)
+        J = np.where(valid, err / np.where(valid, b0, 1.0), 0.0)
+        self.J.append(J)
+        self.J_raw = J
+        if len(self.J) > BASELINE + 1:
+            pulse = J - np.mean(self.J[-1 - BASELINE:-1], axis=0)
+            dC = self.hist[r]["count"] - self.hist[r - 1]["count"]
+            if np.isfinite(dC) and dC != 0:
+                k = int(round(abs(dC)))
+                step = np.zeros(self.nz)
+                if dC > 0:                                   # arrivals: the largest positive pulses
+                    for _ in range(k):
+                        z = int(np.argmax(pulse - step * 1.0))
+                        step[z] += 1
+                else:                                        # departures: only from zones believed occupied
+                    left = self.nhat.copy()
+                    for _ in range(k):
+                        cand = np.where(left > 0, pulse + (-step) * 1.0, np.inf)
+                        if not np.isfinite(cand).any():
+                            break
+                        z = int(np.argmin(cand))
+                        step[z] -= 1
+                        left[z] -= 1
+                    if (left < 0).any():
+                        self.tstats["fallbacks"] += 1
+                # How clearly the chosen zones beat the best zone not chosen (in persons). An ambiguous event blocks
+                # every zone it could have been, for the rest of the day (calibrated in PLAN.md: wrong assignments in
+                # mild weather all have margins below 0.15, correct ones above 0.5 in 94% of events).
+                sign = 1.0 if dC > 0 else -1.0
+                chosen = step != 0
+                eligible = ~chosen if dC > 0 else (~chosen & (self.nhat > 0))
+                if chosen.any() and eligible.any():
+                    weakest = float(np.min(sign * pulse[chosen]))
+                    margin = weakest - float(np.max(sign * pulse[eligible]))
+                    if margin < float(self.tracker_cfg["min_margin"]):
+                        close = eligible & (sign * pulse > weakest - float(self.tracker_cfg["min_margin"]))
+                        self.blocked |= chosen | close
+                        self.tstats["unsure_events"] += 1
+                self.tstats["events"] += 1
+                self.nhat = np.maximum(self.nhat + step, 0)
+            elif np.isfinite(dC):
+                self.noise_track = 0.98 * self.noise_track + 0.02 * float(np.median(np.abs(pulse)))
+            if self.hist[r]["count"] == 0:
+                self.nhat[:] = 0
+                self.unsure = False
+                self.blocked[:] = False
+        self._rls(x, y)
+        self.rows += 1
+        self.tstats["rows"] += 1
+        # keep the buffers short
+        if len(self.hist) > 16:
+            drop = len(self.hist) - 16
+            del self.hist[:drop], self.people[:drop]
+        if len(self.J) > 16:
+            del self.J[:len(self.J) - 16]
+
+    def _rls(self, x, y):
+        lam = float(self.tracker_cfg["forget"])
+        P = self.cov
+        Px = np.einsum("zij,zj->zi", P, x)
+        denom = lam + np.einsum("zi,zi->z", x, Px)
+        gain = Px / denom[:, None]
+        err = y - np.einsum("zd,zd->z", x, self.theta)
+        self.theta = self.theta + gain * err[:, None]
+        self.cov = (P - np.einsum("zi,zj->zij", gain, Px)) / lam
+
+    def trusted(self):
+        ready = (self.rows >= int(self.tracker_cfg["warmup_rows"]) and self.noise_track < float(self.tracker_cfg["max_noise"])
+                 and bool(np.all(self.theta[:, 0] > 0)))
+        if not ready:
+            self.armed = False
+            return False
+        # Start only from an empty building, so the per-zone counts begin from a known state.
+        if not getattr(self, "armed", False) and self.hist and self.hist[-1]["count"] == 0:
+            self.armed = True
+        return getattr(self, "armed", False)
+
+    # ------------------------------------------------------------ sensing
+    def _sense(self, obs):
+        # The parent's own sensing keeps its state across steps: give it back its own view before it updates.
+        if self.parent_state is not None:
+            self.released, self.leaving, self.day_off = self.parent_state
+        super()._sense(obs)
+        self.parent_state = (self.released.copy(), self.leaving, self.day_off)
+        try:
+            self._track(obs)
+        except Exception:
+            self.tracker_dead = True
+            return
+        hour, _ = self._clock(obs)
+        if self.track_hour is not None and hour < self.track_hour:
+            self.entered[:] = False
+        self.track_hour = hour
+        occupied = self.nhat > 0
+        self.entered |= occupied
+        if getattr(self, "tracker_dead", False) or not self.trusted() or self.unsure:
+            return
+        if self.tracker_cfg["cold_off"] and getattr(self, "regime", "mild") == "cold":
+            return                                      # deep cold: assignments are unreliable (PLAN.md)
+        if self.tracker_cfg["heating_off"] and (len(self.coil_day) < 288 or np.mean(self.coil_day) > PERSON_W):
+            return                                      # heated in the last 24 h: releases did not pay (PLAN.md)
+        self.tstats["trusted_rows"] += 1
+        gone = self.entered & ~occupied & ~self.blocked
+        if self.tracker_cfg["mode"] == "gone+never" and hour >= float(self.tracker_cfg["never_hour"]):
+            gone |= ~self.entered & ~self.blocked
+        self.released = gone
+        self.leaving = bool(gone.any())
+        self.day_off = False
