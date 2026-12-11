@@ -829,7 +829,8 @@ T_REF = 293.15
 
 class TrackedRegimeHBD(RegimeHBD):
     TRACKER = {"mode": "gone+never", "never_hour": 12.0, "warmup_rows": 288, "max_noise": 0.25, "forget": 1.0,
-               "min_margin": 0.3, "cold_off": True, "heating_off": True}
+               "min_margin": 0.3, "cold_off": True, "heating_off": False,
+               "min_outside_c": 0.0}
 
     def __init__(self, meta, spec, params=None):
         params = dict(params or {})
@@ -996,18 +997,25 @@ class TrackedRegimeHBD(RegimeHBD):
             return
         if self.tracker_cfg["cold_off"] and getattr(self, "regime", "mild") == "cold":
             return                                      # deep cold: assignments are unreliable (PLAN.md)
+        ema = getattr(self, "outside_ema", None)
+        if ema is not None and ema < 273.15 + float(self.tracker_cfg["min_outside_c"]):
+            return                                      # below 0 °C (24 h mean) assignments degrade (PLAN.md)
         if self.tracker_cfg["heating_off"] and (len(self.coil_day) < 288 or np.mean(self.coil_day) > PERSON_W):
             return                                      # heated in the last 24 h: releases did not pay (PLAN.md)
         self.tstats["trusted_rows"] += 1
         gone = self.entered & ~occupied & ~self.blocked
         if self.tracker_cfg["mode"] == "gone+never" and hour >= float(self.tracker_cfg["never_hour"]):
             gone |= ~self.entered & ~self.blocked
+        # Never release less than the parent would on its own: blocked or untracked zones keep its own releases.
+        own_released, own_leaving, own_day_off = self.parent_state
+        if own_leaving and not own_day_off:
+            gone = gone | own_released
         self.released = gone
         self.leaving = bool(gone.any())
         self.day_off = False
 
 
-TRACKER = {"mode": "gone"}
+TRACKER = {'heating_off': False, 'min_outside_c': 0.0, 'mode': 'gone'}
 
 
 class TunedPolicy(TrackedRegimeHBD):

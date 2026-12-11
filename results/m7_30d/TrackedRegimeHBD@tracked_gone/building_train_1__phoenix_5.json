@@ -4,16 +4,16 @@
   "max_steps": 8640,
   "steps": 8640,
   "terminated_naturally": false,
-  "total_reward": -117.43079562775503,
-  "mean_reward": -0.013591527271730906,
-  "score": 0.013591527271730906,
-  "mean_comfort": -9.885663733357404e-05,
-  "mean_elec_cost": -0.010965571981798181,
-  "mean_gas_cost": -3.715006913218481e-07,
-  "mean_elec_carbon": -0.0025255546235170923,
-  "mean_gas_carbon": -1.1723380478187713e-06,
-  "terms_residual_max": 1.063761689845677e-08,
-  "worst_step_reward": -0.15294353663921356,
+  "total_reward": -117.40784148975919,
+  "mean_reward": -0.013588870542796203,
+  "score": 0.013588870542796203,
+  "mean_comfort": -9.91017942579991e-05,
+  "mean_elec_cost": -0.010963202627699368,
+  "mean_gas_cost": -3.715006913594228e-07,
+  "mean_elec_carbon": -0.0025250220883177295,
+  "mean_gas_carbon": -1.1723380485221496e-06,
+  "terms_residual_max": 7.858285896999995e-09,
+  "worst_step_reward": -0.1529669165611267,
   "num_ahus": 4,
   "num_zones": 39,
   "sanitizer_fixes": {
@@ -22,11 +22,11 @@
     "shape": 0
   },
   "seconds": {
-    "load": 6.031101403999855,
-    "policy_init": 0.16366997200020705,
-    "policy": 16.697835273005694,
-    "sim": 452.61364366299676,
-    "reward_terms": 39.61565125601737,
-    "wall": 515.1574794000007
+    "load": 6.463663323998844,
+    "policy_init": 0.22253515899865306,
+    "policy": 19.1602807309755,
+    "sim": 515.1737749631338,
+    "reward_terms": 46.363595713901304,
+    "wall": 587.4231919140002
   }
 }

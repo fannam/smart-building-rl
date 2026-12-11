@@ -54,7 +54,9 @@
    "OCC_RELEASE_WARM": 10.46399271245116
   },
   "tracker": {
-   "mode": "gone"
+   "mode": "gone",
+   "heating_off": true,
+   "min_outside_c": -99.0
   }
  },
  "note": "regime_h2_mild + per-zone occupancy tracker, release mode gone (PLAN.md Dec 11)"

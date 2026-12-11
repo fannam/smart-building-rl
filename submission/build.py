@@ -152,7 +152,7 @@ def _tracker_source(tracker: dict) -> str:
             f"# observation; sbx/controller/hbd_tracked.py learns per-zone models online and releases zones it tracked as left.\n"
             f"{bar}\nimport math  # noqa: E402\nimport re  # noqa: E402\n\n"
             f"{heat[heat.index(ZONE_HEAT_START):].rstrip()}\n\n\n"
-            f"{tracked[tracked.index(TRACKED_START):].rstrip()}\n\n\nTRACKER = {json.dumps(tracker, sort_keys=True)}\n\n\n"
+            f"{tracked[tracked.index(TRACKED_START):].rstrip()}\n\n\nTRACKER = {dict(sorted(tracker.items()))!r}\n\n\n"
             "class TunedPolicy(TrackedRegimeHBD):\n"
             "    def __init__(self, building_meta_data, action_spec=None):\n"
             "        super().__init__(building_meta_data, action_spec, {**REGIME_PARAMS, \"tracker\": TRACKER})\n")

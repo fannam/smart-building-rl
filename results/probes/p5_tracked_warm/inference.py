@@ -1,0 +1,1086 @@
+"""Heat-Balance Dispatch controller for the Smart Buildings challenge.
+
+Written from scratch against the public simulator equations. Three layers:
+
+1. ZoneObserver   - one heat-balance equation per zone, identified online, used
+                    to bridge the one-step-old temperature readings.
+2. Dispatch       - for every air handler, enumerate operating points
+                    (pressure, supply setpoint, recirculation, or OFF), solve
+                    each zone's cheapest damper and coil duty in closed form,
+                    and keep the cheapest point in fuel-weighted watts.
+3. OccupancySense - attribute each head-count drop to the zone whose temperature
+                    shows the matching one-occupant heat step, and release zones
+                    that are provably empty.
+
+Only the supplied metadata and current or past observations are used.
+"""
+
+import math
+import re
+
+import numpy as np
+
+
+def _natural(text):
+    return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", str(text))]
+
+
+class HeatBalanceDispatchPolicy:
+    name = "heat_balance_dispatch"
+
+    # --- plant constants published in the simulator source ---
+    AIR_WK = 1.2 * 1006.0            # W/K per m3/s of air
+    COIL_WK = 4180.0 * 1000.0 * 0.108 / 3600.0   # W/K of water per unit valve at 1 bar
+    DISCHARGE_LIMIT = 308.15         # K, hottest air a VAV box may discharge
+    DESIGN_PRESSURE = 2000.0         # Pa at which a full damper gives rated flow
+    PRESSURE_FLOOR = 200.0
+    DAMPER_FLOOR = 0.10
+    RECIRCULATION_CAP = 0.70
+    FAN_EFFICIENCY = 0.90
+    COOLING_COP = 3.5
+    STEP_SECONDS = 300.0
+    PERSON_W = 70.0
+
+    # --- tuning ---
+    ELECTRIC_WEIGHT = 1.9            # one W of electricity costs about 1.9 W of gas in reward
+    COMFORT_W_PER_K = 30000.0        # reward value of one zone-kelvin outside the band
+    ZONE_J_PER_M2K = 3620.0          # room air heat capacity per m2 of floor (3 m ceiling)
+    MASS_W_PER_M2K = 8.0             # coupling of room air to slab, furnishings and partitions
+    MASS_RATE = 0.022                # share of the air-to-mass gap the mass closes per step
+    GAIN_STEP_W_PER_M2 = 8.0         # schedule-driven internal gain step at mode changes
+    BASE_MARGIN = 0.06
+    MARGIN_SIGMA = 2.5
+    MAX_MARGIN = 0.50
+    DISTURBANCE_RATE = 0.50
+    GAIN_RATE = 0.04
+    SETBACK_COLD = 12.0
+    SETBACK_WARM = 10.0
+    HOT_WATER_ACTIVE = 332.0
+    HOT_WATER_IDLE = 310.0
+    HOT_WATER_BOOST = 350.0
+    EMPTY_CONFIRM_HOURS = 1.0
+    LEAD_BASE_HOURS = 0.20
+    LEAD_HOURS_PER_K = 0.11
+    LEAD_MIN_HOURS = 0.5
+    LEAD_MAX_HOURS = 3.0
+
+    PRESSURES = np.array([200.0, 260.0, 340.0, 450.0, 600.0, 800.0, 1100.0, 1500.0, 2000.0])
+    SETPOINTS = np.array([285.0, 286.5, 288.0, 290.0, 292.0, 294.0, 296.0, 298.0, 301.0, 305.0])
+    RECIRCULATIONS = np.array([0.70, 0.50, 0.25, 0.0])
+
+    # --- occupancy sensing ---
+    OCC_ENABLED = True
+    OCC_ONE = (0.62, 1.50)
+    OCC_TWO_TOLERANCE = 0.42
+    OCC_GRAY = 0.45
+    OCC_MAX_SPREAD = 0.30
+    OCC_MIN_SAMPLES = 8
+    OCC_SIGNATURE_RANGE = (0.3, 3.0)
+    OCC_RELEASE_COLD = 3.0
+    OCC_RELEASE_WARM = 10.0
+
+    # ------------------------------------------------------------------ setup
+    def __init__(self, building_meta_data, action_spec=None):
+        meta = building_meta_data
+        self.meta = meta
+        self.n_continuous = int(meta["n_continuous_action"])
+        self.n_discrete = int(meta["n_discrete_action"])
+        names = [str(name) for name in meta["observation_field_names"]]
+        self.n_obs = len(names)
+        self.col = {name: i for i, name in enumerate(names)}
+        self.obs_norm = meta.get("observation_normalization_metadata", {}) or {}
+        self.act_norm = meta.get("action_normalization_metadata", {}) or {}
+
+        zone_actions = meta["zone_action_indices"]
+        self.zones = sorted(zone_actions, key=_natural)
+        self.nz = len(self.zones)
+        index_of = {zone: i for i, zone in enumerate(self.zones)}
+        self.damper_slot = np.array([zone_actions[z]["supply_air_damper_percentage_command"] for z in self.zones])
+        self.valve_slot = np.array([zone_actions[z]["reheat_valve_percentage_command"] for z in self.zones])
+        self.temp_col = np.array([self.col[f"{z}_zone_air_temperature_sensor"] for z in self.zones])
+        self.flow_col = np.array([self.col.get(f"{z}_supply_air_flowrate_setpoint", -1) for z in self.zones])
+
+        assignments = meta.get("ahu_zone_assignments") or meta.get("aha_zone_assignments") or {}
+        self.ahus = sorted(assignments, key=_natural)
+        self.na = len(self.ahus)
+        self.members = []
+        self.zone_ahu = np.zeros(self.nz, dtype=int)
+        self.outside_col = []
+        for a, ahu in enumerate(self.ahus):
+            group = np.array([index_of[str(room).replace("room_", "VAV_")] for room in assignments[ahu]
+                              if str(room).replace("room_", "VAV_") in index_of], dtype=int)
+            self.members.append(group)
+            self.zone_ahu[group] = a
+            self.outside_col.append(self._find(f"ahs_{ahu}_outside_air_temperature_sensor",
+                                               "outside_air_temperature_sensor"))
+        self.sat_slot = list(meta["temp_indices"])
+        self.pressure_slot = list(meta["pressure_indices"])
+        self.recirc_slot = list(meta["recirculation_indices"])
+        self.water_slot = list(meta["water_indices"])
+        self.water_col = self._find("hws_supply_water_temperature_sensor", "supply_water_temperature_sensor")
+        self.now_col = self.col.get("comfort_mode_now")
+        self.count_col = self.col.get("num_occupants")
+        self.comfort = tuple(float(v) for v in meta["comfort_temp_window"])
+        self.day_start = float(meta.get("morning_start_hour", 6))
+        self.day_end = float(meta.get("evening_start_hour", 19))
+        self.area = self._floor_areas(meta.get("zone_map"))
+
+        # operating-point grid, flattened to one axis
+        p, s, r = np.meshgrid(self.PRESSURES, self.SETPOINTS, self.RECIRCULATIONS, indexing="ij")
+        self.grid_p, self.grid_s, self.grid_r = p.ravel(), s.ravel(), r.ravel()
+        self.reset()
+
+    def _find(self, exact, suffix):
+        if exact in self.col:
+            return self.col[exact]
+        for name, i in self.col.items():
+            if name.endswith(suffix):
+                return i
+        return None
+
+    def _floor_areas(self, zone_map):
+        """Floor area in m2 per zone: rooms are the connected interior regions of
+        the public zone map, numbered in row-major order of their first cell."""
+        fallback = np.full(self.nz, 120.0)
+        if zone_map is None:
+            return fallback
+        try:
+            grid = np.asarray(zone_map)
+            if grid.ndim != 2 or grid.size > 6_000_000:
+                return fallback
+            interior = grid == 0
+            label = np.zeros(grid.shape, dtype=np.int32)
+            sizes = []
+            rows, cols = grid.shape
+            for start in np.flatnonzero(interior.ravel()):
+                r0, c0 = divmod(int(start), cols)
+                if label[r0, c0]:
+                    continue
+                tag = len(sizes) + 1
+                label[r0, c0] = tag
+                stack = [(r0, c0)]
+                count = 0
+                while stack:
+                    r, c = stack.pop()
+                    count += 1
+                    for rr, cc in ((r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)):
+                        if 0 <= rr < rows and 0 <= cc < cols and interior[rr, cc] and not label[rr, cc]:
+                            label[rr, cc] = tag
+                            stack.append((rr, cc))
+                sizes.append(count)
+            if len(sizes) != self.nz:
+                return fallback
+            out = fallback.copy()
+            for i, zone in enumerate(self.zones):
+                found = re.search(r"(\d+)$", zone)
+                number = int(found.group(1)) - 1 if found else i
+                if 0 <= number < len(sizes):
+                    out[i] = max(4.0, 0.04 * sizes[number])
+            return out
+        except Exception:
+            return fallback
+
+    def reset(self):
+        n = self.nz
+        self.k = 0
+        self.gain0 = self.STEP_SECONDS / (self.ZONE_J_PER_M2K * self.area)   # K per W per step
+        self.gain = self.gain0.copy()
+        self.load = np.zeros(n)                       # W of unmodelled heat into each zone
+        self.coupling = self.MASS_W_PER_M2K * self.area    # W/K between room air and its thermal mass
+        self.mass = None                              # slow thermal-mass temperature
+        self.mode_step = self.GAIN_STEP_W_PER_M2 * self.area
+        self.noise = np.full(n, 0.03)
+        self.seen = None                              # last temperature reading
+        self.applied = []                             # recent (G, Ts, q, mode) per step
+        self.last_flow = np.full(n, 0.1)
+        self.heat_clock = 10 ** 6
+        self.boost_until = -1
+        self.lead_scale = 1.0
+        self.morning_checked = True
+        self.hours_in_day = 0.0
+        self.innovation = None
+        self.sensitivity = None
+        # occupancy sensing
+        self.count_1 = None
+        self.count_2 = None
+        self.departures = np.zeros(n, dtype=int)
+        self.released = np.zeros(n, dtype=bool)
+        self.peak = 0.0
+        self.leaving = False
+        self.day_off = False
+        self.sense_dead = False
+        self.samples = []
+        self.stats = {"departures_seen": 0, "departures_credited": 0, "released_zone_steps": 0,
+                      "ahu_on_steps": 0, "ahu_off_steps": 0, "shortfall_k": 0.0}
+
+    # ------------------------------------------------------------- decoding
+    def _kelvin(self, value, key, default):
+        value = float(value)
+        if 150.0 < value < 450.0:
+            return value
+        info = self.obs_norm.get(key, {})
+        mean = float(info.get("sample_mean", default))
+        std = float(info.get("sample_std", math.sqrt(float(info.get("sample_variance", 1.0)))))
+        value = value * std + mean
+        return value if np.isfinite(value) and 150.0 < value < 450.0 else default
+
+    def _zone_temperatures(self, obs):
+        info = self.obs_norm.get("zone_air_temperature_sensor", {})
+        mean = float(info.get("sample_mean", 295.0))
+        std = float(info.get("sample_std", math.sqrt(float(info.get("sample_variance", 25.0)))))
+        raw = obs[self.temp_col]
+        value = np.where((raw > 150.0) & (raw < 450.0), raw, raw * std + mean)
+        backup = self.seen if self.seen is not None else np.full(self.nz, 295.0)
+        return np.where(np.isfinite(value) & (value > 150.0) & (value < 450.0), value, backup)
+
+    def _clock(self, obs):
+        hour = (self.day_start + self.k / 12.0) % 24.0
+        day = None
+        if "hod_sin_000" in self.col and "hod_cos_000" in self.col:
+            hour = (math.atan2(obs[self.col["hod_sin_000"]], obs[self.col["hod_cos_000"]]) % (2 * math.pi)) * 12 / math.pi
+        if "dow_sin_000" in self.col and "dow_cos_000" in self.col:
+            day = int(round((math.atan2(obs[self.col["dow_sin_000"]], obs[self.col["dow_cos_000"]])
+                             % (2 * math.pi)) * 7 / (2 * math.pi))) % 7
+        return hour, day
+
+    def _hours_to_start(self, hour, day):
+        """Hours until the next scheduled comfort period (Monday is day 0)."""
+        if day is None:
+            return (self.day_start - hour) % 24.0
+        if day <= 4 and hour < self.day_start:
+            return self.day_start - hour
+        tomorrow = (day + 1) % 7
+        if tomorrow <= 4:
+            return 24.0 - hour + self.day_start
+        return 99.0
+
+    def _encode(self, key, value, low, high):
+        info = self.act_norm.get(key, {})
+        lo = float(info.get("min_native_value", low))
+        hi = float(info.get("max_native_value", high))
+        nlo = float(info.get("min_normalized_value", -1.0))
+        nhi = float(info.get("max_normalized_value", 1.0))
+        value = np.clip(value, lo, hi)
+        return nlo + (value - lo) * (nhi - nlo) / max(hi - lo, 1e-9)
+
+    # ------------------------------------------------------------- observer
+    def _step_model(self, temperature, record, load):
+        conductance, supply, coil = record[0], record[1], record[2]
+        return (temperature + self.gain * (coil + conductance * supply + self.coupling * record[4] + load)) / (
+            1.0 + self.gain * (conductance + self.coupling))
+
+    def _mode_load(self, mode):
+        return self.load + (self.mode_step if mode else 0.0)
+
+    def _observe(self, reading):
+        """Fold one new (one step old) reading into the zone heat balances."""
+        self.innovation = None
+        self.sensitivity = None
+        if self.mass is None:
+            self.mass = reading.copy()
+        else:
+            self.mass = self.mass + self.MASS_RATE * (reading - self.mass)
+        if self.seen is not None and len(self.applied) >= 2:
+            record = self.applied[-2]                 # the action that produced this reading
+            total = self._mode_load(record[3])
+            predicted = self._step_model(self.seen, record, total)
+            error = np.clip(reading - predicted, -3.0, 3.0)
+            stiffness = (1.0 + self.gain * (record[0] + self.coupling)) / self.gain
+            self.innovation = error
+            self.sensitivity = 1.0 / stiffness
+            self.noise = 0.95 * self.noise + 0.05 * np.minimum(np.abs(error), 1.0)
+            changed = len(self.applied) >= 3 and self.applied[-3][3] != record[3]
+            if changed:
+                # The schedule switched internal gains: learn the step itself.
+                sign = 1.0 if record[3] else -1.0
+                self.mode_step = np.clip(self.mode_step + 0.5 * sign * error * stiffness, 0.0, 40.0 * self.area)
+            else:
+                self.load = self.load + self.DISTURBANCE_RATE * error * stiffness
+            drive = record[2] + record[0] * (record[1] - predicted) + self.coupling * (record[4] - predicted) + total
+            self.gain = np.clip(self.gain + self.GAIN_RATE * error * (1.0 + self.gain * (record[0] + self.coupling)) * drive
+                                / (drive * drive + 400.0 ** 2), 0.35 * self.gain0, 3.0 * self.gain0)
+        self.seen = reading.copy()
+
+    # ----------------------------------------------------- occupancy sensing
+    def _capacity(self):
+        return max(1, int(math.ceil(self.peak / max(1, self.nz) - 1e-9)))
+
+    def _sense(self, obs):
+        if self.sense_dead or self.count_col is None:
+            return
+        count = float(obs[self.count_col])
+        if not np.isfinite(count) or count < -0.5 or abs(count - round(count)) > 1e-6:
+            self.sense_dead = True
+            self.released[:] = False
+            return
+        count = float(round(count))
+        previous, older = self.count_1, self.count_2
+        self.count_2, self.count_1 = previous, count
+        if previous is None:
+            return
+        if count == 0.0 and previous == 0.0:
+            self.departures[:] = 0
+            self.released[:] = False
+            self.leaving = False
+            self.day_off = False
+            return
+        self.peak = max(self.peak, count)
+        if older is None or previous == older:
+            return
+        change = previous - older
+        if change > 0.0 and self.leaving:
+            self.day_off = True
+            self.released[:] = False
+        if change < 0.0:
+            self.leaving = True
+            self.stats["departures_seen"] += int(round(-change))
+        if self.innovation is None or self.sensitivity is None:
+            return
+        moved = int(round(abs(change)))
+        raw = math.copysign(1.0, change) * self.innovation / (self.PERSON_W * self.sensitivity)
+        surprise = raw - np.median(raw)
+        for group in self.members:
+            if group.size >= 4:
+                surprise[group] = raw[group] - np.median(raw[group])
+        if moved == 1 and self.nz >= 3:
+            order = np.argsort(surprise)
+            best, second = float(surprise[order[-1]]), float(surprise[order[-2]])
+            spread = 1.4826 * float(np.median(np.abs(surprise)))
+            low, high = self.OCC_SIGNATURE_RANGE
+            if low < best < high and best > 8.0 * spread and best > 3.0 * max(second, 0.0):
+                self.samples.append(best)
+                if len(self.samples) > 400:
+                    del self.samples[0]
+        if change > 0.0 or self.day_off or len(self.samples) < self.OCC_MIN_SAMPLES:
+            return
+        people = surprise / float(np.median(self.samples))
+        if 1.4826 * float(np.median(np.abs(people))) > self.OCC_MAX_SPREAD:
+            return
+        credit = np.zeros(self.nz, dtype=int)
+        for zone in range(self.nz):
+            value = float(people[zone])
+            if value >= self.OCC_ONE[0]:
+                if value <= self.OCC_ONE[1]:
+                    credit[zone] = 1
+                elif abs(value - round(value)) <= self.OCC_TWO_TOLERANCE:
+                    credit[zone] = int(round(value))
+                else:
+                    return
+            elif value > self.OCC_GRAY:
+                return
+        capacity = self._capacity()
+        if int(credit.sum()) != moved or np.any(self.departures + credit > capacity):
+            return
+        self.departures += credit
+        self.stats["departures_credited"] += moved
+        self.released |= self.departures >= capacity
+
+    # -------------------------------------------------------------- targets
+    def _targets(self, obs, estimate, hour, day):
+        now = bool(obs[self.now_col] > 0.5) if self.now_col is not None else (self.day_start <= hour < self.day_end)
+        count = float(obs[self.count_col]) if self.count_col is not None else 1.0
+        margin = np.clip(self.BASE_MARGIN + self.MARGIN_SIGMA * self.noise, self.BASE_MARGIN, self.MAX_MARGIN)
+        comfort_low = self.comfort[0] + margin
+        comfort_high = self.comfort[1] - margin
+        idle_low = np.full(self.nz, self.comfort[0] - self.SETBACK_COLD)
+        idle_high = np.full(self.nz, self.comfort[1] + self.SETBACK_WARM)
+        if now:
+            elapsed = (hour - self.day_start) % 24.0
+            if not self.morning_checked and elapsed < 0.5:
+                # Self-tuning start: late zones lengthen tomorrow's lead, early ones shorten it.
+                late = float(np.max(np.maximum(self.comfort[0] - estimate, estimate - self.comfort[1])))
+                self.lead_scale = float(np.clip(self.lead_scale * (1.3 if late > 0.25 else 0.96), 0.5, 4.0))
+                self.morning_checked = True
+            empty = np.isfinite(count) and count == 0.0 and elapsed >= self.EMPTY_CONFIRM_HOURS
+            if empty:
+                return idle_low, idle_high, now, False
+            low, high = comfort_low.copy(), comfort_high.copy()
+            if self.OCC_ENABLED and not self.sense_dead and not self.day_off and self.leaving and self.released.any():
+                gone = self.released
+                low = np.where(gone, self.comfort[0] - self.OCC_RELEASE_COLD, low)
+                high = np.where(gone, self.comfort[1] + self.OCC_RELEASE_WARM, high)
+                self.stats["released_zone_steps"] += int(gone.sum())
+            return low, high, now, True
+        wait = self._hours_to_start(hour, day)
+        gap = float(np.max(np.maximum(comfort_low - estimate, estimate - comfort_high)))
+        lead = float(np.clip((self.LEAD_BASE_HOURS + self.LEAD_HOURS_PER_K * max(gap, 0.0)) * self.lead_scale,
+                             self.LEAD_MIN_HOURS, self.LEAD_MAX_HOURS))
+        if wait <= lead:
+            self.morning_checked = False
+            steps_left = max(1.0, wait * 12.0 - 3.0)
+            low = np.where(estimate < comfort_low, estimate + (comfort_low - estimate) / steps_left, comfort_low)
+            high = np.where(estimate > comfort_high, estimate - (estimate - comfort_high) / steps_left, comfort_high)
+            return np.minimum(low, comfort_low), np.maximum(high, comfort_high), now, True
+        return idle_low, idle_high, now, False
+
+    # ------------------------------------------------------------- dispatch
+    def _dispatch(self, group, temp, low, high, load, mass, outside, water, max_flow, engaged):
+        """Cheapest operating point for one air handler. Returns a dict of commands."""
+        gain = self.gain[group]
+        tie = self.coupling[group]
+        pull = load + tie * mass                       # everything that is not the air handler or coil
+        need_low = (low - temp) / gain + tie * low - pull     # W needed to reach the lower limit
+        need_high = (high - temp) / gain + tie * high - pull  # W allowed before crossing the upper limit
+        floating = (temp + gain * pull) / (1.0 + gain * tie)
+        miss_off = np.maximum(low - floating, 0.0) + np.maximum(floating - high, 0.0)
+        cost_off = self.COMFORT_W_PER_K * float(miss_off.sum())
+        off = {"run": 0, "pressure": 0.0, "setpoint": 305.0, "recirc": self.RECIRCULATION_CAP,
+               "damper": np.full(group.size, self.DAMPER_FLOOR), "conductance": np.zeros(group.size),
+               "supply": np.full(group.size, outside), "coil": np.zeros(group.size), "miss": float(miss_off.sum())}
+        if cost_off <= 0.0 or not engaged:
+            return off
+        weights = self.last_flow[group]
+        back = float(np.sum(weights * temp) / max(np.sum(weights), 1e-9))
+        p, s, r = self.grid_p, self.grid_s, self.grid_r
+        mixed = r * back + (1.0 - r) * outside
+        supply = np.minimum(s, mixed)[:, None]                       # (C, 1)
+        full = self.AIR_WK * max_flow[None, :] * np.sqrt(p / self.DESIGN_PRESSURE)[:, None]   # (C, Z)
+        least = self.DAMPER_FLOOR * full
+        hot = min(self.DISCHARGE_LIMIT, water)
+        lo, hi = low[None, :], high[None, :]
+        nl, nh = need_low[None, :], need_high[None, :]
+        # heating branch: least air that lets the coil cover the need at the discharge limit
+        heat = least * (supply - lo) < nl
+        span = np.maximum(hot - lo, 0.5)
+        # The pump tops out at 20 bar, so a coil cannot give more than this however much
+        # air passes it; air beyond the point where that heat reaches the discharge
+        # limit only dilutes it with cold supply air.
+        water_cap = self.COIL_WK * math.sqrt(20.0) * np.maximum(water - supply, 0.0)       # (C, 1)
+        useful = np.maximum(least, water_cap / np.maximum(hot - supply, 0.5))
+        g_heat = np.clip(np.maximum(least, nl / span), least, np.minimum(full, useful))
+        warm_air = supply > lo + 0.5
+        g_warm = np.clip(nl / np.maximum(supply - lo, 0.5), least, full)
+        g_heat = np.where(warm_air, g_warm, g_heat)
+        coil = np.clip(nl + g_heat * (lo - supply), 0.0,
+                       np.minimum(g_heat * np.maximum(hot - supply, 0.0), water_cap))
+        # cooling branch: just enough air at this supply temperature
+        cool = least * (supply - hi) > nh
+        g_cool = np.where(supply < hi - 0.3, np.clip(-nh / np.maximum(hi - supply, 0.3), least, full),
+                          np.where(supply < temp[None, :], full, least))
+        conductance = np.where(heat, g_heat, np.where(cool, g_cool, least))
+        coil = np.where(heat, coil, 0.0)
+        after = (temp[None, :] + gain[None, :] * (coil + conductance * supply + pull[None, :])) / (
+            1.0 + gain[None, :] * (conductance + tie[None, :]))
+        miss = np.maximum(lo - after, 0.0) + np.maximum(after - hi, 0.0)
+        air = conductance.sum(axis=1)
+        fan = air / self.AIR_WK * np.maximum(p, self.PRESSURE_FLOOR) / self.FAN_EFFICIENCY * (2.0 - r)
+        chiller = air * np.maximum(mixed - supply[:, 0], 0.0) / self.COOLING_COP
+        cost = (self.ELECTRIC_WEIGHT * (fan + chiller) + coil.sum(axis=1)
+                + self.COMFORT_W_PER_K * miss.sum(axis=1))
+        best = int(np.argmin(cost))
+        if cost_off <= cost[best]:
+            return off
+        return {"run": 1, "pressure": float(p[best]), "setpoint": float(s[best]), "recirc": float(r[best]),
+                "damper": np.clip(conductance[best] / np.maximum(full[best], 1e-9), self.DAMPER_FLOOR, 1.0),
+                "conductance": conductance[best], "supply": np.full(group.size, float(supply[best, 0])),
+                "coil": coil[best], "miss": float(miss[best].sum())}
+
+    # --------------------------------------------------------------- action
+    def get_action(self, obs):
+        """Never let one bad step end the episode: on any error repeat the last action."""
+        try:
+            action = self._decide(obs)
+            self.last_action = action
+            return action
+        except Exception:
+            self.stats["guarded_steps"] = self.stats.get("guarded_steps", 0) + 1
+            self.k += 1
+            if getattr(self, "last_action", None) is not None:
+                return self.last_action
+            continuous = np.zeros(self.n_continuous, dtype=np.float32)
+            continuous[self.valve_slot] = -1.0
+            return {"continuous_action": continuous, "discrete_action": np.ones(self.n_discrete, dtype=np.int32)}
+
+    def _decide(self, obs):
+        obs = np.asarray(obs, dtype=float).reshape(-1)
+        reading = self._zone_temperatures(obs)
+        self._observe(reading)
+        try:
+            self._sense(obs)
+        except Exception:
+            self.sense_dead = True
+            self.released[:] = False
+        hour, day = self._clock(obs)
+        now_flag = bool(obs[self.now_col] > 0.5) if self.now_col is not None else True
+        # Bridge the reading delay: replay the action that is still in flight.
+        estimate = reading
+        if self.applied:
+            estimate = self._step_model(reading, self.applied[-1], self._mode_load(self.applied[-1][3]))
+            estimate = np.clip(estimate, reading - 6.0, reading + 6.0)
+        mass_now = self.mass + self.MASS_RATE * (estimate - self.mass)
+        low, high, now, engaged = self._targets(obs, estimate, hour, day)
+        load = self._mode_load(now_flag)
+        self.debug = (estimate.copy(), low.copy(), high.copy(), reading.copy())
+        outside = np.array([self._kelvin(obs[c], "outside_air_temperature_sensor", 290.0) if c is not None else 290.0
+                            for c in self.outside_col])
+        water = self._kelvin(obs[self.water_col], "supply_water_temperature_sensor", 330.0) if self.water_col is not None else 330.0
+        max_flow = np.full(self.nz, 2.0)
+        known = self.flow_col >= 0
+        if np.any(known):
+            listed = obs[self.flow_col[known]]
+            max_flow[known] = np.where(np.isfinite(listed) & (listed > 0.01) & (listed < 100.0), listed, 2.0)
+
+        continuous = np.full(self.n_continuous, -1.0, dtype=np.float32)
+        discrete = np.zeros(self.n_discrete, dtype=np.int32)
+        conductance = np.zeros(self.nz)
+        supply = np.full(self.nz, 290.0)
+        coil = np.zeros(self.nz)
+        for a, group in enumerate(self.members):
+            if not group.size:
+                continue
+            plan = self._dispatch(group, estimate[group], low[group], high[group], load[group], mass_now[group],
+                                  float(outside[a]), water, max_flow[group], engaged)
+            discrete[a] = plan["run"]
+            self.stats["ahu_on_steps" if plan["run"] else "ahu_off_steps"] += 1
+            self.stats["shortfall_k"] += plan["miss"]
+            name = self.ahus[a]
+            continuous[self.sat_slot[a]] = self._encode(f"{name}_supply_air_temperature_setpoint", plan["setpoint"], 285.0, 305.0)
+            continuous[self.pressure_slot[a]] = self._encode(f"{name}_supply_air_static_pressure_setpoint", plan["pressure"], 0.0, 2000.0)
+            continuous[self.recirc_slot[a]] = self._encode(f"{name}_recirculation_percentage_command", plan["recirc"], 0.0, 1.0)
+            continuous[self.damper_slot[group]] = self._encode("supply_air_damper_percentage_command", plan["damper"], 0.0, 1.0)
+            conductance[group] = plan["conductance"]
+            supply[group] = plan["supply"]
+            coil[group] = plan["coil"]
+        # Hot water: one pump pressure for the hungriest coil, each valve its own share.
+        lift = np.maximum(water - supply, 1.0)
+        want = coil / (self.COIL_WK * lift)
+        pressure = float(np.clip(np.max(want) ** 2 * 1.03, 0.0, 20.0)) if np.any(coil > 1.0) else 0.0
+        if pressure > 0.0:
+            valve = np.clip(want / math.sqrt(pressure), 0.0, 1.0)
+            discrete[-1] = 1
+            self.heat_clock = 0
+        else:
+            valve = np.zeros(self.nz)
+            self.heat_clock += 1
+        delivered = np.minimum(self.COIL_WK * math.sqrt(pressure) * valve * np.maximum(water - supply, 0.0),
+                               conductance * np.maximum(self.DISCHARGE_LIMIT - supply, 0.0))
+        continuous[self.valve_slot] = self._encode("reheat_valve_percentage_command", valve, 0.0, 1.0)
+        if self.water_slot:
+            if pressure > 9.0:
+                self.boost_until = self.k + 36        # coils near their limit: run the loop hotter
+            target = self.HOT_WATER_IDLE
+            if self.heat_clock < 24:
+                target = self.HOT_WATER_BOOST if self.k < self.boost_until else self.HOT_WATER_ACTIVE
+            continuous[self.water_slot[0]] = self._encode("supply_water_temperature_setpoint", target, 310.0, 350.0)
+        if len(self.pressure_slot) > self.na:
+            continuous[self.pressure_slot[-1]] = self._encode("differential_pressure_setpoint", pressure, 0.0, 20.0)
+        self.applied.append((conductance, supply, delivered, now_flag, mass_now))
+        if len(self.applied) > 4:
+            del self.applied[0]
+        moving = conductance / self.AIR_WK
+        if np.any(moving > 0.0):
+            self.last_flow = np.where(moving > 0.0, moving, 1e-3)
+        self.k += 1
+        return {"continuous_action": np.clip(np.nan_to_num(continuous, nan=-1.0), -1.0, 1.0).astype(np.float32),
+                "discrete_action": discrete.astype(np.int32)}
+
+    def experiment_diagnostics(self):
+        return {**{"occupancy_" + key: value for key, value in self.stats.items()},
+                "occupancy_signature": float(np.median(self.samples)) if self.samples else 0.0,
+                "occupancy_capacity": self._capacity(), "occupancy_day_disabled": 0.0,
+                "occupancy_lead_scale": self.lead_scale}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Weather regime (ours): sbx/controller/hbd_regime.py. Two sets of the notebook's own constants,
+# tuned by CMA-ES (sbx/tune.py), chosen by a 24 h average of the outdoor temperature.
+# ---------------------------------------------------------------------------------------------------------------
+from typing import Any, Mapping  # noqa: E402
+
+BASE = HeatBalanceDispatchPolicy
+PARAMS = ["BASE_MARGIN", "COMFORT_W_PER_K", "DISTURBANCE_RATE", "ELECTRIC_WEIGHT", "EMPTY_CONFIRM_HOURS", "GAIN_RATE", "GAIN_STEP_W_PER_M2", "HOT_WATER_ACTIVE", "HOT_WATER_BOOST", "HOT_WATER_IDLE", "LEAD_BASE_HOURS", "LEAD_HOURS_PER_K", "LEAD_MAX_HOURS", "LEAD_MIN_HOURS", "MARGIN_SIGMA", "MASS_RATE", "MASS_W_PER_M2K", "MAX_MARGIN", "OCC_RELEASE_COLD", "OCC_RELEASE_WARM", "SETBACK_COLD", "SETBACK_WARM", "ZONE_J_PER_M2K"]
+DEFAULTS = {k: float(getattr(BASE, k)) for k in PARAMS}
+
+
+REGIME_KEYS = {"mild", "cold", "threshold_c", "tau_hours", "hysteresis_k"}
+
+
+def _checked(params: Mapping[str, float] | None, which: str) -> dict[str, float]:
+    p = dict(params or {})
+    unknown = set(p) - set(PARAMS)
+    if unknown:
+        raise ValueError(f"Unknown {which} parameters: {sorted(unknown)}")
+    return {**DEFAULTS, **{k: float(v) for k, v in p.items()}}
+
+
+class RegimeHBD(BASE):
+    """HeatBalanceDispatchPolicy switching between a `mild` and a `cold` constant set by the outdoor temperature."""
+
+    def __init__(self, building_meta_data: Mapping[str, Any], action_spec: Any = None,
+                 params: Mapping[str, Any] | None = None) -> None:
+        cfg = dict(params or {})
+        unknown = set(cfg) - REGIME_KEYS
+        if unknown:
+            raise ValueError(f"Unknown regime keys: {sorted(unknown)} (expected {sorted(REGIME_KEYS)})")
+        self.sets = {"mild": _checked(cfg.get("mild"), "mild"), "cold": _checked(cfg.get("cold"), "cold")}
+        self.threshold_k = 273.15 + float(cfg.get("threshold_c", -12.0))
+        self.hysteresis_k = float(cfg.get("hysteresis_k", 4.0))
+        self.alpha = 1.0 / max(1.0, float(cfg.get("tau_hours", 24.0)) * 12.0)
+        self.regime = "mild"
+        self._set_constants(self.sets["mild"])
+        super().__init__(building_meta_data, action_spec)
+
+    def reset(self):
+        super().reset()
+        self.outside_ema = None
+        self.regime_steps = {"mild": 0, "cold": 0}
+        self.switches = 0
+
+    def _set_constants(self, values: Mapping[str, float]) -> None:
+        for k, v in values.items():
+            if v != DEFAULTS[k]:
+                setattr(self, k, v)
+            elif k in vars(self):
+                delattr(self, k)  # back to the class (notebook) value
+
+    def _switch(self, regime: str) -> None:
+        old_zone_j = self.ZONE_J_PER_M2K
+        self._set_constants(self.sets[regime])
+        self.regime = regime
+        self.switches += 1
+        ratio = old_zone_j / self.ZONE_J_PER_M2K
+        self.gain0 = self.STEP_SECONDS / (self.ZONE_J_PER_M2K * self.area)
+        self.gain = np.clip(self.gain * ratio, 0.35 * self.gain0, 3.0 * self.gain0)
+        self.coupling = self.MASS_W_PER_M2K * self.area
+
+    def _decide(self, obs):
+        arr = np.asarray(obs, dtype=float).reshape(-1)
+        temps = [self._kelvin(arr[c], "outside_air_temperature_sensor", np.nan) for c in self.outside_col if c is not None]
+        temps = [t for t in temps if np.isfinite(t)]
+        if temps:
+            now = float(np.mean(temps))
+            first = self.outside_ema is None
+            self.outside_ema = now if first else self.outside_ema + self.alpha * (now - self.outside_ema)
+            half = 0.5 * self.hysteresis_k
+            if first:
+                target = "cold" if self.outside_ema < self.threshold_k else "mild"
+            elif self.regime == "mild" and self.outside_ema < self.threshold_k - half:
+                target = "cold"
+            elif self.regime == "cold" and self.outside_ema > self.threshold_k + half:
+                target = "mild"
+            else:
+                target = self.regime
+            if target != self.regime:
+                self._switch(target)
+        self.regime_steps[self.regime] += 1
+        return super()._decide(obs)
+
+    def experiment_diagnostics(self):
+        return {**super().experiment_diagnostics(), "regime_cold_share":
+                self.regime_steps["cold"] / max(1, sum(self.regime_steps.values())), "regime_switches": self.switches}
+
+
+REGIME_PARAMS = {
+    "cold": {
+        "BASE_MARGIN": 0.0,
+        "COMFORT_W_PER_K": 34146.45207138393,
+        "DISTURBANCE_RATE": 0.8470960704817884,
+        "ELECTRIC_WEIGHT": 2.2324403158352517,
+        "EMPTY_CONFIRM_HOURS": 0.25,
+        "GAIN_RATE": 0.043431718316063114,
+        "GAIN_STEP_W_PER_M2": 6.289992966766509,
+        "HOT_WATER_ACTIVE": 319.85197276668424,
+        "HOT_WATER_BOOST": 350.0,
+        "HOT_WATER_IDLE": 313.5136189691242,
+        "LEAD_BASE_HOURS": 0.2,
+        "LEAD_HOURS_PER_K": 0.11,
+        "LEAD_MAX_HOURS": 3.0,
+        "LEAD_MIN_HOURS": 0.5,
+        "MARGIN_SIGMA": 1.3727398620470603,
+        "MASS_RATE": 0.025952373733113678,
+        "MASS_W_PER_M2K": 12.469445627915878,
+        "MAX_MARGIN": 0.36608535682345944,
+        "OCC_RELEASE_COLD": 7.1495120412468705,
+        "OCC_RELEASE_WARM": 10.46399271245116,
+        "SETBACK_COLD": 13.196069061652349,
+        "SETBACK_WARM": 12.41439924287902,
+        "ZONE_J_PER_M2K": 3892.270160151098
+    },
+    "hysteresis_k": 4.0,
+    "mild": {
+        "BASE_MARGIN": 0.03352344075714655,
+        "COMFORT_W_PER_K": 22267.832256011687,
+        "DISTURBANCE_RATE": 0.9,
+        "ELECTRIC_WEIGHT": 2.166454871978498,
+        "EMPTY_CONFIRM_HOURS": 0.25,
+        "GAIN_RATE": 0.008392531360651647,
+        "GAIN_STEP_W_PER_M2": 8.315128089838183,
+        "HOT_WATER_ACTIVE": 320.29590406739175,
+        "HOT_WATER_BOOST": 350.0,
+        "HOT_WATER_IDLE": 314.0788008954194,
+        "LEAD_BASE_HOURS": 0.11728666154540417,
+        "LEAD_HOURS_PER_K": 0.0,
+        "LEAD_MAX_HOURS": 5.155940450426034,
+        "LEAD_MIN_HOURS": 0.8295463262533156,
+        "MARGIN_SIGMA": 0.0,
+        "MASS_RATE": 0.023169262990708716,
+        "MASS_W_PER_M2K": 11.067091598692572,
+        "MAX_MARGIN": 0.491238045042086,
+        "OCC_RELEASE_COLD": 6.635192342922891,
+        "OCC_RELEASE_WARM": 9.460884594589265,
+        "SETBACK_COLD": 15.119873286803367,
+        "SETBACK_WARM": 11.084937298057588,
+        "ZONE_J_PER_M2K": 3703.086442223085
+    },
+    "tau_hours": 24.0,
+    "threshold_c": -16.0
+}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Per-zone occupancy tracker (ours): sbx/controller/zone_heat.py rebuilds each zone's HVAC heat from the
+# observation; sbx/controller/hbd_tracked.py learns per-zone models online and releases zones it tracked as left.
+# ---------------------------------------------------------------------------------------------------------------
+import math  # noqa: E402
+import re  # noqa: E402
+
+AIR_CP, AIR_RHO = 1006.0, 1.2
+WATER_CP, WATER_RHO = 4180.0, 1000.0
+DESIGN_PA, BOX_MAX_FLOW, KV, T_DISCHARGE_MAX, AHU_CAP = 2000.0, 2.0, 0.108, 308.15, 20.0
+INTERNAL_W_PER_M2, STANDBY, PERSON_W, CV_M2 = 10.0, 0.2, 70.0, 0.04
+
+
+def _natural(name):
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", name)]
+
+
+class ZoneHeat:
+    NORMALIZED = ("supply_air_damper_percentage_command", "reheat_valve_percentage_command")
+
+    def __init__(self, meta, zones=None):
+        names = list(meta["observation_field_names"])
+        self.col = {n: i for i, n in enumerate(names)}
+        self.norm = meta.get("observation_normalization_metadata", {}) or {}
+        vavs = sorted({n.split("_supply_air_damper")[0] for n in names if n.endswith("_supply_air_damper_percentage_command")},
+                      key=_natural)
+        self.zones = list(zones) if zones is not None else vavs
+        rooms = [z.replace("VAV_", "room_") for z in self.zones]
+        ahu_of = {r: a for a, rs in meta["ahu_zone_assignments"].items() for r in rs}
+        self.ahus = sorted(set(ahu_of[r] for r in rooms), key=_natural)
+        self.ahu_index = np.array([self.ahus.index(ahu_of[r]) for r in rooms])
+        zmap = np.asarray(meta["zone_map"])
+        self.area = np.array([CV_M2 * float(np.sum(zmap == int(r.split("_")[1]))) for r in rooms])
+        self.tw_prev = None
+        self.out_prev = None
+
+    def _get(self, obs, field, key):
+        v = float(obs[self.col[field]])
+        if "temperature" in key and 150.0 < v < 450.0:      # kelvin fields arrive raw or normalized depending on kind
+            return v
+        info = self.norm.get(key) if key in self.NORMALIZED or "temperature" in key else None
+        if info is not None:
+            v = v * float(info.get("sample_std", math.sqrt(float(info.get("sample_variance", 1.0))))) + float(info.get("sample_mean", 0.0))
+        return v
+
+    def __call__(self, obs):
+        """(G W/K, Ts K, coil W, internal W) per zone for the step that produced `obs`."""
+        obs = np.asarray(obs, dtype=float).reshape(-1)
+        damper = np.array([self._get(obs, f"{z}_supply_air_damper_percentage_command", "supply_air_damper_percentage_command")
+                           for z in self.zones])
+        valve = np.array([self._get(obs, f"{z}_reheat_valve_percentage_command", "reheat_valve_percentage_command")
+                          for z in self.zones])
+        pressure = np.array([self._get(obs, f"ahs_{a}_supply_air_static_pressure_sensor", "supply_air_static_pressure_sensor")
+                             for a in self.ahus])
+        setpoint = np.array([self._get(obs, f"ahs_{a}_supply_air_temperature_setpoint", "supply_air_temperature_setpoint")
+                             for a in self.ahus])
+        recirc = np.array([self._get(obs, f"ahs_{a}_recirculation_percentage_command", "recirculation_percentage_command")
+                           for a in self.ahus])
+        outside_now = np.array([self._get(obs, f"ahs_{a}_outside_air_temperature_sensor", "outside_air_temperature_sensor")
+                                for a in self.ahus])
+        outside = self.out_prev if self.out_prev is not None else outside_now   # the sensor already reads the next step
+        self.out_prev = outside_now
+        zone_t = np.array([self._get(obs, f"{z}_zone_air_temperature_sensor", "zone_air_temperature_sensor")
+                           for z in self.zones])                      # start-of-step zone means
+        dp = self._get(obs, "hws_differential_pressure_sensor", "differential_pressure_setpoint")
+        tw_now = self._get(obs, "hws_supply_water_temperature_sensor", "supply_water_temperature_sensor")
+        tw = self.tw_prev if self.tw_prev is not None else tw_now
+        self.tw_prev = tw_now
+        comfort = self._get(obs, "comfort_mode_now", "comfort_mode_now") > 0.5 if "comfort_mode_now" in self.col else True
+
+        demand = np.maximum(damper * BOX_MAX_FLOW * np.sqrt(np.maximum(pressure[self.ahu_index], 0.0) / DESIGN_PA), 1e-5)
+        total = np.bincount(self.ahu_index, weights=demand, minlength=len(self.ahus))
+        ratio = np.minimum(1.0, AHU_CAP / np.maximum(total, 1e-12))[self.ahu_index]
+        flow = demand * ratio
+        c_air = AIR_CP * AIR_RHO * flow
+        # The supply sensor echoes the setpoint; the air is the recirculation mix, cooled down to the setpoint if warmer.
+        recirculated = (np.bincount(self.ahu_index, weights=demand * zone_t, minlength=len(self.ahus))
+                        / np.maximum(total, 1e-12))
+        mixed = recirc * recirculated + (1.0 - recirc) * outside
+        on = pressure > 0.0
+        supply = np.where(on & (mixed > setpoint), setpoint, mixed)
+        ts = supply[self.ahu_index]
+        water = valve * KV * math.sqrt(max(dp, 0.0)) / 3600.0
+        eff = np.minimum(1.0, WATER_CP * WATER_RHO * water / c_air)
+        gap = tw - ts
+        heating = gap > 0
+        headroom = T_DISCHARGE_MAX - ts
+        cap = np.where(headroom <= 0, 0.0, headroom / np.where(heating, gap, 1.0))
+        eff = np.where(heating, np.minimum(eff, cap), eff)
+        coil = eff * c_air * gap
+        internal = INTERNAL_W_PER_M2 * self.area * (1.0 if comfort else STANDBY)
+        return c_air, ts, coil, internal
+
+
+LAGS = 3          # heat and temperature lags
+BASELINE = 3      # rows the pulse is measured against
+Q_SCALE = 1000.0  # W -> kW keeps the least-squares well conditioned
+T_REF = 293.15
+
+
+class TrackedRegimeHBD(RegimeHBD):
+    TRACKER = {"mode": "gone+never", "never_hour": 12.0, "warmup_rows": 288, "max_noise": 0.25, "forget": 1.0,
+               "min_margin": 0.3, "cold_off": True, "heating_off": False,
+               "min_outside_c": 0.0}
+
+    def __init__(self, meta, spec, params=None):
+        params = dict(params or {})
+        self.tracker_cfg = {**self.TRACKER, **(params.pop("tracker", None) or {})}
+        self._meta_for_heat = meta
+        super().__init__(meta, spec, params)
+
+    def reset(self):
+        super().reset()
+        n = self.nz
+        self.heat = ZoneHeat(self._meta_for_heat, self.zones)
+        self.dim = LAGS + LAGS + 4 + 3
+        self.theta = np.zeros((n, self.dim))
+        self.cov = np.repeat(np.eye(self.dim)[None] * 1e3, n, axis=0)
+        self.hist = []                     # per obs: dict(T0, G, Ts, coil, fr, out, count)
+        self.people = []                   # per row: occupants assumed in the heat regressor
+        self.J = []                        # per row: prediction error in person units
+        self.nhat = np.zeros(n)
+        self.rows = 0
+        self.noise_track = 0.5
+        self.entered = np.zeros(n, dtype=bool)
+        self.track_hour = None
+        self.unsure = True                 # until an empty building gives a known start
+        self.coil_day = []                 # building reheat (W) over the last 24 h, per step
+        self.blocked = np.zeros(n, dtype=bool)   # zones an ambiguous event may have touched today
+        self.parent_state = None
+        self.tstats = {"rows": 0, "events": 0, "fallbacks": 0, "trusted_rows": 0, "unsure_events": 0}
+
+    # ------------------------------------------------------------ tracker
+    def _features(self, r):
+        h = self.hist
+        q = []
+        for lag in range(LAGS):
+            k = r - lag
+            air = h[k]["G"] * (h[k]["Ts"] - h[k + 1]["T0"])
+            q.append((h[k]["coil"] + air + PERSON_W * self.people[k]) / Q_SCALE)
+        t = [h[r - lag]["T0"] - T_REF for lag in range(LAGS)]
+        fr = [np.full(self.nz, h[r + d]["fr"]) for d in (-2, -1, 0, 1)]
+        t0 = h[r]["T0"]
+        others = (t0.sum() - t0) / max(self.nz - 1, 1) - T_REF
+        rest = [np.full(self.nz, h[r]["out"] - T_REF), others, np.ones(self.nz)]
+        return np.stack(q + t + fr + rest, axis=1)      # (nz, dim)
+
+    def _track(self, obs):
+        G, Ts, coil, internal = self.heat(obs)
+        T0 = np.array([self.heat._get(obs, f"{z}_zone_air_temperature_sensor", "zone_air_temperature_sensor")
+                       for z in self.zones])
+        fr = 1.0 if (self.now_col is None or obs[self.now_col] > 0.5) else 0.2
+        count = float(obs[self.count_col]) if self.count_col is not None else np.nan
+        self.coil_day.append(float(np.sum(np.maximum(coil, 0.0))))
+        if len(self.coil_day) > 288:
+            del self.coil_day[0]
+        self.hist.append({"T0": T0, "G": G, "Ts": Ts, "coil": coil, "fr": fr,
+                          "out": float(np.mean(self.heat.out_prev)), "count": count})
+        self.people.append(np.zeros(self.nz))
+        m = len(self.hist) - 1
+        if m >= 1 and np.isfinite(count):
+            # The count reported now is the building total during the row that just completed (it lags 2 steps and
+            # the row needs the next reading). Spread evenly: no feedback from the tracker's own guesses.
+            self.people[m - 1] = np.full(self.nz, count / self.nz)
+        r = m - 1                                        # the row whose end temperature just arrived
+        if r < LAGS + 1:
+            return
+        x = self._features(r)
+        y = self.hist[r + 1]["T0"] - self.hist[r]["T0"]
+        b0 = self.theta[:, 0] * PERSON_W / Q_SCALE       # K per step per person
+        valid = b0 > 1e-4
+        err = y - np.einsum("zd,zd->z", x, self.theta)
+        J = np.where(valid, err / np.where(valid, b0, 1.0), 0.0)
+        self.J.append(J)
+        self.J_raw = J
+        if len(self.J) > BASELINE + 1:
+            pulse = J - np.mean(self.J[-1 - BASELINE:-1], axis=0)
+            dC = self.hist[r]["count"] - self.hist[r - 1]["count"]
+            if np.isfinite(dC) and dC != 0:
+                k = int(round(abs(dC)))
+                step = np.zeros(self.nz)
+                if dC > 0:                                   # arrivals: the largest positive pulses
+                    for _ in range(k):
+                        z = int(np.argmax(pulse - step * 1.0))
+                        step[z] += 1
+                else:                                        # departures: only from zones believed occupied
+                    left = self.nhat.copy()
+                    for _ in range(k):
+                        cand = np.where(left > 0, pulse + (-step) * 1.0, np.inf)
+                        if not np.isfinite(cand).any():
+                            break
+                        z = int(np.argmin(cand))
+                        step[z] -= 1
+                        left[z] -= 1
+                    if (left < 0).any():
+                        self.tstats["fallbacks"] += 1
+                # How clearly the chosen zones beat the best zone not chosen (in persons). An ambiguous event blocks
+                # every zone it could have been, for the rest of the day (calibrated in PLAN.md: wrong assignments in
+                # mild weather all have margins below 0.15, correct ones above 0.5 in 94% of events).
+                sign = 1.0 if dC > 0 else -1.0
+                chosen = step != 0
+                eligible = ~chosen if dC > 0 else (~chosen & (self.nhat > 0))
+                if chosen.any() and eligible.any():
+                    weakest = float(np.min(sign * pulse[chosen]))
+                    margin = weakest - float(np.max(sign * pulse[eligible]))
+                    if margin < float(self.tracker_cfg["min_margin"]):
+                        close = eligible & (sign * pulse > weakest - float(self.tracker_cfg["min_margin"]))
+                        self.blocked |= chosen | close
+                        self.tstats["unsure_events"] += 1
+                self.tstats["events"] += 1
+                self.nhat = np.maximum(self.nhat + step, 0)
+            elif np.isfinite(dC):
+                self.noise_track = 0.98 * self.noise_track + 0.02 * float(np.median(np.abs(pulse)))
+            if self.hist[r]["count"] == 0:
+                self.nhat[:] = 0
+                self.unsure = False
+                self.blocked[:] = False
+        self._rls(x, y)
+        self.rows += 1
+        self.tstats["rows"] += 1
+        # keep the buffers short
+        if len(self.hist) > 16:
+            drop = len(self.hist) - 16
+            del self.hist[:drop], self.people[:drop]
+        if len(self.J) > 16:
+            del self.J[:len(self.J) - 16]
+
+    def _rls(self, x, y):
+        lam = float(self.tracker_cfg["forget"])
+        P = self.cov
+        Px = np.einsum("zij,zj->zi", P, x)
+        denom = lam + np.einsum("zi,zi->z", x, Px)
+        gain = Px / denom[:, None]
+        err = y - np.einsum("zd,zd->z", x, self.theta)
+        self.theta = self.theta + gain * err[:, None]
+        self.cov = (P - np.einsum("zi,zj->zij", gain, Px)) / lam
+
+    def trusted(self):
+        ready = (self.rows >= int(self.tracker_cfg["warmup_rows"]) and self.noise_track < float(self.tracker_cfg["max_noise"])
+                 and bool(np.all(self.theta[:, 0] > 0)))
+        if not ready:
+            self.armed = False
+            return False
+        # Start only from an empty building, so the per-zone counts begin from a known state.
+        if not getattr(self, "armed", False) and self.hist and self.hist[-1]["count"] == 0:
+            self.armed = True
+        return getattr(self, "armed", False)
+
+    # ------------------------------------------------------------ sensing
+    def _sense(self, obs):
+        # The parent's own sensing keeps its state across steps: give it back its own view before it updates.
+        if self.parent_state is not None:
+            self.released, self.leaving, self.day_off = self.parent_state
+        super()._sense(obs)
+        self.parent_state = (self.released.copy(), self.leaving, self.day_off)
+        try:
+            self._track(obs)
+        except Exception:
+            self.tracker_dead = True
+            return
+        hour, _ = self._clock(obs)
+        if self.track_hour is not None and hour < self.track_hour:
+            self.entered[:] = False
+        self.track_hour = hour
+        occupied = self.nhat > 0
+        self.entered |= occupied
+        if getattr(self, "tracker_dead", False) or not self.trusted() or self.unsure:
+            return
+        if self.tracker_cfg["cold_off"] and getattr(self, "regime", "mild") == "cold":
+            return                                      # deep cold: assignments are unreliable (PLAN.md)
+        ema = getattr(self, "outside_ema", None)
+        if ema is not None and ema < 273.15 + float(self.tracker_cfg["min_outside_c"]):
+            return                                      # below 0 °C (24 h mean) assignments degrade (PLAN.md)
+        if self.tracker_cfg["heating_off"] and (len(self.coil_day) < 288 or np.mean(self.coil_day) > PERSON_W):
+            return                                      # heated in the last 24 h: releases did not pay (PLAN.md)
+        self.tstats["trusted_rows"] += 1
+        gone = self.entered & ~occupied & ~self.blocked
+        if self.tracker_cfg["mode"] == "gone+never" and hour >= float(self.tracker_cfg["never_hour"]):
+            gone |= ~self.entered & ~self.blocked
+        # Never release less than the parent would on its own: blocked or untracked zones keep its own releases.
+        own_released, own_leaving, own_day_off = self.parent_state
+        if own_leaving and not own_day_off:
+            gone = gone | own_released
+        self.released = gone
+        self.leaving = bool(gone.any())
+        self.day_off = False
+
+
+TRACKER = {'heating_off': False, 'min_outside_c': 0.0, 'mode': 'gone'}
+
+
+class TunedPolicy(TrackedRegimeHBD):
+    def __init__(self, building_meta_data, action_spec=None):
+        super().__init__(building_meta_data, action_spec, {**REGIME_PARAMS, "tracker": TRACKER})
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Submission safety layer (ours). One invalid action fails the whole submission, so every action goes through
+# Sanitizer, and an exception inside the controller repeats the last valid action instead of propagating.
+# ---------------------------------------------------------------------------------------------------------------
+from dataclasses import dataclass, field  # noqa: E402
+from typing import Any  # noqa: E402
+
+@dataclass
+class Sanitizer:
+    """Makes any policy output a valid action: finite, clipped to the spec, right dtype and shape.
+
+    One invalid action fails the whole Kaggle submission, so this sits in front of every rollout.
+    `fixes` counts how often it had to change something (should stay 0 for a correct policy).
+    """
+
+    spec: Any
+    fixes: dict[str, int] = field(default_factory=lambda: {"nonfinite": 0, "clipped": 0, "shape": 0})
+
+    def __call__(self, action: dict) -> dict:
+        out = {}
+        for key, dtype in (("continuous_action", np.float32), ("discrete_action", np.int32)):
+            box = self.spec[key]
+            a = np.asarray(action[key], dtype=np.float64).reshape(-1)
+            if a.shape != tuple(box.shape):
+                self.fixes["shape"] += 1
+                a = np.resize(a, box.shape) if a.size else np.zeros(box.shape)
+            bad = ~np.isfinite(a)
+            if bad.any():
+                self.fixes["nonfinite"] += 1
+                a = np.where(bad, 0.0, a)
+            if key == "discrete_action":
+                a = np.rint(a)
+            clipped = np.clip(a, box.low, box.high)
+            if np.any(clipped != a):
+                self.fixes["clipped"] += 1
+            out[key] = clipped.astype(dtype)
+        return out
+
+class SafePolicy(TunedPolicy):
+    """TunedPolicy behind the sanitizer, with a last-valid-action fallback."""
+
+    def __init__(self, building_meta_data, action_spec):
+        super().__init__(building_meta_data, action_spec)
+        self._sanitize = Sanitizer(action_spec)
+        self._last_action = None
+        self.controller_errors = 0
+
+    def _neutral_action(self):
+        spec = self._sanitize.spec
+        return {k: (np.asarray(spec[k].low, np.float64) + np.asarray(spec[k].high, np.float64)) / 2.0
+                for k in ("continuous_action", "discrete_action")}
+
+    def get_action(self, obs):
+        try:
+            action = super().get_action(obs)
+        except Exception:
+            self.controller_errors += 1
+            action = self._last_action if self._last_action is not None else self._neutral_action()
+        action = self._sanitize(action)
+        self._last_action = action
+        return action

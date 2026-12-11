@@ -12,7 +12,8 @@ released once everyone who came in today has left ("gone"), and with `never_hour
 that hour. Until the model is trustworthy (a day of data and a low pulse noise, armed at an empty building), and for
 while RegimeHBD runs its cold set (`cold_off`), the parent's own sensing decides. An ambiguous assignment (the
 chosen zones beat the next candidate by less than `min_margin` persons) blocks the zones involved for the day. With
-`heating_off`, releases are used only if the building's reheat over the last 24 h averaged below one occupant's heat
+`min_outside_c`, the tracker stands aside while the 24 h mean outdoor temperature is below 0 °C, where its assignment
+accuracy fell (fairbanks_8: 100% above 0 °C, 93% at -10..0 °C, 80% below -10 °C). With `heating_off`, releases are used only if the building's reheat over the last 24 h averaged below one occupant's heat
 (70 W): on the 30-day kit, tracker releases helped on heating-free weekdays and were neutral to harmful otherwise.
 
 params["tracker"] = {"mode": "gone" | "gone+never", "never_hour": 12.0, "warmup_rows": 288, "max_noise": 0.25}
@@ -32,7 +33,8 @@ T_REF = 293.15
 
 class TrackedRegimeHBD(RegimeHBD):
     TRACKER = {"mode": "gone+never", "never_hour": 12.0, "warmup_rows": 288, "max_noise": 0.25, "forget": 1.0,
-               "min_margin": 0.3, "cold_off": True, "heating_off": True}
+               "min_margin": 0.3, "cold_off": True, "heating_off": False,
+               "min_outside_c": 0.0}
 
     def __init__(self, meta, spec, params=None):
         params = dict(params or {})
@@ -199,12 +201,19 @@ class TrackedRegimeHBD(RegimeHBD):
             return
         if self.tracker_cfg["cold_off"] and getattr(self, "regime", "mild") == "cold":
             return                                      # deep cold: assignments are unreliable (PLAN.md)
+        ema = getattr(self, "outside_ema", None)
+        if ema is not None and ema < 273.15 + float(self.tracker_cfg["min_outside_c"]):
+            return                                      # below 0 °C (24 h mean) assignments degrade (PLAN.md)
         if self.tracker_cfg["heating_off"] and (len(self.coil_day) < 288 or np.mean(self.coil_day) > PERSON_W):
             return                                      # heated in the last 24 h: releases did not pay (PLAN.md)
         self.tstats["trusted_rows"] += 1
         gone = self.entered & ~occupied & ~self.blocked
         if self.tracker_cfg["mode"] == "gone+never" and hour >= float(self.tracker_cfg["never_hour"]):
             gone |= ~self.entered & ~self.blocked
+        # Never release less than the parent would on its own: blocked or untracked zones keep its own releases.
+        own_released, own_leaving, own_day_off = self.parent_state
+        if own_leaving and not own_day_off:
+            gone = gone | own_released
         self.released = gone
         self.leaving = bool(gone.any())
         self.day_off = False

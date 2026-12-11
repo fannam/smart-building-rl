@@ -66,10 +66,12 @@ def run(scenario: str, params: dict, mode: str, steps: int, out_dir: str) -> dic
     pol.mode = mode
     rooms = [z.replace("VAV_", "room_") for z in pol.zones]
     total, n, t0 = 0.0, 0, time.time()
+    rewards = []
     for _ in range(steps):
         obs, r, term, trunc, _ = env.step(san(pol.get_action(obs)))
         total += r
         n += 1
+        rewards.append(float(r))
         info, _ = env.get_reward_info_and_response()
         z = info.zone_reward_infos
         pol.true_occ = np.array([z[q].average_occupancy if q in z else 0.0 for q in rooms])
@@ -78,6 +80,7 @@ def run(scenario: str, params: dict, mode: str, steps: int, out_dir: str) -> dic
     res = {"scenario": scenario, "mode": mode, "steps": n, "score": abs(total / paths.FULL_STEPS),
            "seconds": round(time.time() - t0)}
     (Path(out_dir) / f"{mode}__{scenario.replace('/', '__')}.json").write_text(json.dumps(res))
+    np.save(Path(out_dir) / f"{mode}__{scenario.replace('/', '__')}.reward.npy", np.asarray(rewards))
     return res
 
 
@@ -96,7 +99,7 @@ def main(argv=None):
     scen = sorted({str(p.relative_to(paths.TRAINING_SCENARIOS)) for g in a.scenarios
                    for p in paths.TRAINING_SCENARIOS.glob(g)})
     jobs = [(s, m) for m in a.modes for s in scen
-            if not (a.out / f"{m}__{s.replace('/', '__')}.json").exists()]
+            if not (a.out / f"{m}__{s.replace('/', '__')}.reward.npy").exists()]
     with ProcessPoolExecutor(a.workers) as pool:
         futs = [pool.submit(run, s, params, m, a.steps, str(a.out)) for s, m in jobs]
         for f in futs:

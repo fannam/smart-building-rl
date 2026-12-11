@@ -692,6 +692,21 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   --regime results/m6_regime/params/regime_h2_mild.json --tracker '{"mode": "gone"}'`); built notebook = evaluated
   controller step for step (phoenix_5, denver_6, 864 steps, 0 controller errors). Expected public ≈ 0.00935 × (1 −
   0.8..1.2%) ≈ 0.0092–0.00928. Not yet the 0.0090 target: the rest of the ceiling is in heating days and arrivals.
+- **Option 2: release plumbing fix + outdoor gate (Dec 11).** Ceiling rerun with per-step rewards (`results/m17_occ/
+  gone__*.reward.npy`), split by day type (mean over 15 scenarios): no-heating weekdays ceiling +1.55% (tracker
+  +0.96%), heating weekdays (not deep cold) +0.89% (tracker −0.03%), deep-cold weekdays +0.23%, weekends 0. On heating
+  days the tracker's releases matched the oracle's (12 days, 4 scenarios: 9 occupied zone-steps released), yet no gain.
+  Cause: when in control the tracker *replaced* the parent's own releases, so every zone it blocked lost the parent's
+  release too; with true occupancy injected, blocking gave −2.52% vs +2.33% without it (atlanta_8, 12 days); with the
+  oracle's release rule inside the tracked controller +2.96% = oracle (tracking has no side effects). Fix: release =
+  tracker's gone ∪ parent's own releases. Then the heating gate only hid that bug; the real limit is deep cold, where
+  assignment accuracy falls (fairbanks_8: 100% above 0 °C, 93% at −10..0, 80% below −10). Gate `min_outside_c` 0: off
+  while RegimeHBD's 24 h outdoor mean is below 0 °C. 30-day kit (train_1/7/8): **+1.60% mean per-scenario, +1.05% plain
+  mean, 14/15, worst −0.32%** (heating gate + union: +1.10/+0.85; no gate + union: +1.47/+0.66 with fairbanks_8
+  −1.6%). **Holdout train_2/4/5 (never used for any tracker decision): +1.13% / +0.86%, 13/15, worst −0.02%.**
+  Candidate `results/probes/p5_tracked_warm` (sha 668b73bd; `--tracker '{"mode": "gone", "heating_off": false,
+  "min_outside_c": 0.0}'`), = evaluated controller step for step (atlanta_8, denver_6). Supersedes p4_tracked.
+  Expected public ≈ 0.00935 × (1 − 0.9..1.3%) ≈ 0.0092.
 - 30-day device split, all 30 kit scenarios (`results/energy/h2mild_30d.json`): mean 0.00657; gas 49.8%, cooling
   41.8%, fans 6.3%, comfort 1.0%; fairbanks_1 (0.0418): 00–06 h 24%, 06–09 h 29%.
 5. Find the ≥ 5% structural gain the field has (see context above): large buildings in deep cold are the lead
