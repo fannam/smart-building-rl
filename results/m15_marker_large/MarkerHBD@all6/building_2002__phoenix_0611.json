@@ -1,0 +1,32 @@
+{
+  "scenario": "building_2002/phoenix_0611",
+  "policy": "sbx.controller.hbd_marker:MarkerHBD@results/marker/all6.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -62.1641199644655,
+  "mean_reward": -0.030835376966500745,
+  "score": 0.030835376966500745,
+  "mean_comfort": -0.0035359781732762175,
+  "mean_elec_cost": -0.02220324635171772,
+  "mean_gas_cost": 0.0,
+  "mean_elec_carbon": -0.005096152135260858,
+  "mean_gas_carbon": 0.0,
+  "terms_residual_max": 2.2220732365241247e-08,
+  "worst_step_reward": -0.2750455439090729,
+  "num_ahus": 5,
+  "num_zones": 49,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 8.130815268000333,
+    "policy_init": 0.37133320799966896,
+    "policy": 2.0682345069990333,
+    "sim": 243.47424615502678,
+    "reward_terms": 12.53944558596777,
+    "wall": 266.6008943850002
+  }
+}

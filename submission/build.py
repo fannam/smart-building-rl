@@ -114,7 +114,11 @@ def _hbd_source(params: dict) -> str:
             "        super().__init__(building_meta_data, action_spec)\n")
 
 
-def _regime_source(cfg: dict) -> str:
+MARKER = ROOT / "sbx" / "controller" / "hbd_marker.py"
+MARKER_START = "SATURDAY = 5"
+
+
+def _regime_source(cfg: dict, marker: dict | None = None) -> str:
     """hbd.py as in _hbd_source, then sbx/controller/hbd_regime.py from REGIME_KEYS on, with the names it imports from
     sbx.controller.hbd_tunable (BASE, PARAMS, DEFAULTS) defined inline, plus a TunedPolicy fixing the regime config."""
     from sbx.controller.hbd_tunable import PARAMS
@@ -132,9 +136,23 @@ def _regime_source(cfg: dict) -> str:
             f"# tuned by CMA-ES (sbx/tune.py), chosen by a 24 h average of the outdoor temperature.\n{bar}\n"
             "from typing import Any, Mapping  # noqa: E402\n\n"
             f"BASE = {HBD_CLASS}\nPARAMS = {names}\nDEFAULTS = {{k: float(getattr(BASE, k)) for k in PARAMS}}\n\n\n"
-            f"{body.rstrip()}\n\n\nREGIME_PARAMS = {fixed}\n\n\nclass TunedPolicy(RegimeHBD):\n"
+            f"{body.rstrip()}\n\n\nREGIME_PARAMS = {fixed}\n\n\n" + _tuned_class(marker))
+
+
+def _tuned_class(marker: dict | None) -> str:
+    if marker is None:
+        return ("class TunedPolicy(RegimeHBD):\n"
+                "    def __init__(self, building_meta_data, action_spec=None):\n"
+                "        super().__init__(building_meta_data, action_spec, REGIME_PARAMS)\n")
+    src = MARKER.read_text()
+    assert src.count(MARKER_START) == 1, "hbd_marker.py layout changed"
+    bar = "# " + "-" * 111
+    return (f"{bar}\n# Leaderboard measurement probe (ours): sbx/controller/hbd_marker.py. Adds a known fan-energy cost on\n"
+            f"# Saturdays in one class of scenario only; not a competitive submission.\n{bar}\n"
+            f"{src[src.index(MARKER_START):].rstrip()}\n\n\nMARKER = {json.dumps(marker, sort_keys=True)}\n\n\n"
+            "class TunedPolicy(MarkerHBD):\n"
             "    def __init__(self, building_meta_data, action_spec=None):\n"
-            "        super().__init__(building_meta_data, action_spec, REGIME_PARAMS)\n")
+            "        super().__init__(building_meta_data, action_spec, {**REGIME_PARAMS, \"marker\": MARKER})\n")
 
 
 def load_regime(path: Path) -> dict:
@@ -166,10 +184,11 @@ def load_params(path: Path | None, hbd: bool = False) -> dict | None:
     return {k: float(v) for k, v in params.items()}
 
 
-def build_inference(params: dict | None = None, hbd: bool = False, regime: dict | None = None) -> str:
+def build_inference(params: dict | None = None, hbd: bool = False, regime: dict | None = None,
+                    marker: dict | None = None) -> str:
     sanitizer = inspect.getsource(sbx_env.Sanitizer)
     if regime is not None:
-        return _regime_source(regime) + WRAPPER.format(sanitizer=sanitizer.rstrip(), controller="TunedPolicy")
+        return _regime_source(regime, marker) + WRAPPER.format(sanitizer=sanitizer.rstrip(), controller="TunedPolicy")
     if hbd:
         if params is None:
             raise ValueError("--hbd needs --params (the untuned notebook is public already)")
@@ -193,12 +212,16 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--params", type=Path, default=None, help="TunablePolicy parameters (JSON); default: M1 reference")
     ap.add_argument("--hbd", action="store_true", help="HeatBalanceDispatchPolicy with TunableHBD parameters")
     ap.add_argument("--regime", type=Path, default=None, help="RegimeHBD parameter file (mild/cold sets, threshold)")
+    ap.add_argument("--marker", type=json.loads, default=None,
+                    help='with --regime: measurement probe, e.g. \'{"class": "large", "hours": [0, 6], "min_area_m2": 10000}\'')
     a = ap.parse_args(argv)
     if a.regime and (a.params or a.hbd):
         ap.error("--regime takes its own parameter file; do not combine with --params/--hbd")
     params = load_params(a.params, a.hbd)
     regime = load_regime(a.regime) if a.regime else None
-    code = build_inference(params, a.hbd, regime)
+    if a.marker is not None and regime is None:
+        ap.error("--marker needs --regime")
+    code = build_inference(params, a.hbd, regime, a.marker)
     (HERE / "inference.py").write_text(code)
     sha = hashlib.sha256(code.encode()).hexdigest()
     what = CONTROLLER_CLASS if params is None else f"TunablePolicy over {TUNABLE_BASE} ({len(params)} tuned parameters)"

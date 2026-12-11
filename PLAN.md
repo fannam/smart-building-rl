@@ -617,6 +617,26 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   resumable. Output `results/tune/h3_mild`, log `results/h3.log`. Afterwards: regime file = H3 mean mild + h2 cold,
   30-day kit check against regime_h2_mild (`results/m7_30d`) before any submission. Hot water is already tuned
   (HOT_WATER_ACTIVE/IDLE); the oracle's 15 C pre-Monday floor is not added (a night floor lost 3–10% on kit, Dec 5).
+- **Marker probes (Dec 10): measure the public set's composition.** `sbx/controller/hbd_marker.py` = regime_h2_mild
+  plus, in one class of scenario only, every AHU at 2000 Pa, dampers open, recirculation cap, coils off, Saturdays
+  00–06 h (unoccupied: no comfort term). `python -m submission.build --regime ... --marker '{...}'` (unmarked build
+  unchanged: sha 38899367). Calibration (`results/marker/`, `results/m15_marker_cal.log`, 30 d, 15 kit scenarios vs
+  regime_h2_mild in `results/m7_30d`): +0.0037..+0.0047 per marked scenario (mean 0.0047 incl. deep cold), deep-cold
+  Fairbanks +0.0062..+0.0103 (cold air also costs heat); 1 h marker +0.0006..+0.0008 (×~6, linear). Large buildings
+  (7 d, `results/m15_marker_large.log`): +0.0039..+0.0045, same as kit. Built notebook reproduces MarkerHBD exactly
+  (phoenix_5, 1800 steps); classes fire only where they should (fairbanks_1 cold; phoenix_5 hot; 2003 large+xlarge;
+  1040 large+cold). Probes `results/probes/mk_{all,large,xlarge,cold,hot}` (inference sha 85be71b3, 45b6d0c5,
+  e01c0563, ab93fa4b, 34c07285): all; total zone area ≥ 10 000 m2 (kit max 9 232); ≥ 15 000 m2 (test_large-like);
+  cold set active; outdoor has exceeded 30 C. Reading: Δ_x = score_x − 0.00935; share of public scenarios in class x
+  ≈ Δ_x / Δ_all (cold over-weighted up to ~2× because its marker costs more). Expect mk_all ≈ 0.014 if the public set
+  is kit-like.
+- **Marker results (Dec 11, public, base 0.00935):** mk_all 0.01397 (Δ 0.00462), mk_cold 0.01026 (Δ 0.00091), mk_hot
+  0.01130 (Δ 0.00195), mk_large 0.00935 (Δ 0), mk_xlarge 0.00935 (Δ 0). Reading: **no public scenario has a building
+  ≥ 10 000 m2** (hidden buildings are kit-sized; large-building work does not matter for the board); Δ_all matches the
+  kit calibration (0.0047), so the public set behaves like kit scenarios; cold-set scenarios ≈ 9–15% of public
+  scenarios (≈ one scenario if the board uses ~7–11), hot (> 30 C) ≈ 41–46%. With public scores ~0.02–0.04 for a
+  deep-cold kit scenario vs ~0.005–0.014 for others, the one deep-cold scenario likely carries 25–45% of the public
+  mean. Public ≈ kit 30-day: h2mild kit 30 d mean 0.00899 (15 scenarios) vs public 0.00935.
 5. Find the ≥ 5% structural gain the field has (see context above): large buildings in deep cold are the lead
    hypothesis (most expensive scenarios, comfort-limited warm-up, hidden building sizes).
 

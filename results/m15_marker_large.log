@@ -1,0 +1,7 @@
+6 jobs (0 already done), 6 workers, steps=2016 -> /home/fannam/workspace/smart-building-rl/results/m15_marker_large
+[1/6] RegimeHBD@regime_h2_mild building_2002/phoenix_0611     score=0.02635 steps=2016 wall=266s sim=243s policy=2.0s (266s elapsed)
+[2/6] MarkerHBD@all6   building_2002/phoenix_0611     score=0.03084 steps=2016 wall=267s sim=243s policy=2.1s (267s elapsed)
+[3/6] RegimeHBD@regime_h2_mild building_2006/fairbanks_0205   score=0.05369 steps=2016 wall=296s sim=271s policy=2.4s (296s elapsed)
+[4/6] MarkerHBD@all6   building_2006/fairbanks_0205   score=0.05755 steps=2016 wall=299s sim=274s policy=2.4s (299s elapsed)
+[5/6] MarkerHBD@all6   building_2003/atlanta_1126     score=0.00646 steps=2016 wall=409s sim=373s policy=2.8s (409s elapsed)
+[6/6] RegimeHBD@regime_h2_mild building_2003/atlanta_1126     score=0.00242 steps=2016 wall=410s sim=374s policy=2.8s (410s elapsed)

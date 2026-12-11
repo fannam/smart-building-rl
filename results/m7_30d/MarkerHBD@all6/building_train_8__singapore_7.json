@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_8/singapore_7",
+  "policy": "sbx.controller.hbd_marker:MarkerHBD@results/marker/all6.json",
+  "max_steps": null,
+  "steps": 8641,
+  "terminated_naturally": true,
+  "total_reward": -80.0870383854234,
+  "mean_reward": -0.009268260431133364,
+  "score": 0.009268260431133364,
+  "mean_comfort": -1.1491088241040616e-05,
+  "mean_elec_cost": -0.0075051662467742085,
+  "mean_gas_cost": -4.63564458494655e-06,
+  "mean_elec_carbon": -0.0017335880051605238,
+  "mean_gas_carbon": -1.337937167650646e-05,
+  "terms_residual_max": 1.2318683156875565e-08,
+  "worst_step_reward": -0.12711109220981598,
+  "num_ahus": 3,
+  "num_zones": 30,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 4.072833586999877,
+    "policy_init": 0.11465297900031146,
+    "policy": 10.806824715024504,
+    "sim": 313.903442289979,
+    "reward_terms": 29.751951032978923,
+    "wall": 358.67714945700027
+  }
+}

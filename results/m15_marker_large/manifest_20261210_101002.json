@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--policies",
+    "sbx.controller.hbd_marker:MarkerHBD@results/marker/all6.json",
+    "sbx.controller.hbd_regime:RegimeHBD@results/m6_regime/params/regime_h2_mild.json",
+    "--scenario-root",
+    "/home/fannam/workspace/smart-building-rl/data/scenarios",
+    "--scenarios",
+    "building_2003/atlanta_1126",
+    "building_2002/phoenix_0611",
+    "building_2006/fairbanks_0205",
+    "--steps",
+    "2016",
+    "--workers",
+    "6",
+    "--run",
+    "m15_marker_large"
+  ],
+  "repo_sha": "98e486a9fac1f4629182df5db0d9fc3a32f98219",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/data/scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_2002/phoenix_0611",
+    "building_2003/atlanta_1126",
+    "building_2006/fairbanks_0205"
+  ],
+  "policies": [
+    "sbx.controller.hbd_marker:MarkerHBD@results/marker/all6.json",
+    "sbx.controller.hbd_regime:RegimeHBD@results/m6_regime/params/regime_h2_mild.json"
+  ],
+  "max_steps": 2016,
+  "workers": 6,
+  "started": "2026-12-10T10:10:02"
+}
