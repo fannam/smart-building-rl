@@ -718,6 +718,56 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   worst 0.00%** (gone: kit +1.60/+1.05, holdout +1.13/+0.86). Candidate `results/probes/p6_never13` (sha 778dd501;
   `--tracker '{"mode": "gone+never", "never_hour": 13.0, "heating_off": false, "min_outside_c": 0.0}'`) = evaluated
   controller over 1440 steps (phoenix_3, phoenix_5). Expected public ≈ 0.00935 × (1 − 1.2..1.8%) ≈ 0.0092.
+- **Deep cold (Dec 11, late).** The heat replica is exact on fairbanks_1 too (2 days: conductance, supply, coil
+  errors < 1e-5; only the occupants' 70 W remain), so the cold failure is the zone model's noise, most likely the
+  stochastic convection acting on steep in-room gradients. RLS forgetting 0.999/0.997 does not help (fairbanks_1
+  77–78% correct, fairbanks_8 92–93%). By event type (13 days): fairbanks_1 arrivals 82%, departures 70% (≈ 1 confident
+  wrong departure/day at margin ≥ 0.3); fairbanks_8 arrivals 96%, departures 90% (1 wrong at margin ≥ 0.3 in 13 days).
+  Per-building quality gate `cold_max_unsure` 0.05 (below 0 °C the tracker acts only after a working day with < 5%
+  ambiguous events; mild weather ≈ 3%), 30 days: fairbanks_8 +0.05% → +0.28%, fairbanks_1/7/2 unchanged, comfort
+  unchanged. Safe but small; not in p6 (default off). The deep-cold ceiling (~+1.5%) needs a better detector there
+  (multi-step evidence or a model of the convection noise), not a gate.
+- **First working day (Dec 11, late).** Episodes start Sunday 06:05; the tracker reaches 288 rows on Monday ≈ 06:05,
+  just as arrivals begin, so it arms only at Monday's empty evening and first acts at 19:05 (phoenix_3, phoenix_5,
+  denver_6). Warmup 200 rows (armed Sunday night), 15 kit × 504 steps (`results/m27_day1`): 13/15 unchanged (noise or
+  the 0 °C gate still off), denver_6 +0.74%, singapore_8 −23.1% (comfort −0.00001 → −0.00087: a model fitted on one
+  idle Sunday makes confident wrong releases); plain −1.39%. The prize is ≤ 1/21 of the tracker's gain (≈ +0.06%
+  plain), so a prior-seeded start is not worth its risk either. Dead end; p6 keeps 288.
+- **Public (Dec 12): p6 0.00921 (new best, +1.5%), p5 0.00927, p4 0.00930** — tracker gains transfer at ~1× the
+  kit/holdout plain mean.
+- **Where p6's gap is (Dec 12).** Ceiling of p6's own rule (oracle, never from 13:00, `results/m17_occ`
+  `gone+never@13`): +3.44% / +2.63%; with p6's 2 extra steps of delay (`@13~2`) +3.10% / +2.40%; p6 +1.89% / +1.21%.
+  So 12:00 vs 13:00 is 0.03%, timing 0.23%, detection 1.19%. Patching p6 with the truth (`results/m29_patched.json`):
+  removing wrong releases fixes atlanta_2 (−0.11 → +2.32%), adding missed ones fixes train_7 (phoenix_3 4.49 → 7.89,
+  denver_5 3.06 → 6.55, atlanta_8 1.96 → 4.09 = ceiling). After the first Monday p6 releases ~85–90% of the
+  releasable zone-steps (median 3 steps after the departure), but the misses hold half the value (an unreleased zone
+  keeps its air handler conditioning). Dead ends: (1) window evidence — the mean innovation over 30–120 min barely
+  separates occupied from empty zones (AUC 0.50–0.72, ≈ 0.06 person; the ARX absorbs a steady occupant and the noise
+  is slow), so a multi-step estimator cannot resolve blocked zones; (2) shallow release (2 / 3.5 K): oracle 5 scen
+  +4.30 → +3.83 / +2.64% plain, and atlanta_2 unchanged; (3) a blunt unexplained-arrival guard (5 scen +2.62 →
+  +2.13%). atlanta_2's whole loss is one release on day 24: zone 38 (2 occupants) had its first arrival lost in the
+  06:00–06:40 rush (pulse +0.47), one departure at 14:45 took nhat to 0, and the zone sat released for 4 h with
+  someone in it (−0.55 reward ≈ a month's tracker gain). Headcount per zone is uniform within a building (train_7 all
+  1, train_1 all 2; ~15% absent days) = the parent's `_capacity()`.
+- **Capacity-aware guard `extra_max` 0.3 (Dec 12):** a zone credited fewer arrivals than the capacity, with arrival
+  evidence its credits do not explain (pulse − credited ≥ 0.3 at any arrival), is not released as gone that day; it
+  never fires in one-person buildings. Kit +2.01% / +1.25% (15/15, worst +0.05%; atlanta_2 +2.05%), holdout +1.65% /
+  +1.21% (14/15, worst 0.00%; denver_3 0.62 → 1.58%). Candidate `results/probes/p7_short` (sha 31824b8d) = evaluated
+  controller over 2016 steps (atlanta_2, phoenix_3). Mostly a tail-risk fix: ≈ +0.04% plain. **Public (Dec 12): 0.00921, same as p6** (no tail event on the public set; gain within rounding).
+- **Morning pre-arrival relaxation (Dec 12): dead end.** Oracle (true occupancy, p6's rule and timing) holding zones
+  nobody has entered yet 0.5 / 1 / 2 K outside comfort on workdays until the first arrival: kit −12.0 / −26.7 /
+  −51.8% per scenario (−6.3 / −15.3 / −31.8% plain), every scenario worse even at 0.5 K. Arriving occupants are
+  expensive; only the never-entered release after 13:00 is safe in the morning (`results/m17_occ` `…%<K>`).
+- **Clear-departure release (Dec 12): rejected.** Blocked zones are worth about half the misses (truth fill of
+  blocked zones only, `results/m34_fillblocked.json`: phoenix_3 4.49 → 6.38, denver_5 3.06 → 4.77, atlanta_8 1.96 →
+  2.58%). A departure pulse <= −0.7 was never in a still-occupied zone in train_7 (878 pulses), so `clear_release`
+  (as many clear pulses as the capacity → gone, even if blocked) was tried on p7: kit +2.22% / +1.32% (15/15; denver_5
+  +4.35, phoenix_3 +5.63) but holdout +1.43% / +0.97% (12/15; denver_2 −2.01%, denver_8 −0.38%, comfort ×5). In
+  denver_2 5 of 8 false clear pulses were the strongest pulse of their event (zone 23 on three days), and no
+  observable self-check separates the buildings (impossible double departures: denver_5 24 zone-days, denver_2 12).
+  Off by default.
+- **Remaining gap** is the train_7-type misses (blocked zones and the first Monday, ≈ 1.2% plain on the kit) and deep
+  cold; neither has a signal found yet.
 - 30-day device split, all 30 kit scenarios (`results/energy/h2mild_30d.json`): mean 0.00657; gas 49.8%, cooling
   41.8%, fans 6.3%, comfort 1.0%; fairbanks_1 (0.0418): 00–06 h 24%, 06–09 h 29%.
 5. Find the ≥ 5% structural gain the field has (see context above): large buildings in deep cold are the lead

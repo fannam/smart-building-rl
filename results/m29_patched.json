@@ -1,0 +1,10 @@
+{
+ "building_train_1/atlanta_2|clean": 0.0025484794058983156,
+ "building_train_1/atlanta_2|fill": 0.002599795949224362,
+ "building_train_7/phoenix_3|clean": 0.0050145086920785524,
+ "building_train_7/phoenix_3|fill": 0.0048363289394409825,
+ "building_train_7/denver_5|clean": 0.003954985744371382,
+ "building_train_7/denver_5|fill": 0.0038125510060931828,
+ "building_train_7/atlanta_8|clean": 0.005562182057993655,
+ "building_train_7/atlanta_8|fill": 0.005441012365409708
+}

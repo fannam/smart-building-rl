@@ -38,6 +38,16 @@ class OracleOccHBD(RegimeHBD):
         self._occ_seen = np.zeros(self.nz, dtype=bool)
         self.last_hour = None
 
+    pre_depth = None       # K: zones nobody has entered yet today are held this far outside comfort (morning)
+
+    def _targets(self, obs, estimate, hour, day):
+        low, high, now, engaged = super()._targets(obs, estimate, hour, day)
+        if self.pre_depth is not None and engaged and day is not None and day <= 4 and self.true_occ is not None:
+            pre = ~self._occ_seen
+            low = np.where(pre, np.minimum(low, self.comfort[0] - self.pre_depth), low)
+            high = np.where(pre, np.maximum(high, self.comfort[1] + self.pre_depth), high)
+        return low, high, now, engaged
+
     def _sense(self, obs):
         super()._sense(obs)
         if self.true_occ is None:
@@ -65,7 +75,17 @@ def run(scenario: str, params: dict, mode: str, steps: int, out_dir: str) -> dic
     env, meta, spec = load_env(paths.TRAINING_SCENARIOS / scenario, paths.KIT)
     obs, _ = env.reset()
     pol, san = OracleOccHBD(meta, spec, params), Sanitizer(spec)
-    pol.mode = mode
+    # Mode spec: "<mode>[@<never hour>][~<extra delay in steps>][%<pre-arrival depth K>]", e.g. "gone+never@13~2%1.5".
+    mode_spec, pre = (mode.split("%") + [None])[:2]
+    if pre is not None:
+        pol.pre_depth = float(pre)
+    base, delay = (mode_spec.split("~") + ["0"])[:2]
+    base, hour = (base.split("@") + [None])[:2]
+    pol.mode = base
+    if hour is not None:
+        pol.never_hour = float(hour)
+    delay = int(delay)
+    past = []
     rooms = [z.replace("VAV_", "room_") for z in pol.zones]
     total, n, t0 = 0.0, 0, time.time()
     rewards = []
@@ -76,7 +96,9 @@ def run(scenario: str, params: dict, mode: str, steps: int, out_dir: str) -> dic
         rewards.append(float(r))
         info, _ = env.get_reward_info_and_response()
         z = info.zone_reward_infos
-        pol.true_occ = np.array([z[q].average_occupancy if q in z else 0.0 for q in rooms])
+        past.append(np.array([z[q].average_occupancy if q in z else 0.0 for q in rooms]))
+        if len(past) > delay:
+            pol.true_occ = past.pop(0)
         if term or trunc:
             break
     res = {"scenario": scenario, "mode": mode, "steps": n, "score": abs(total / paths.FULL_STEPS),

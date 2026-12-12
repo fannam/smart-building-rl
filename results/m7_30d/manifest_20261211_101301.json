@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--policies",
+    "sbx.controller.hbd_tracked:TrackedRegimeHBD@results/m6_regime/params/tracked_never13_coldq.json",
+    "--scenarios",
+    "building_train_1/fairbanks_1",
+    "building_train_8/fairbanks_8",
+    "building_train_7/fairbanks_7",
+    "building_train_2/fairbanks_2",
+    "--steps",
+    "8640",
+    "--workers",
+    "4",
+    "--run",
+    "m7_30d"
+  ],
+  "repo_sha": "9835bb9af9f13a6ca00912a45c0cd631fd4d5322",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/starter-kit/smart_buildings/training_scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_train_1/fairbanks_1",
+    "building_train_2/fairbanks_2",
+    "building_train_7/fairbanks_7",
+    "building_train_8/fairbanks_8"
+  ],
+  "policies": [
+    "sbx.controller.hbd_tracked:TrackedRegimeHBD@results/m6_regime/params/tracked_never13_coldq.json"
+  ],
+  "max_steps": 8640,
+  "workers": 4,
+  "started": "2026-12-11T10:13:01"
+}

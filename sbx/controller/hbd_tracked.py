@@ -61,6 +61,11 @@ class TrackedRegimeHBD(RegimeHBD):
         self.coil_day = []                 # building reheat (W) over the last 24 h, per step
         self.blocked = np.zeros(n, dtype=bool)   # zones an ambiguous event may have touched today
         self.arrival_evidence = np.zeros(n)      # largest pulse each zone showed at an arrival today
+        self.extra_evidence = np.zeros(n)        # largest arrival pulse each zone showed beyond its credited arrivals
+        self.arrived = np.zeros(n)               # arrivals credited to each zone today
+        self.clear_departures = np.zeros(n)      # clear departure pulses each zone showed today
+        self.day_events = self.day_unsure = 0
+        self.last_unsure_rate = None             # share of ambiguous events on the last working day
         self.parent_state = None
         self.tstats = {"rows": 0, "events": 0, "fallbacks": 0, "trusted_rows": 0, "unsure_events": 0}
 
@@ -116,10 +121,18 @@ class TrackedRegimeHBD(RegimeHBD):
                 if dC > 0:
                     # Arrival evidence per zone today: a zone that lost an arrival to a neighbour still shows a pulse.
                     self.arrival_evidence = np.maximum(self.arrival_evidence, pulse)
+                else:
+                    # A clear departure pulse is direct evidence that someone left this zone, whichever zone the event
+                    # is credited to (no same-day returns; PLAN.md Dec 12: 878 pulses <= -0.7, none in an occupied zone).
+                    self.clear_departures += pulse <= -0.7
                 if dC > 0:                                   # arrivals: the largest positive pulses
                     for _ in range(k):
                         z = int(np.argmax(pulse - step * 1.0))
                         step[z] += 1
+                    # Arrival evidence the credited arrivals do not explain: a zone may hold an occupant the count
+                    # missed (two arrivals credited once), so its "gone" is not trusted today (PLAN.md Dec 12).
+                    self.extra_evidence = np.maximum(self.extra_evidence, pulse - step)
+                    self.arrived += np.maximum(step, 0)
                 else:                                        # departures: only from zones believed occupied
                     left = self.nhat.copy()
                     for _ in range(k):
@@ -140,7 +153,9 @@ class TrackedRegimeHBD(RegimeHBD):
                 if chosen.any() and eligible.any():
                     weakest = float(np.min(sign * pulse[chosen]))
                     margin = weakest - float(np.max(sign * pulse[eligible]))
+                    self.day_events += 1
                     if margin < float(self.tracker_cfg["min_margin"]):
+                        self.day_unsure += 1
                         close = eligible & (sign * pulse > weakest - float(self.tracker_cfg["min_margin"]))
                         self.blocked |= chosen | close
                         self.tstats["unsure_events"] += 1
@@ -153,6 +168,12 @@ class TrackedRegimeHBD(RegimeHBD):
                 self.unsure = False
                 self.blocked[:] = False
                 self.arrival_evidence[:] = 0.0
+                self.extra_evidence[:] = 0.0
+                self.arrived[:] = 0
+                self.clear_departures[:] = 0
+                if self.day_events >= 10:              # quality of the day just ended
+                    self.last_unsure_rate = self.day_unsure / self.day_events
+                self.day_events = self.day_unsure = 0
         self._rls(x, y)
         self.rows += 1
         self.tstats["rows"] += 1
@@ -208,11 +229,24 @@ class TrackedRegimeHBD(RegimeHBD):
             return                                      # deep cold: assignments are unreliable (PLAN.md)
         ema = getattr(self, "outside_ema", None)
         if ema is not None and ema < 273.15 + float(self.tracker_cfg["min_outside_c"]):
-            return                                      # below 0 °C (24 h mean) assignments degrade (PLAN.md)
+            # Below 0 °C assignments degrade in some buildings (PLAN.md): allow only after a day of mild-weather
+            # quality (in mild weather ~3% of events are ambiguous).
+            cap = self.tracker_cfg.get("cold_max_unsure")
+            if cap is None or self.last_unsure_rate is None or self.last_unsure_rate >= float(cap):
+                return
         if self.tracker_cfg["heating_off"] and (len(self.coil_day) < 288 or np.mean(self.coil_day) > PERSON_W):
             return                                      # heated in the last 24 h: releases did not pay (PLAN.md)
         self.tstats["trusted_rows"] += 1
         gone = self.entered & ~occupied & ~self.blocked
+        if self.tracker_cfg.get("extra_max") is not None:
+            # Headcount per zone is uniform within a building (the parent's capacity: peak count / zones). A zone
+            # credited fewer arrivals than that, with arrival evidence its credits do not explain, may still hold an
+            # occupant whose arrival went to another zone: one such release cost a month's gain (PLAN.md Dec 12).
+            short = self.arrived < self._capacity()
+            gone &= ~(short & (self.extra_evidence >= float(self.tracker_cfg["extra_max"])))
+        if self.tracker_cfg.get("clear_release"):
+            # As many clear departures as the zone's capacity: empty for the day, even if an ambiguous event blocked it.
+            gone |= self.clear_departures >= self._capacity()
         if self.tracker_cfg["mode"] == "gone+never" and hour >= float(self.tracker_cfg["never_hour"]):
             gone |= ~self.entered & ~self.blocked & (self.arrival_evidence < float(self.tracker_cfg["min_margin"]))
         # Never release less than the parent would on its own: blocked or untracked zones keep its own releases.

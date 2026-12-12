@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_2/phoenix_6",
+  "policy": "sbx.controller.hbd_tracked:TrackedRegimeHBD@results/m6_regime/params/tracked_never13_short.json",
+  "max_steps": 8640,
+  "steps": 8640,
+  "terminated_naturally": false,
+  "total_reward": -59.32631127528053,
+  "mean_reward": -0.006866471212416728,
+  "score": 0.006866471212416728,
+  "mean_comfort": -7.760829346387789e-05,
+  "mean_elec_cost": -0.005513310175849479,
+  "mean_gas_cost": -7.20925643202251e-07,
+  "mean_elec_carbon": -0.001272583892223628,
+  "mean_gas_carbon": -2.247819325592943e-06,
+  "terms_residual_max": 1.125166215754092e-08,
+  "worst_step_reward": -0.15508627891540527,
+  "num_ahus": 9,
+  "num_zones": 85,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 8.984773138000492,
+    "policy_init": 0.5130070330005765,
+    "policy": 31.960420814004465,
+    "sim": 980.2263050739921,
+    "reward_terms": 90.88127102499038,
+    "wall": 1112.6141544850007
+  }
+}

@@ -1,0 +1,11 @@
+10 jobs (0 already done), 10 workers, steps=8640 -> /home/fannam/workspace/smart-building-rl/results/m7_30d
+[1/10] TrackedRegimeHBD@tracked_never13_rel3.5 building_train_7/atlanta_8     score=0.00558 steps=8640 wall=567s sim=491s policy=22.5s (567s elapsed)
+[2/10] TrackedRegimeHBD@tracked_never13_rel2 building_train_7/atlanta_8     score=0.00563 steps=8640 wall=571s sim=496s policy=22.7s (571s elapsed)
+[3/10] TrackedRegimeHBD@tracked_never13_rel2 building_train_7/phoenix_3     score=0.00517 steps=8640 wall=573s sim=496s policy=23.4s (573s elapsed)
+[4/10] TrackedRegimeHBD@tracked_never13_rel3.5 building_train_7/phoenix_3     score=0.00507 steps=8640 wall=574s sim=498s policy=23.2s (574s elapsed)
+[5/10] TrackedRegimeHBD@tracked_never13_rel2 building_train_7/denver_5      score=0.00400 steps=8640 wall=576s sim=500s policy=23.1s (576s elapsed)
+[6/10] TrackedRegimeHBD@tracked_never13_rel3.5 building_train_7/denver_5      score=0.00396 steps=8640 wall=580s sim=503s policy=23.2s (580s elapsed)
+[7/10] TrackedRegimeHBD@tracked_never13_rel2 building_train_1/atlanta_2     score=0.00261 steps=8640 wall=702s sim=621s policy=20.8s (702s elapsed)
+[8/10] TrackedRegimeHBD@tracked_never13_rel3.5 building_train_1/phoenix_5     score=0.01361 steps=8640 wall=702s sim=622s policy=21.0s (702s elapsed)
+[9/10] TrackedRegimeHBD@tracked_never13_rel3.5 building_train_1/atlanta_2     score=0.00261 steps=8640 wall=706s sim=626s policy=20.6s (706s elapsed)
+[10/10] TrackedRegimeHBD@tracked_never13_rel2 building_train_1/phoenix_5     score=0.01370 steps=8640 wall=707s sim=626s policy=20.9s (707s elapsed)
