@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_7/singapore_6",
+  "policy": "sbx.controller.hbd_holiday:HolidayTrackedHBD@results/m6_regime/params/holiday_p7.json",
+  "max_steps": 8640,
+  "steps": 8640,
+  "terminated_naturally": false,
+  "total_reward": -44.87693897680629,
+  "mean_reward": -0.005194090159352579,
+  "score": 0.005194090159352579,
+  "mean_comfort": -0.00013006632630628765,
+  "mean_elec_cost": -0.004097735769724103,
+  "mean_gas_cost": -2.9888282751128687e-06,
+  "mean_elec_carbon": -0.0009539790854461436,
+  "mean_gas_carbon": -9.320069379391315e-06,
+  "terms_residual_max": 1.3667578013798476e-08,
+  "worst_step_reward": -0.3212323486804962,
+  "num_ahus": 4,
+  "num_zones": 36,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 3.5377039769996372,
+    "policy_init": 0.17010942199976853,
+    "policy": 19.002505164032755,
+    "sim": 399.5225681050001,
+    "reward_terms": 37.16775811796424,
+    "wall": 459.4242887329997
+  }
+}

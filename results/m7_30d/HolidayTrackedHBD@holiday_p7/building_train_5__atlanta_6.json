@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_5/atlanta_6",
+  "policy": "sbx.controller.hbd_holiday:HolidayTrackedHBD@results/m6_regime/params/holiday_p7.json",
+  "max_steps": 8640,
+  "steps": 8640,
+  "terminated_naturally": false,
+  "total_reward": -34.0852558722172,
+  "mean_reward": -0.0039450527629881025,
+  "score": 0.0039450527629881025,
+  "mean_comfort": -2.8764223050128515e-05,
+  "mean_elec_cost": -0.003171003785801494,
+  "mean_gas_cost": -2.0063880556701538e-06,
+  "mean_elec_carbon": -0.0007370303813736362,
+  "mean_gas_carbon": -6.247924185679082e-06,
+  "terms_residual_max": 2.548156172177407e-09,
+  "worst_step_reward": -0.03527872636914253,
+  "num_ahus": 8,
+  "num_zones": 79,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 7.657357644000058,
+    "policy_init": 0.3598428089999288,
+    "policy": 30.476828343009856,
+    "sim": 747.5183275239679,
+    "reward_terms": 79.5051063510241,
+    "wall": 865.557521272
+  }
+}

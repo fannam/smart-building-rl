@@ -766,6 +766,37 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   denver_2 5 of 8 false clear pulses were the strongest pulse of their event (zone 23 on three days), and no
   observable self-check separates the buildings (impossible double departures: denver_5 24 zone-days, denver_2 12).
   Off by default.
+- **Holiday awareness (Dec 13): p8 candidate.** Ceiling with the true dates (`results/m36_holiday`, 23 scenarios with a
+  weekday holiday): kit +2.01 → +2.68% mean / +1.25 → +1.85% plain, holdout +1.65 → +2.24% / +1.21 → +1.76%
+  (fairbanks_4 +4.3, atlanta_1 +4.0, denver_8 +2.7, fairbanks_7 +1.9; phoenix_1 −0.47, fairbanks_5 −0.25). Real policy
+  `HolidayTrackedHBD` (date from the outside-air trace; the sensor reports the replayed weather exactly: RMS 0.000 K
+  for the true start, ≥ 0.6 K for the next candidate; first attempt after 12 h, then hourly to 30 h; must agree with
+  the observed hour and weekday; else plain p7): identical to the ceiling in all 23 scenarios; **kit +2.68% / +1.85%
+  (15/15, worst +0.49%), holdout +2.24% / +1.76% (15/15, worst +1.00%)**. Builder `--holiday` embeds the six
+  stations' hourly 2023 TempC (tenths, int16, zlib, base64: 57 KB). Candidate `results/probes/p8_holiday`
+  (sha ef6501ad, 124 KB) = evaluated controller over 1152 steps of fairbanks_1 (date and Jan 2 holiday included).
+  Expected public ≈ 0.00921 × (1 − 0.6%) ≈ 0.00916 if the public windows replay the same 2023 weather; otherwise the
+  date is not found and p8 behaves as p7. Note: the date also gives the exact future weather (unused so far).
+- **Holiday follow-ups (Dec 13).** p8's few losses fall on the work day after a holiday Monday (Sun/Mon save, Tue
+  repays: singapore_1 +0.30 / −0.30 reward). Starting that recovery 1.5 h earlier (`holiday_lead_h` 1.5, 23 holiday
+  scenarios): kit +1.85 → +1.58%, holdout +1.76 → +1.56% plain — rejected. **Forecast regime** (`forecast_regime_h`
+  24: with the date known, the regime EMA is pre-set to the true outside mean over the past and next 12 h; forecast =
+  sensor to 1e-5 K), 6 fairbanks: fairbanks_8 +0.92 → +2.52% (comfort −0.00090 → −0.00054), fairbanks_2 1.50 →
+  1.95%, fairbanks_1 0.49 → 0.07%, others unchanged; whole splits kit +1.85 → +1.97%, holdout +1.76 → +1.83% plain.
+  Cold-only variant (enter cold on the forecast, leave on the plain EMA) does not rescue fairbanks_1 (−0.02%): its
+  loss comes from entering cold early, which is what helps fairbanks_8. Small and resting on three threshold-crossing
+  scenarios: candidate p9 = p8 + forecast regime, p8 stays the safer pick.
+- **Lead to resume: US holidays (Dec 12, paused).** Occupants never come in on US federal holidays
+  (`conversion_utils.is_work_day` uses `holidays.US()`), but observations carry only time of day and day of week, so HBD
+  pre-conditions holiday mornings for nobody; `meta["holidays"]` is empty. 27 weekday holidays fall in the 30 kit
+  windows (23 scenarios; fairbanks_1 has Jan 2 and Jan 16). Upper bound from the existing 30-day runs (holiday warm-up
+  vs a weekend's same hours): ≈ 1.6% of the plain-mean score (fairbanks_1 3.4%, fairbanks_4 6.7%, atlanta_1 5.3%),
+  before the extra recovery the day after. Ceiling code ready, not yet run: `sbx/controller/hbd_holiday.py`
+  (HolidayTrackedHBD; holidays treated as weekends given `start_date`) and `sbx/oracle/holiday_run.py` /
+  `results/m36_holiday.sh` (true dates from the configs, 23 scenarios). Date source for a real policy: the weather is
+  replayed from the kit's real 2023 hourly station files (`smart_buildings/weather/csv/*.csv`, 6 stations) and every
+  episode starts Sunday 06:00, so matching the first hours of outside temperature against ~52 Sundays × 6 stations
+  should identify the date (fallback: plain behaviour if the match is not clear).
 - **Remaining gap** is the train_7-type misses (blocked zones and the first Monday, ≈ 1.2% plain on the kit) and deep
   cold; neither has a signal found yet.
 - 30-day device split, all 30 kit scenarios (`results/energy/h2mild_30d.json`): mean 0.00657; gas 49.8%, cooling

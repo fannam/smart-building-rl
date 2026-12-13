@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_5/phoenix_1",
+  "policy": "sbx.controller.hbd_holiday:HolidayTrackedHBD@results/m6_regime/params/holiday_p7.json",
+  "max_steps": 8640,
+  "steps": 8640,
+  "terminated_naturally": false,
+  "total_reward": -16.371590861846244,
+  "mean_reward": -0.0018948600534544264,
+  "score": 0.0018948600534544264,
+  "mean_comfort": -6.249224669585603e-05,
+  "mean_elec_cost": -0.000333698001774268,
+  "mean_gas_cost": -0.00036952071806475455,
+  "mean_elec_carbon": -8.184749757283447e-05,
+  "mean_gas_carbon": -0.0010473015636840756,
+  "terms_residual_max": 4.006280182600186e-09,
+  "worst_step_reward": -0.11246424913406372,
+  "num_ahus": 8,
+  "num_zones": 79,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 8.019684337000399,
+    "policy_init": 0.27250645399999485,
+    "policy": 30.462763017990255,
+    "sim": 733.2953174320078,
+    "reward_terms": 80.06616729899861,
+    "wall": 852.1438171720001
+  }
+}

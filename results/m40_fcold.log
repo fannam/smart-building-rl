@@ -1,0 +1,7 @@
+6 jobs (0 already done), 6 workers, steps=8640 -> /home/fannam/workspace/smart-building-rl/results/m7_30d
+[1/6] HolidayTrackedHBD@holiday_fcold building_train_8/fairbanks_8   score=0.02030 steps=8640 wall=222s sim=193s policy=10.2s (222s elapsed)
+[2/6] HolidayTrackedHBD@holiday_fcold building_train_7/fairbanks_7   score=0.00657 steps=8640 wall=245s sim=212s policy=11.4s (245s elapsed)
+[3/6] HolidayTrackedHBD@holiday_fcold building_train_1/fairbanks_1   score=0.04185 steps=8640 wall=345s sim=306s policy=11.6s (345s elapsed)
+[4/6] HolidayTrackedHBD@holiday_fcold building_train_4/fairbanks_4   score=0.00095 steps=8640 wall=461s sim=411s policy=13.4s (461s elapsed)
+[5/6] HolidayTrackedHBD@holiday_fcold building_train_5/fairbanks_5   score=0.00126 steps=8640 wall=462s sim=403s policy=16.2s (462s elapsed)
+[6/6] HolidayTrackedHBD@holiday_fcold building_train_2/fairbanks_2   score=0.00968 steps=8640 wall=583s sim=519s policy=17.1s (583s elapsed)
