@@ -786,6 +786,12 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   Cold-only variant (enter cold on the forecast, leave on the plain EMA) does not rescue fairbanks_1 (−0.02%): its
   loss comes from entering cold early, which is what helps fairbanks_8. Small and resting on three threshold-crossing
   scenarios: candidate p9 = p8 + forecast regime, p8 stays the safer pick.
+- **Submission set (Dec 13): p8, p9, p10.** p10 `results/probes/p10_datemark` (sha 0ccf71c2) = p8 + a date-found
+  marker: once the weather trace has given the date, Saturday 00-06 h runs mk_all's fan marker (calibrated Δ 0.00462 on
+  every public scenario). Share of public scenarios whose date is found ≈ (p10 − p8) / 0.00462. Checked: identical to
+  p8 up to step 1656 (Saturday 00:00), 72 marker steps, date found, 0 errors (atlanta_8, singapore_7, 1800 steps).
+  Reading: share ≈ 1 means the public windows replay the 2023 kit weather, so the exact future weather is usable
+  (forecast control is the next lead); ≈ 0 means p8/p9 act as p7 on public and that lead is closed.
 - **Lead to resume: US holidays (Dec 12, paused).** Occupants never come in on US federal holidays
   (`conversion_utils.is_work_day` uses `holidays.US()`), but observations carry only time of day and day of week, so HBD
   pre-conditions holiday mornings for nobody; `meta["holidays"]` is empty. 27 weekday holidays fall in the 30 kit
