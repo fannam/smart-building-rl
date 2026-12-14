@@ -20,7 +20,7 @@ import zlib
 
 import numpy as np
 
-from sbx.controller.hbd_tracked import TrackedRegimeHBD
+from sbx.analytical.controller.hbd_tracked import TrackedRegimeHBD
 
 # US federal holidays as the simulator's `holidays.US()` lists them (observed dates included), 2023-2024.
 US_HOLIDAYS = frozenset(datetime.date.fromisoformat(d) for d in (

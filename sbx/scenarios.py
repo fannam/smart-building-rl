@@ -278,9 +278,9 @@ if __name__ == "__main__":
 def regime_cold_share(scenario_dir: Path, threshold_c: float = -16.0, hysteresis_k: float = 4.0,
                       tau_hours: float = 24.0, days: int = 7) -> float:
     """Share of 5-minute steps RegimeHBD would spend on its `cold` set, replayed from the scenario's weather file.
-    `days` is the evaluated window (7 days = 2016 steps, as in sbx.evaluate and sbx.tune), not the full episode.
+    `days` is the evaluated window (7 days = 2016 steps, as in sbx.evaluate and sbx.analytical.tune), not the full episode.
 
-    Mirrors sbx.controller.hbd_regime (EMA of the outdoor temperature, first reading sets the regime, hysteresis)
+    Mirrors sbx.analytical.controller.hbd_regime (EMA of the outdoor temperature, first reading sets the regime, hysteresis)
     on the hourly weather interpolated to the step grid. Approximate: the policy averages the outdoor sensors it is
     given, and the episode start is read as UTC; good enough to sort scenarios into mild / cold / mixed."""
     import re

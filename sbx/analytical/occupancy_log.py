@@ -4,7 +4,7 @@ Per step (after the policy acted and the simulator stepped): the zone temperatur
 HVAC heat the policy believes it delivered per zone (W, from its own history), outside air per zone, the raw
 `num_occupants` observation, the comfort flags, and the true per-zone occupancy from the reward info.
 
-    python -m sbx.occupancy_log --days 7 --workers 12 --out data/occupancy_logs
+    python -m sbx.analytical.occupancy_log --days 7 --workers 12 --out data/occupancy_logs
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ from sbx import paths
 def log_one(scenario_dir: str, steps: int, out_dir: str) -> str:
     from smart_buildings.smart_control.utils import conversion_utils
 
-    from sbx.controller.tunable import TunablePolicy
+    from sbx.analytical.controller.tunable import TunablePolicy
     from sbx.env import Sanitizer, load_env
 
     env, meta, spec = load_env(Path(scenario_dir), paths.KIT)

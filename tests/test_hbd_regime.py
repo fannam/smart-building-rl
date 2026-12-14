@@ -5,8 +5,8 @@ import numpy as np
 import pytest
 
 from sbx import paths
-from sbx.controller.hbd_regime import RegimeHBD
-from sbx.controller.hbd_tunable import TunableHBD
+from sbx.analytical.controller.hbd_regime import RegimeHBD
+from sbx.analytical.controller.hbd_tunable import TunableHBD
 from sbx.policies import resolve
 
 PARAM_FILES = sorted((paths.RESULTS / "m6_regime" / "params").glob("*.json"))
@@ -22,7 +22,7 @@ def test_unknown_keys_are_rejected():
 @pytest.mark.parametrize("path", PARAM_FILES, ids=lambda p: p.stem)
 def test_param_files_resolve(path):
     """The shipped regime files load through the same path sbx.evaluate uses on Vertex."""
-    resolve(f"sbx.controller.hbd_regime:RegimeHBD@{path}")
+    resolve(f"sbx.analytical.controller.hbd_regime:RegimeHBD@{path}")
     cfg = json.loads(path.read_text())["params"]
     assert set(cfg) <= {"mild", "cold", "threshold_c", "tau_hours", "hysteresis_k"}
 
@@ -62,8 +62,8 @@ def test_a_regime_held_from_the_start_is_that_set(regime):
 
 
 def test_mild_and_cold_variants_put_params_on_one_side():
-    from sbx.controller.hbd_regime import _checked
-    from sbx.controller.hbd_regime_tune import RegimeColdHBD, RegimeMildHBD, base_regime
+    from sbx.analytical.controller.hbd_regime import _checked
+    from sbx.analytical.controller.hbd_regime_tune import RegimeColdHBD, RegimeMildHBD, base_regime
 
     cfg, p = base_regime(), {"SETBACK_WARM": 7.0}
     for cls, side, other in ((RegimeMildHBD, "mild", "cold"), (RegimeColdHBD, "cold", "mild")):

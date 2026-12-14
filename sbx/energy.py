@@ -4,7 +4,7 @@ The reward's electricity terms (cost + carbon) are split across electrical devic
 electrical power at that step (price and carbon factors are per step, so they apply to all devices equally); the
 gas terms belong to the boilers. Output: share of |score| per device, by climate class and by local hour.
 
-    python -m sbx.energy --policy "sbx.controller.tunable:TunablePolicy@results/m3_probe/params/default.json" \
+    python -m sbx.energy --policy "sbx.analytical.controller.tunable:TunablePolicy@results/m3_probe/params/default.json" \
         --days 7 --workers 12 --out results/energy/default.json
 """
 from __future__ import annotations

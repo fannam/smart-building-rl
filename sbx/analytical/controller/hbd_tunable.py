@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from typing import Any, Mapping
 
-from sbx.controller.hbd import HeatBalanceDispatchPolicy
-from sbx.controller.tunable import Spec
+from sbx.analytical.controller.hbd import HeatBalanceDispatchPolicy
+from sbx.analytical.controller.tunable import Spec
 
 BASE = HeatBalanceDispatchPolicy
 

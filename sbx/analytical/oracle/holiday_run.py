@@ -1,5 +1,5 @@
 """Ceiling of holiday awareness: HolidayTrackedHBD told each scenario's true start date (PLAN.md, Dec 12).
-    python -m sbx.oracle.holiday_run --params results/m6_regime/params/tracked_never13_short.json \
+    python -m sbx.analytical.oracle.holiday_run --params results/m6_regime/params/tracked_never13_short.json \
         --scenarios 'building_train_*/*' --workers 15 --out results/m36_holiday
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 from sbx import paths
-from sbx.controller.hbd_holiday import HolidayTrackedHBD, is_work_day
+from sbx.analytical.controller.hbd_holiday import HolidayTrackedHBD, is_work_day
 
 
 def start_date(scenario: str) -> datetime.date:

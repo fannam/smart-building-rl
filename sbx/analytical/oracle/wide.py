@@ -1,8 +1,8 @@
 """Wide clairvoyant oracle over RegimeHBD: is there a >= 5% structural gain, and what kind of decision is it?
 
-The M5 oracle (sbx.oracle.planner) only tried building-wide band shifts and found ~1%. This one tries a wider set of
+The M5 oracle (sbx.analytical.oracle.planner) only tried building-wide band shifts and found ~1%. This one tries a wider set of
 operating modes ("arms"). Every `--decision-hours` on weekdays between `--first-hour` and `--last-hour` (local), the real
-simulator is copied bit-exactly (sbx.oracle.branch). Each arm overrides the controller for one decision period, then the
+simulator is copied bit-exactly (sbx.analytical.oracle.branch). Each arm overrides the controller for one decision period, then the
 controller runs normally. Each arm is scored by the summed reward over `--lookahead-hours`, and the best arm is applied
 to the real environment. Branches run the true simulator, so the oracle sees future weather and occupancy: the result is
 a ceiling on what a smarter controller of each kind could gain. The per-arm win log shows where any gain comes from.
@@ -17,7 +17,7 @@ Arms (each is held for one decision period):
   preheat       outside comfort hours: condition to the comfort band now (earlier warm-up)
   floor15       outside comfort hours: hold zones at >= 15 C
 
-    python -m sbx.oracle.wide --params results/m6_regime/params/regime_h2_mild.json \
+    python -m sbx.analytical.oracle.wide --params results/m6_regime/params/regime_h2_mild.json \
         --scenarios building_train_1/fairbanks_1 --days 7 --workers 8 --out results/m11_wide/run1
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ from pathlib import Path
 import numpy as np
 
 from sbx import paths
-from sbx.controller.hbd_regime import RegimeHBD
+from sbx.analytical.controller.hbd_regime import RegimeHBD
 
 STEPS_PER_HOUR = 12
 
@@ -129,7 +129,7 @@ def _scenario_path(s: str) -> Path:
 def plan(scenario: str, days: int, decision_hours: float, lookahead_hours: float, arms: list[str], params: dict,
          first_hour: float, last_hour: float, out_dir: str) -> dict:
     from sbx.env import Sanitizer, load_env
-    from sbx.oracle.branch import Branch
+    from sbx.analytical.oracle.branch import Branch
 
     period, look = int(round(decision_hours * STEPS_PER_HOUR)), int(round(lookahead_hours * STEPS_PER_HOUR))
     total = days * 24 * STEPS_PER_HOUR

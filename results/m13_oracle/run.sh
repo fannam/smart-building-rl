@@ -1,5 +1,5 @@
 #!/bin/bash
-# Vertex job (Dec 9): wide clairvoyant oracle (sbx/oracle/wide.py) over regime_h2_mild (public best 0.00935) on the
+# Vertex job (Dec 9): wide clairvoyant oracle (sbx/analytical/oracle/wide.py) over regime_h2_mild (public best 0.00935) on the
 # most expensive deep-cold scenarios: 7 large buildings (test_large) + 3 small ones (test). Question: is there a
 # >= 5% structural gain where the public mean is decided? Expected ~5-7 h on 10 cores (one scenario per core,
 # ~0.25 s/step for large buildings). Each scenario checkpoints to <name>.partial.json after every decision, so a
@@ -26,7 +26,7 @@ if [ "$SET" = wide ]; then
            building_1040/singapore_0423 building_1076/phoenix_0430 building_1040/atlanta_0611 \
            building_1076/denver_0319 building_1055/minneapolis_0205; do EXTRA="$EXTRA $S/$x"; done
 fi
-$PY -m sbx.oracle.wide --params results/m6_regime/params/regime_h2_mild.json \
+$PY -m sbx.analytical.oracle.wide --params results/m6_regime/params/regime_h2_mild.json \
   --scenarios $S/building_2000/fairbanks_1126 $S/building_2006/fairbanks_0205 $S/building_2007/fairbanks_1126 \
               $S/building_2004/fairbanks_0205 $S/building_2005/fairbanks_0205 $S/building_2001/fairbanks_1015 \
               $S/building_2006/minneapolis_0205 \

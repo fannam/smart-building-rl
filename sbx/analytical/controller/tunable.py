@@ -23,7 +23,7 @@ from typing import Any, Mapping
 
 import numpy as np
 
-from sbx.controller.reference import SmoothRefinedRecoveryPolicy
+from sbx.analytical.controller.reference import SmoothRefinedRecoveryPolicy
 
 BASE = SmoothRefinedRecoveryPolicy
 

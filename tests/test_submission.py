@@ -1,7 +1,7 @@
 import numpy as np
 from gymnasium.spaces import Box
 
-from submission import build
+from submission.analytical import build
 
 SPEC = {
     "continuous_action": Box(-1.0, 1.0, (4,), np.float32),
@@ -51,7 +51,7 @@ def test_safe_policy_first_step_error_gives_neutral_action():
 
 
 def test_built_inference_is_current():
-    """submission/inference.py must be regenerated after changing the controller or the sanitizer."""
+    """submission/analytical/inference.py must be regenerated after changing the controller or the sanitizer."""
     import json
     import re
 
@@ -67,7 +67,7 @@ def test_built_inference_is_current():
 
 
 def test_tuned_inference_matches_tunable_policy(tmp_path):
-    """The inlined TunablePolicy + TUNED_PARAMS must be the same controller as sbx.controller.tunable."""
+    """The inlined TunablePolicy + TUNED_PARAMS must be the same controller as sbx.analytical.controller.tunable."""
     import importlib.util
 
     params = {"early_lead_hours": 1.5, "MIN_PRESSURE": 300.0, "standby_minimum": 280.0}
@@ -81,7 +81,7 @@ def test_tuned_inference_matches_tunable_policy(tmp_path):
         spec.loader.exec_module(mod)
     finally:
         sys.modules.pop(spec.name, None)
-    from sbx.controller import tunable
+    from sbx.analytical.controller import tunable
     assert mod.TUNED_PARAMS == params
     assert set(mod.PARAMS) == set(tunable.PARAMS) and mod.TunablePolicy.__mro__[1].__name__ == tunable.BASE.__name__
     assert issubclass(mod.SafePolicy, mod.TunedPolicy)
@@ -102,7 +102,7 @@ def _load_module(path, name):
 
 def test_hbd_inference_sets_the_same_constants_as_tunable_hbd(tmp_path):
     """The inlined TunedPolicy must configure HeatBalanceDispatchPolicy exactly as TunableHBD does."""
-    from sbx.controller.hbd_tunable import DEFAULTS, PARAMS, TunableHBD
+    from sbx.analytical.controller.hbd_tunable import DEFAULTS, PARAMS, TunableHBD
 
     params = {k: (s.low + s.high) / 2 for k, s in PARAMS.items()}
     params["SETBACK_COLD"] = DEFAULTS["SETBACK_COLD"]  # an unchanged value stays a class attribute
@@ -121,9 +121,9 @@ def test_hbd_inference_sets_the_same_constants_as_tunable_hbd(tmp_path):
 
 
 def test_regime_inference_matches_regime_hbd(tmp_path):
-    """The inlined RegimeHBD must hold the same sets and switching settings as sbx.controller.hbd_regime."""
-    from sbx.controller.hbd_regime import RegimeHBD
-    from sbx.controller.hbd_tunable import DEFAULTS, PARAMS
+    """The inlined RegimeHBD must hold the same sets and switching settings as sbx.analytical.controller.hbd_regime."""
+    from sbx.analytical.controller.hbd_regime import RegimeHBD
+    from sbx.analytical.controller.hbd_tunable import DEFAULTS, PARAMS
 
     cfg = build.load_regime(build.ROOT / "results" / "m6_regime" / "params" / "regime_m16_lead.json")
     path = tmp_path / "inference_regime.py"

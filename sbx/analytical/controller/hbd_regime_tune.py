@@ -1,7 +1,7 @@
-"""RegimeHBD with one constant set tunable and the other fixed, for sbx.tune.
+"""RegimeHBD with one constant set tunable and the other fixed, for sbx.analytical.tune.
 
-    python -m sbx.tune --run h2_mild --policy sbx.controller.hbd_regime_tune:RegimeMildHBD --regime-filter mild ...
-    python -m sbx.tune --run h2_cold --policy sbx.controller.hbd_regime_tune:RegimeColdHBD --regime-filter cold ...
+    python -m sbx.analytical.tune --run h2_mild --policy sbx.analytical.controller.hbd_regime_tune:RegimeMildHBD --regime-filter mild ...
+    python -m sbx.analytical.tune --run h2_cold --policy sbx.analytical.controller.hbd_regime_tune:RegimeColdHBD --regime-filter cold ...
 
 The objective is the shipped policy itself: the fixed set, threshold and switching settings come from the shipped
 regime file (REGIME_BASE, overridable with SBX_REGIME_BASE), so on a week that switches part-way the score includes
@@ -14,12 +14,12 @@ import os
 from pathlib import Path
 from typing import Any, Mapping
 
-from sbx.controller.hbd_regime import RegimeHBD
-from sbx.controller.hbd_tunable import DEFAULTS, PARAMS  # noqa: F401  (sbx.tune reads them from this module)
+from sbx.analytical.controller.hbd_regime import RegimeHBD
+from sbx.analytical.controller.hbd_tunable import DEFAULTS, PARAMS  # noqa: F401  (sbx.analytical.tune reads them from this module)
 
 REGIME_BASE = Path(os.environ.get(
     "SBX_REGIME_BASE",
-    Path(__file__).resolve().parents[2] / "results" / "m6_regime" / "params" / "regime_m16_lead.json"))
+    Path(__file__).resolve().parents[3] / "results" / "m6_regime" / "params" / "regime_m16_lead.json"))
 
 
 def base_regime() -> dict[str, Any]:

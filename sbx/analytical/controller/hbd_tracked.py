@@ -7,7 +7,7 @@ and the other zones' mean. An arrival or departure leaves a one-step pulse of ab
 prediction error, one step after the building's num_occupants count moves. The tracker assigns the count change to
 the zones with the largest pulses, keeping integer per-zone counts that are reset whenever the building is empty.
 
-The release rule is the one whose ceiling was measured with true occupancy (sbx/oracle/occupancy_hbd.py): a zone is
+The release rule is the one whose ceiling was measured with true occupancy (sbx/analytical/oracle/occupancy_hbd.py): a zone is
 released once everyone who came in today has left ("gone"), and with `never_hour` also when nobody has entered it by
 that hour. Until the model is trustworthy (a day of data and a low pulse noise, armed at an empty building), and for
 while RegimeHBD runs its cold set (`cold_off`), the parent's own sensing decides. An ambiguous assignment (the
@@ -22,8 +22,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from sbx.controller.hbd_regime import RegimeHBD
-from sbx.controller.zone_heat import PERSON_W, ZoneHeat
+from sbx.analytical.controller.hbd_regime import RegimeHBD
+from sbx.analytical.controller.zone_heat import PERSON_W, ZoneHeat
 
 LAGS = 3          # heat and temperature lags
 BASELINE = 3      # rows the pulse is measured against

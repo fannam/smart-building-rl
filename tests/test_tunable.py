@@ -5,8 +5,8 @@ import numpy as np
 import pytest
 
 from sbx import paths
-from sbx.controller import reference
-from sbx.controller.tunable import BASE, DEFAULTS, PARAMS, TunablePolicy, bounds
+from sbx.analytical.controller import reference
+from sbx.analytical.controller.tunable import BASE, DEFAULTS, PARAMS, TunablePolicy, bounds
 
 
 def test_defaults_mirror_the_reference():

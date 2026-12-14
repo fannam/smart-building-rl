@@ -17,7 +17,7 @@ import math
 
 import numpy as np
 
-from sbx.controller.hbd import HeatBalanceDispatchPolicy
+from sbx.analytical.controller.hbd import HeatBalanceDispatchPolicy
 
 
 class OptimalStartHBD(HeatBalanceDispatchPolicy):

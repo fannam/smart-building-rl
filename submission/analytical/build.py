@@ -1,9 +1,9 @@
 """Build the Kaggle submission: one self-contained inference module plus the notebook that embeds it.
 
-    python -m submission.build                      # reference controller (M1)
-    python -m submission.build --params best.json   # TunablePolicy with tuned parameters (M3+)
-    python -m submission.build --hbd --params h1.json   # public HeatBalanceDispatchPolicy with tuned constants
-    python -m submission.build --regime regime.json      # RegimeHBD: two HBD constant sets switched by outdoor temperature
+    python -m submission.analytical.build                      # reference controller (M1)
+    python -m submission.analytical.build --params best.json   # TunablePolicy with tuned parameters (M3+)
+    python -m submission.analytical.build --hbd --params h1.json   # public HeatBalanceDispatchPolicy with tuned constants
+    python -m submission.analytical.build --regime regime.json      # RegimeHBD: two HBD constant sets switched by outdoor temperature
 
 Writes
 - submission/inference.py: controller source + action sanitizer + SafePolicy wrapper (NumPy only). It is also
@@ -21,14 +21,14 @@ from pathlib import Path
 from sbx import env as sbx_env
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-CONTROLLER = ROOT / "sbx" / "controller" / "reference.py"
+ROOT = HERE.parents[1]
+CONTROLLER = ROOT / "sbx" / "analytical" / "controller" / "reference.py"
 CONTROLLER_CLASS = "WideHotStorageReservePolicy"
-TUNABLE = ROOT / "sbx" / "controller" / "tunable.py"
+TUNABLE = ROOT / "sbx" / "analytical" / "controller" / "tunable.py"
 TUNABLE_BASE = "SmoothRefinedRecoveryPolicy"
-HBD = ROOT / "sbx" / "controller" / "hbd.py"
+HBD = ROOT / "sbx" / "analytical" / "controller" / "hbd.py"
 HBD_CLASS = "HeatBalanceDispatchPolicy"
-REGIME = ROOT / "sbx" / "controller" / "hbd_regime.py"
+REGIME = ROOT / "sbx" / "analytical" / "controller" / "hbd_regime.py"
 REGIME_START = "REGIME_KEYS = "
 
 WRAPPER = '''
@@ -87,10 +87,10 @@ smart_buildings_inference_server.SmartBuildingsInferenceServer(SubmissionPolicy)
 
 def _tunable_source(params: dict) -> str:
     """tunable.py without its package imports, plus a TunedPolicy fixing the parameters."""
-    drop = ("from __future__ import", "from sbx.controller.reference import")
+    drop = ("from __future__ import", "from sbx.analytical.controller.reference import")
     body = "".join(line for line in TUNABLE.read_text().splitlines(keepends=True) if not line.startswith(drop))
     fixed = json.dumps(params, indent=4, sort_keys=True)
-    return (f"\n\n# {'-' * 111}\n# Tunable wrapper (ours): sbx/controller/tunable.py\n# {'-' * 111}\n{body.rstrip()}\n\n"
+    return (f"\n\n# {'-' * 111}\n# Tunable wrapper (ours): sbx/analytical/controller/tunable.py\n# {'-' * 111}\n{body.rstrip()}\n\n"
             f"TUNED_PARAMS = {fixed}\n\n\nclass TunedPolicy(TunablePolicy):\n"
             f"    def __init__(self, building_meta_data, action_spec=None):\n"
             f"        super().__init__(building_meta_data, action_spec, TUNED_PARAMS)\n")
@@ -99,7 +99,7 @@ def _tunable_source(params: dict) -> str:
 def _hbd_source(params: dict) -> str:
     """hbd.py without our one-line port note, plus a TunedPolicy setting the tuned constants per instance.
 
-    Mirrors sbx.controller.hbd_tunable.TunableHBD: constants become instance attributes before the base constructor
+    Mirrors sbx.analytical.controller.hbd_tunable.TunableHBD: constants become instance attributes before the base constructor
     runs, and only values that differ from the notebook's are set."""
     lines = HBD.read_text().splitlines(keepends=True)
     assert lines[0].startswith('"""Port of the public notebook'), "hbd.py header changed"
@@ -114,13 +114,13 @@ def _hbd_source(params: dict) -> str:
             "        super().__init__(building_meta_data, action_spec)\n")
 
 
-MARKER = ROOT / "sbx" / "controller" / "hbd_marker.py"
+MARKER = ROOT / "sbx" / "analytical" / "controller" / "hbd_marker.py"
 MARKER_START = "SATURDAY = 5"
-ZONE_HEAT = ROOT / "sbx" / "controller" / "zone_heat.py"
+ZONE_HEAT = ROOT / "sbx" / "analytical" / "controller" / "zone_heat.py"
 ZONE_HEAT_START = "AIR_CP, AIR_RHO"
-TRACKED = ROOT / "sbx" / "controller" / "hbd_tracked.py"
+TRACKED = ROOT / "sbx" / "analytical" / "controller" / "hbd_tracked.py"
 TRACKED_START = "LAGS = 3"
-HOLIDAY = ROOT / "sbx" / "controller" / "hbd_holiday.py"
+HOLIDAY = ROOT / "sbx" / "analytical" / "controller" / "hbd_holiday.py"
 HOLIDAY_START = "# US federal holidays as the simulator"
 WEATHER_STATIONS = ("atlanta", "denver", "fairbanks", "minneapolis", "phoenix", "singapore")
 
@@ -142,9 +142,9 @@ def _weather_blob() -> str:
 
 
 def _regime_source(cfg: dict, marker: dict | None = None, tracker: dict | None = None, holiday: bool = False) -> str:
-    """hbd.py as in _hbd_source, then sbx/controller/hbd_regime.py from REGIME_KEYS on, with the names it imports from
-    sbx.controller.hbd_tunable (BASE, PARAMS, DEFAULTS) defined inline, plus a TunedPolicy fixing the regime config."""
-    from sbx.controller.hbd_tunable import PARAMS
+    """hbd.py as in _hbd_source, then sbx/analytical/controller/hbd_regime.py from REGIME_KEYS on, with the names it imports from
+    sbx.analytical.controller.hbd_tunable (BASE, PARAMS, DEFAULTS) defined inline, plus a TunedPolicy fixing the regime config."""
+    from sbx.analytical.controller.hbd_tunable import PARAMS
 
     lines = HBD.read_text().splitlines(keepends=True)
     assert lines[0].startswith('"""Port of the public notebook'), "hbd.py header changed"
@@ -155,7 +155,7 @@ def _regime_source(cfg: dict, marker: dict | None = None, tracker: dict | None =
     fixed = json.dumps(cfg, indent=4, sort_keys=True)
     bar = "# " + "-" * 111
     return ("".join(lines[1:]).rstrip() + "\n\n\n"
-            f"{bar}\n# Weather regime (ours): sbx/controller/hbd_regime.py. Two sets of the notebook's own constants,\n"
+            f"{bar}\n# Weather regime (ours): sbx/analytical/controller/hbd_regime.py. Two sets of the notebook's own constants,\n"
             f"# tuned by CMA-ES (sbx/tune.py), chosen by a 24 h average of the outdoor temperature.\n{bar}\n"
             "from typing import Any, Mapping  # noqa: E402\n\n"
             f"BASE = {HBD_CLASS}\nPARAMS = {names}\nDEFAULTS = {{k: float(getattr(BASE, k)) for k in PARAMS}}\n\n\n"
@@ -163,13 +163,13 @@ def _regime_source(cfg: dict, marker: dict | None = None, tracker: dict | None =
 
 
 def _tracker_source(tracker: dict, holiday: bool = False) -> str:
-    """sbx/controller/zone_heat.py and hbd_tracked.py from their constants on, optionally hbd_holiday.py with the
+    """sbx/analytical/controller/zone_heat.py and hbd_tracked.py from their constants on, optionally hbd_holiday.py with the
     weather embedded, plus a TunedPolicy over TrackedRegimeHBD (or HolidayTrackedHBD)."""
     bar = "# " + "-" * 111
     heat, tracked = ZONE_HEAT.read_text(), TRACKED.read_text()
     assert heat.count(ZONE_HEAT_START) == 1 and tracked.count(TRACKED_START) == 1, "tracker layout changed"
-    out = (f"{bar}\n# Per-zone occupancy tracker (ours): sbx/controller/zone_heat.py rebuilds each zone's HVAC heat from the\n"
-           f"# observation; sbx/controller/hbd_tracked.py learns per-zone models online and releases zones it tracked as left.\n"
+    out = (f"{bar}\n# Per-zone occupancy tracker (ours): sbx/analytical/controller/zone_heat.py rebuilds each zone's HVAC heat from the\n"
+           f"# observation; sbx/analytical/controller/hbd_tracked.py learns per-zone models online and releases zones it tracked as left.\n"
            f"{bar}\nimport math  # noqa: E402\nimport re  # noqa: E402\n\n"
            f"{heat[heat.index(ZONE_HEAT_START):].rstrip()}\n\n\n"
            f"{tracked[tracked.index(TRACKED_START):].rstrip()}\n\n\nTRACKER = {dict(sorted(tracker.items()))!r}\n\n\n")
@@ -177,7 +177,7 @@ def _tracker_source(tracker: dict, holiday: bool = False) -> str:
     if holiday:
         src = HOLIDAY.read_text()
         assert src.count(HOLIDAY_START) == 1, "hbd_holiday.py layout changed"
-        out += (f"{bar}\n# Holiday awareness (ours): sbx/controller/hbd_holiday.py. Occupants stay home on US federal holidays;\n"
+        out += (f"{bar}\n# Holiday awareness (ours): sbx/analytical/controller/hbd_holiday.py. Occupants stay home on US federal holidays;\n"
                 f"# the date comes from matching the outside-air trace to the kit's replayed 2023 weather (embedded below).\n"
                 f"{bar}\nimport base64  # noqa: E402\nimport datetime  # noqa: E402\nimport zlib  # noqa: E402\n\n"
                 f"{src[src.index(HOLIDAY_START):].rstrip()}\n\n\nWEATHER_B64 = {_weather_blob()!r}\n\n\n")
@@ -198,7 +198,7 @@ def _tuned_class(marker: dict | None, tracker: dict | None = None, holiday: bool
     src = MARKER.read_text()
     assert src.count(MARKER_START) == 1, "hbd_marker.py layout changed"
     bar = "# " + "-" * 111
-    return (f"{bar}\n# Leaderboard measurement probe (ours): sbx/controller/hbd_marker.py. Adds a known fan-energy cost on\n"
+    return (f"{bar}\n# Leaderboard measurement probe (ours): sbx/analytical/controller/hbd_marker.py. Adds a known fan-energy cost on\n"
             f"# Saturdays in one class of scenario only; not a competitive submission.\n{bar}\n"
             f"{src[src.index(MARKER_START):].rstrip()}\n\n\nMARKER = {json.dumps(marker, sort_keys=True)}\n\n\n"
             "class TunedPolicy(MarkerHBD):\n"
@@ -207,7 +207,7 @@ def _tuned_class(marker: dict | None, tracker: dict | None = None, holiday: bool
 
 
 def load_regime(path: Path) -> dict:
-    from sbx.controller.hbd_regime import REGIME_KEYS, _checked
+    from sbx.analytical.controller.hbd_regime import REGIME_KEYS, _checked
 
     cfg = json.loads(Path(path).read_text())
     cfg = dict(cfg.get("params", cfg))
@@ -226,9 +226,9 @@ def load_params(path: Path | None, hbd: bool = False) -> dict | None:
     params = json.loads(Path(path).read_text())
     params = params.get("params", params)
     if hbd:
-        from sbx.controller.hbd_tunable import PARAMS
+        from sbx.analytical.controller.hbd_tunable import PARAMS
     else:
-        from sbx.controller.tunable import PARAMS
+        from sbx.analytical.controller.tunable import PARAMS
     unknown = set(params) - set(PARAMS)
     if unknown:
         raise ValueError(f"unknown parameters in {path}: {sorted(unknown)}")

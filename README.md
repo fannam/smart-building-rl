@@ -7,6 +7,20 @@ Final submission deadline 2027-01-15; accept the rules by 2027-01-03.
 Earlier work (learned dynamics model / latent MPC, phases 0–2C) is at commit `b984845` (the tag
 `archive/learned-model-phase2c` was never pushed).
 
+## Layout: two approaches on one harness
+
+| Path | What |
+|---|---|
+| `sbx/` | Shared harness: `env`, `evaluate`, `scenarios`, `score`, `windows`, `paths`, `policies`, `bench`, `breakdown`, `energy` |
+| `sbx/analytical/` | **Approach A, analytical control** (current submissions): `controller/` (HBD, regime, occupancy tracker), `oracle/` and occupancy studies, `tune.py` (CMA-ES) |
+| `submission/analytical/` | Builder and current notebook for approach A (`python -m submission.analytical.build ...`) |
+| `sbx/rl/` | **Approach B, reinforcement learning**: `reference/` holds a public residual-PPO notebook; see `sbx/rl/README.md` |
+| `submission/rl/` | Submissions for approach B (empty) |
+| `results/` | Runs and candidates (`results/probes/<name>/` = shipped notebooks); `PLAN.md` = log of decisions and results |
+
+Policies are named `module:Class@params.json` for `python -m sbx.evaluate`, e.g.
+`sbx.analytical.controller.hbd_tracked:TrackedRegimeHBD@results/m6_regime/params/tracked_mht5_m10.json`.
+
 ## Setup
 
 ```bash
@@ -30,7 +44,7 @@ The kit's weather and building data are read from `starter-kit/` (a clone at the
   `baseline_returns.json` predates the 2026-11-16 simulator changes (energy-balanced tank, airflow-weighted return
   air) and is not used. A public analytical notebook controller
   (`WideHotStorageReservePolicy`, derived from penguin069 / Daniel Wu / jazivxt notebooks) scores 0.00695 locally on
-  the current simulator (re-measured 2026-11-25; ported as `sbx/controller/reference.py`). Loss breakdown and ranked
+  the current simulator (re-measured 2026-11-25; ported as `sbx/analytical/controller/reference.py`). Loss breakdown and ranked
   levers: `PLAN.md`, M1 results.
 
 ## Approach: a tuned analytical controller

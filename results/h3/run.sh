@@ -16,9 +16,9 @@ WORKERS=${WORKERS:-30}
 HOURS=${HOURS:-11}
 $PY -m sbx.scenarios generate --splits tune
 export SBX_REGIME_BASE=$PWD/results/m6_regime/params/regime_h2_mild.json
-$PY -m sbx.tune --run h3_mild --policy sbx.controller.hbd_regime_tune:RegimeMildHBD --regime-filter mild \
+$PY -m sbx.analytical.tune --run h3_mild --policy sbx.analytical.controller.hbd_regime_tune:RegimeMildHBD --regime-filter mild \
   --split tune:8 --days 30 --popsize 14 --generations 30 --sigma 0.05 \
   --init results/h3/init_mild.json --workers "$WORKERS" --max-hours "$HOURS" 2>&1 | tee -a results/h3.log
-$PY -m sbx.tune --run h3_mild --policy sbx.controller.hbd_regime_tune:RegimeMildHBD --regime-filter mild \
+$PY -m sbx.analytical.tune --run h3_mild --policy sbx.analytical.controller.hbd_regime_tune:RegimeMildHBD --regime-filter mild \
   --split tune:8 --days 30 --popsize 14 --generations 30 --sigma 0.05 --init results/h3/init_mild.json --report \
   2>&1 | tee -a results/h3.log

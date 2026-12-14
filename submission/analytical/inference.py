@@ -582,7 +582,7 @@ class HeatBalanceDispatchPolicy:
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Weather regime (ours): sbx/controller/hbd_regime.py. Two sets of the notebook's own constants,
+# Weather regime (ours): sbx/analytical/controller/hbd_regime.py. Two sets of the notebook's own constants,
 # tuned by CMA-ES (sbx/tune.py), chosen by a 24 h average of the outdoor temperature.
 # ---------------------------------------------------------------------------------------------------------------
 from typing import Any, Mapping  # noqa: E402
@@ -728,8 +728,8 @@ REGIME_PARAMS = {
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Per-zone occupancy tracker (ours): sbx/controller/zone_heat.py rebuilds each zone's HVAC heat from the
-# observation; sbx/controller/hbd_tracked.py learns per-zone models online and releases zones it tracked as left.
+# Per-zone occupancy tracker (ours): sbx/analytical/controller/zone_heat.py rebuilds each zone's HVAC heat from the
+# observation; sbx/analytical/controller/hbd_tracked.py learns per-zone models online and releases zones it tracked as left.
 # ---------------------------------------------------------------------------------------------------------------
 import math  # noqa: E402
 import re  # noqa: E402

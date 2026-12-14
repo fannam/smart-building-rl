@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from sbx.controller.hbd import HeatBalanceDispatchPolicy
+from sbx.analytical.controller.hbd import HeatBalanceDispatchPolicy
 
 
 class NightFloorHBD(HeatBalanceDispatchPolicy):

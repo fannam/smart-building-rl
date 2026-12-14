@@ -1,13 +1,13 @@
 """Clairvoyant supervisory oracle (PLAN.md M5): how much is better long-horizon decision making worth?
 
-Every `--decision-hours`, the real simulator is copied bit-exactly (sbx.oracle.branch) and each candidate *band
+Every `--decision-hours`, the real simulator is copied bit-exactly (sbx.analytical.oracle.branch) and each candidate *band
 shift* (K added to every zone's low and high comfort target of TunablePolicy) is held for one decision period,
 after which the controller returns to normal; each arm is scored by the summed reward over `--lookahead-hours`.
 The best arm is applied to the real environment (same global RNG, so the first period reproduces the branch
 exactly). Because branches run the true simulator, the oracle sees future weather and occupancy: the result is a
 ceiling on what a supervisory layer over the controller could gain, and the chosen shifts show where it comes from.
 
-    python -m sbx.oracle.planner --scenarios building_train_1/fairbanks_1 ... --days 7 --workers 6 \
+    python -m sbx.analytical.oracle.planner --scenarios building_train_1/fairbanks_1 ... --days 7 --workers 6 \
         --out results/m5_oracle/run1
 """
 from __future__ import annotations
@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from sbx import paths
-from sbx.controller.tunable import TunablePolicy
+from sbx.analytical.controller.tunable import TunablePolicy
 
 STEPS_PER_HOUR = 12
 
@@ -54,7 +54,7 @@ def _hour_day(env, info):
 def plan(scenario: str, days: int, decision_hours: float, lookahead_hours: float, shifts: list[float],
          params: dict | None, out_dir: str) -> dict:
     from sbx.env import Sanitizer, load_env
-    from sbx.oracle.branch import Branch
+    from sbx.analytical.oracle.branch import Branch
 
     env, meta, spec = load_env(paths.TRAINING_SCENARIOS / scenario, paths.KIT)
     obs, _ = env.reset()

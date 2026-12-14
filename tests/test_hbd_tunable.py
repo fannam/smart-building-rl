@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from sbx import paths
-from sbx.controller.hbd_tunable import BASE, DEFAULTS, PARAMS, TunableHBD
+from sbx.analytical.controller.hbd_tunable import BASE, DEFAULTS, PARAMS, TunableHBD
 
 
 def test_defaults_mirror_the_notebook_constants():
@@ -20,9 +20,9 @@ def test_unknown_parameter_is_rejected():
 
 
 def test_tune_loads_the_policy_tables():
-    from sbx.tune import decode, encode, load_policy
+    from sbx.analytical.tune import decode, encode, load_policy
 
-    cls, params, defaults = load_policy("sbx.controller.hbd_tunable:TunableHBD")
+    cls, params, defaults = load_policy("sbx.analytical.controller.hbd_tunable:TunableHBD")
     assert cls is TunableHBD and params is PARAMS
     names = list(PARAMS)
     back = decode(encode(defaults, names, params), names, defaults, params)

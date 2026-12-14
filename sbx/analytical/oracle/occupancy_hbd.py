@@ -6,7 +6,7 @@ released once everyone in it has left after having been in today ("gone"), and o
 has closed with nobody having arrived ("never", from `never_hour` local time). The score gap to plain RegimeHBD is
 what a better detector could be worth. Not a policy for submission: it reads the simulator's occupancy.
 
-    python -m sbx.oracle.occupancy_hbd --params results/m6_regime/params/regime_h2_mild.json \
+    python -m sbx.analytical.oracle.occupancy_hbd --params results/m6_regime/params/regime_h2_mild.json \
         --scenarios 'building_train_7/*' 'building_train_8/*' 'building_train_1/*' --workers 15 --out results/m17_occ
 """
 from __future__ import annotations
@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 
 from sbx import paths
-from sbx.controller.hbd_regime import RegimeHBD
+from sbx.analytical.controller.hbd_regime import RegimeHBD
 
 
 class OracleOccHBD(RegimeHBD):

@@ -7,7 +7,7 @@ The regime follows an exponential moving average of the outdoor temperature (tim
 hysteresis: it switches to `cold` when the average falls below `threshold_c - hysteresis_k / 2` and back to `mild` when
 it rises above `threshold_c + hysteresis_k / 2`. The first outdoor reading sets the starting regime.
 
-Parameter file (works with `sbx.evaluate --policies sbx.controller.hbd_regime:RegimeHBD@file.json`):
+Parameter file (works with `sbx.evaluate --policies sbx.analytical.controller.hbd_regime:RegimeHBD@file.json`):
 
     {"params": {"mild": {...TunableHBD params...}, "cold": {...}, "threshold_c": -12.0,
                 "tau_hours": 24.0, "hysteresis_k": 4.0}}
@@ -23,7 +23,7 @@ from typing import Any, Mapping
 
 import numpy as np
 
-from sbx.controller.hbd_tunable import BASE, DEFAULTS, PARAMS
+from sbx.analytical.controller.hbd_tunable import BASE, DEFAULTS, PARAMS
 
 REGIME_KEYS = {"mild", "cold", "threshold_c", "tau_hours", "hysteresis_k"}
 

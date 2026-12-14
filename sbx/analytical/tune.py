@@ -9,12 +9,12 @@ M2 showed 7-day windows rank controllers like full episodes (Spearman 0.964 on c
 Search space: parameters normalized to [0, 1] between their bounds (log scale where marked), starting at the
 defaults (or `--init`). State is saved every generation, so re-running the same command resumes.
 
-    python -m sbx.tune --run r1 --generations 20 --popsize 12 --scenarios 8 --workers 12
-    python -m sbx.tune --run r1 ... --max-hours 7.5   # stop cleanly between generations; same command resumes
-    python -m sbx.tune --run r1 --report          # generation table + best/mean parameters -> results/tune/r1/
-    python -m sbx.tune --run r3 --split tune:6 tune_large:2 --init params.json --sigma 0.05   # mixed draw
-    python -m sbx.tune --run h1 --policy sbx.controller.hbd_tunable:TunableHBD ...   # another policy class
-    python -m sbx.tune --run h2_cold --policy sbx.controller.hbd_regime_tune:RegimeColdHBD --regime-filter cold ...
+    python -m sbx.analytical.tune --run r1 --generations 20 --popsize 12 --scenarios 8 --workers 12
+    python -m sbx.analytical.tune --run r1 ... --max-hours 7.5   # stop cleanly between generations; same command resumes
+    python -m sbx.analytical.tune --run r1 --report          # generation table + best/mean parameters -> results/tune/r1/
+    python -m sbx.analytical.tune --run r3 --split tune:6 tune_large:2 --init params.json --sigma 0.05   # mixed draw
+    python -m sbx.analytical.tune --run h1 --policy sbx.analytical.controller.hbd_tunable:TunableHBD ...   # another policy class
+    python -m sbx.analytical.tune --run h2_cold --policy sbx.analytical.controller.hbd_regime_tune:RegimeColdHBD --regime-filter cold ...
         # one RegimeHBD set: draw only scenarios where that set is active (sbx.scenarios.regime_cold_share)
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ import numpy as np
 
 from sbx import paths
 
-DEFAULT_POLICY = "sbx.controller.tunable:TunablePolicy"
+DEFAULT_POLICY = "sbx.analytical.controller.tunable:TunablePolicy"
 
 
 def load_policy(spec: str):
@@ -85,7 +85,7 @@ def regime_keep(split: str, which: str | None) -> set[str] | None:
     """Scenario dirs of `split` where RegimeHBD's `which` set is active for at least one step (None: no filter)."""
     if which is None:
         return None
-    from sbx.controller.hbd_regime_tune import base_regime
+    from sbx.analytical.controller.hbd_regime_tune import base_regime
     from sbx.scenarios import load_manifest, regime_cold_share, scenario_dir
 
     cfg = base_regime()
@@ -126,7 +126,7 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", required=True)
     ap.add_argument("--policy", default=DEFAULT_POLICY,
-                    help="module:Class to tune; the module defines PARAMS and DEFAULTS (e.g. sbx.controller.hbd_tunable:TunableHBD)")
+                    help="module:Class to tune; the module defines PARAMS and DEFAULTS (e.g. sbx.analytical.controller.hbd_tunable:TunableHBD)")
     ap.add_argument("--split", nargs="+", default=["tune"],
                     help="split[:count] ... scenarios drawn per generation from each split (count default: --scenarios)")
     ap.add_argument("--days", type=int, default=7)

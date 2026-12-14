@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from sbx.controller.reference import WideHotStorageReservePolicy
+from sbx.analytical.controller.reference import WideHotStorageReservePolicy
 
 
 class ApexSovereignController(WideHotStorageReservePolicy):

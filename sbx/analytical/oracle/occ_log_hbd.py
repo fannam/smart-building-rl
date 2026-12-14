@@ -4,7 +4,7 @@ Per step: the zone readings the policy decoded, its applied record (conductance 
 estimate K), its innovation and sensitivity, the num_occupants observation, outside temperature, local hour and weekday,
 the zones' floor area, and the true per-zone occupancy from the reward info after the step.
 
-    python -m sbx.oracle.occ_log_hbd --params results/m6_regime/params/regime_h2_mild.json \
+    python -m sbx.analytical.oracle.occ_log_hbd --params results/m6_regime/params/regime_h2_mild.json \
         --scenarios building_train_7/denver_5 ... --days 7 --workers 4 --out data/occ_logs_hbd
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 from sbx import paths
-from sbx.controller.hbd_regime import RegimeHBD
+from sbx.analytical.controller.hbd_regime import RegimeHBD
 
 
 def log_one(scenario: str, params: dict, steps: int, out_dir: str) -> str:

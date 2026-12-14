@@ -9,7 +9,7 @@ keeps every zone in the comfort band all day. Here the policy is handed the true
     standby band for the rest of the day;
   * morning (mode "am+pm"): additionally, before its first arrival a zone's lower limit is lowered by `am_drop_k`.
 
-    python -m sbx.oracle_occupancy --days 7 --workers 12 --out results/oracle_occupancy/run.json
+    python -m sbx.analytical.oracle_occupancy --days 7 --workers 12 --out results/oracle_occupancy/run.json
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 
 from sbx import paths
-from sbx.controller.tunable import TunablePolicy
+from sbx.analytical.controller.tunable import TunablePolicy
 
 
 class OccupancyOraclePolicy(TunablePolicy):

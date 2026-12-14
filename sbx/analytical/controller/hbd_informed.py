@@ -10,7 +10,7 @@ from typing import Any, Mapping
 
 import numpy as np
 
-from sbx.controller.hbd_regime import RegimeHBD
+from sbx.analytical.controller.hbd_regime import RegimeHBD
 
 
 class InformedRegimeHBD(RegimeHBD):
