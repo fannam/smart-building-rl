@@ -1,0 +1,27 @@
+{
+ "run": "local1",
+ "base": "/home/fannam/workspace/smart-building-rl/results/m6_regime/params/tracked_mht5_m10.json",
+ "split": [
+  "tune"
+ ],
+ "scenarios": null,
+ "workers": 16,
+ "n_steps": 512,
+ "total_steps": 3000000,
+ "episode_steps": 2016,
+ "gamma": 0.997,
+ "lam": 0.95,
+ "epochs": 4,
+ "chunk": 128,
+ "minibatch_chunks": 8,
+ "lr": 0.0003,
+ "clip": 0.2,
+ "target_kl": 0.05,
+ "vf_coef": 0.5,
+ "width": 64,
+ "save_every": 200000,
+ "init": null,
+ "seed": 0,
+ "learner_threads": 4,
+ "n_scenarios": 168
+}

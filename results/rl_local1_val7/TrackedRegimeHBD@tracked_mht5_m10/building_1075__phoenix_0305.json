@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1075/phoenix_0305",
+  "policy": "sbx.analytical.controller.hbd_tracked:TrackedRegimeHBD@results/m6_regime/params/tracked_mht5_m10.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -2.2193937551928684,
+  "mean_reward": -0.001100889759520272,
+  "score": 0.001100889759520272,
+  "mean_comfort": -8.360948657835336e-06,
+  "mean_elec_cost": -0.0007734257285452393,
+  "mean_gas_cost": -3.3116539271236884e-05,
+  "mean_elec_carbon": -0.00018662201203236054,
+  "mean_gas_carbon": -9.936451388648379e-05,
+  "terms_residual_max": 5.136750452078287e-10,
+  "worst_step_reward": -0.009472149424254894,
+  "num_ahus": 6,
+  "num_zones": 53,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 3.745798164000007,
+    "policy_init": 0.17793595399780315,
+    "policy": 9.5802736309779,
+    "sim": 104.3040069800154,
+    "reward_terms": 10.569345133983006,
+    "wall": 128.40395819299738
+  }
+}

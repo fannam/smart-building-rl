@@ -89,13 +89,13 @@ tests/
 **Deliverable:** baseline leaderboard score, loss breakdown, ranked list of levers.
 
 **Results (2026-11-25, run `m1_reference`, `python -m sbx.breakdown m1_reference WideHotStorageReservePolicy`):**
-- Ported unmodified to `sbx/controller/reference.py` from commit `b984845` (the `archive/learned-model-phase2c` tag
-  does not exist; the pre-restart commit does). Attribution in `sbx/controller/ATTRIBUTION.md`. **Licenses of the
+- Ported unmodified to `sbx/analytical/controller/reference.py` from commit `b984845` (the `archive/learned-model-phase2c` tag
+  does not exist; the pre-restart commit does). Attribution in `sbx/analytical/controller/ATTRIBUTION.md`. **Licenses of the
   four source notebooks are not yet verified** (Kaggle was unreachable from this machine).
 - **Gate passed:** 0.00695 on the 30 training scenarios, the same as the archived number, so that number was
   already on the current simulator. Comfort 0.00027 · electricity 0.00329 · gas 0.00339. Policy ≈ 2–7 ms/step.
-- Submission: `python -m submission.build` writes `submission/inference.py` (controller + sanitizer + fallback
-  to the last valid action) and `submission/notebook.ipynb`. Bit-identical rewards to the raw controller locally.
+- Submission: `python -m submission.analytical.build` writes `submission/analytical/inference.py` (controller + sanitizer + fallback
+  to the last valid action) and `submission/analytical/notebook.ipynb`. Bit-identical rewards to the raw controller locally.
   **Public leaderboard (2026-11-26): 0.01000, about rank 270** (#1 ≈ 0.008). Leaderboard / local = 1.44, the same
   ≈ 1.4× ratio as before the reset. To reach #1 we need ≈ 20% better on the board; the crowd around 0.0100 is
   mostly this public controller family.
@@ -200,7 +200,7 @@ the suite).
 
 **Progress (Nov 26):**
 - Base controller: `SmoothRefinedRecoveryPolicy` (best of the reference chain in M2: 0.00994 cold-weighted vs 0.01018
-  for the M1 `WideHotStorageReservePolicy`). `reference.py` stays verbatim; `sbx/controller/tunable.py` wraps it.
+  for the M1 `WideHotStorageReservePolicy`). `reference.py` stays verbatim; `sbx/analytical/controller/tunable.py` wraps it.
 - `TunablePolicy(meta, spec, params)` exposes 29 parameters with bounds (`PARAMS`, `bounds()`): 12 reference
   `DEFAULTS`, 11 class constants (overridden per instance) and 6 new behaviours, neutral at their defaults:
   workday early preheat (`early_lead_hours`, `early_lead_cold_slope`, `early_lead_max_hours`, `cold_ref_k`),
@@ -214,7 +214,7 @@ the suite).
   workday" pitfall does not apply; the new weekday decoding rounds the day-of-week angle and is tested.
 - Caveat: the reference's internal observer (`reference_observer`, a separate `ObservedWaterCoastPolicy`) keeps the
   reference class constants.
-- Policy specs accept a params file: `sbx.controller.tunable:TunablePolicy@params.json`.
+- Policy specs accept a params file: `sbx.analytical.controller.tunable:TunablePolicy@params.json`.
 - Context parameters (step 4) are left for M4 round 2.
 - Probe of the new behaviours, one at a time, 7-day windows on the 30 shipped scenarios (`results/m3_probe`),
   cold-weighted gain vs defaults: `weekend_standby_offset=-3` **+1.0%** (better on 3, worse on 0),
@@ -264,7 +264,7 @@ the suite).
    −0.49%), test_large 0.01361 → 0.01352 (**+0.65%**, 26 / 6, worst −1.30% 2003/fairbanks_1015). By climate
    (small / large): hot +1.3% / +1.3%, mild +0.8% / +2.1%, cold 0.0% / −0.1%, deep cold 0.0% / 0.0%. Flush only acts
    on mild/hot nights, so deep cold is untouched; the gain matches r3_g20_mean's without its deep-cold loss.
-   **Decision: ship osm6lean_flush** (`python -m submission.build --params
+   **Decision: ship osm6lean_flush** (`python -m submission.analytical.build --params
    results/m4_r3/params/osm6lean_flush.json`; inference SHA256 `dcedd530…`). Local check: `SafePolicy` and
    `TunablePolicy@osm6lean_flush` give identical rewards over 576 steps of building_train_1/fairbanks_1 and
    phoenix_5. Expected public change ≈ −0.3..−0.5% (≈ 0.0097 → 0.0096), inside board noise.
@@ -280,10 +280,10 @@ the suite).
 - test: cold-weighted 0.00853 -> 0.00842 (**+1.23%**), better on 42/56 (75%), worst -1.1%; deep cold +1.8% (10/11).
 - val: 0.00908 -> 0.00903 (+0.65%), better on 42/56 (75%), worst -1.4%; mild +0.02% (7/16).
 - Gate: misses ">= 80% better" (75%) but passes "never worse than 10%" by a wide margin; gain is small and
-  positive on both splits. Decision: ship it (`python -m submission.build --params results/m4_checks/params/vertex_g20_mean.json`).
+  positive on both splits. Decision: ship it (`python -m submission.analytical.build --params results/m4_checks/params/vertex_g20_mean.json`).
 
 Public notebooks checked (Nov 28): "Hot Storage340 Nov14" is byte-identical to `reference.py`
-(`WideHotStorageReservePolicy`, LB 0.01000). "Apex Sovereign V8" (`sbx/controller/apex.py`, torch-free port) adds
+(`WideHotStorageReservePolicy`, LB 0.01000). "Apex Sovereign V8" (`sbx/analytical/controller/apex.py`, torch-free port) adds
 climate-dependent tank discharge floors, an 88%-valve recharge override, night pump-off and a finer recirculation
 grid on top of Wide; claims "0.00770", unverified. Full episodes, 30 shipped scenarios (`results/m4_public`):
 cold-weighted 0.00998 vs Wide 0.01018 and our base `SmoothRefinedRecoveryPolicy` 0.00994 (**−0.5% vs our base**,
@@ -310,14 +310,14 @@ Where the score goes (`python -m sbx.energy`, 30 shipped scenarios, 7 d, default
   early arrival in a cold zone weighs as much as a full building. Trading comfort for gas does not pay.
 - Tank standing loss ≈ 0.4–0.7 kW (≈ 2% of deep-cold gas): not a lever.
 
-Per-zone occupancy (`sbx/oracle_occupancy.py`): occupants arrive with p = 1/36 per step from 06:00 (mean 09:00,
+Per-zone occupancy (`sbx/analytical/oracle_occupancy.py`): occupants arrive with p = 1/36 per step from 06:00 (mean 09:00,
 ~9% never arrive) and leave with p = 1/36 from 13:00 (all gone by 19:00), never returning the same day; each adds
 70 W to its own zone. The controller only sees the total. Oracle (true per-zone occupancy, one step late):
 - afternoon setback of zones whose occupants have all left: **+3.7%** cold-weighted (deep cold +2.8%,
   others +5.3%), better on **30/30**;
 - also lowering not-yet-occupied zones by 1 K in the morning: +2.6% (worse: early arrivals into cold zones).
 - So a departure detector (total-occupancy drops matched to the zone whose 70 W disappears) is worth up to ~3.7%.
-- **Detector is a dead end.** A best-effort Bayesian tracker on the logged rollouts (`sbx/occupancy_log.py`; count
+- **Detector is a dead end.** A best-effort Bayesian tracker on the logged rollouts (`sbx/analytical/occupancy_log.py`; count
   drops 2 steps late, event-locked heat/temperature score) reaches held-out AUC 0.77, 79% precision / 33% recall at
   belief > 0.5. A noisy oracle (each departure flags the right zone with probability `accuracy`, else a random zone)
   scores **−66% at accuracy 0.6 and −120% at 0.3**, worse on 30/30: setting back one still-occupied zone costs far
@@ -406,7 +406,7 @@ Wide check (Nov 30, Vertex, 7 d, osm6lean vs gen-20 mean, cold-weighted; `result
   arrivals. Best cases are deep-cold mornings (1027/fairbanks_0205 +8.0%, 1075/denver_0129 +4.0%).
 - Many small losses (37/112 val+test worse) but none beyond −1.35%. Same gate outcome as gen-20 (misses ≥ 80%
   better, far inside the −10% worst case); positive on every held-out set. **Decision: ship osm6lean**
-  (`python -m submission.build --params results/m4_large/params/osm6lean.json`; inference SHA256 `439050e8…`).
+  (`python -m submission.analytical.build --params results/m4_large/params/osm6lean.json`; inference SHA256 `439050e8…`).
   Expected public gain ≈ +1% (≈ 0.0097), inside the ±0.0005 board noise.
   **Public leaderboard (2026-12-01): osm6lean build (`81ab079`) 0.00970** (gen-20 build 0.00977), as predicted.
   Local check: `submission.inference:SafePolicy` and `TunablePolicy@osm6lean` give identical rewards over 576 steps
@@ -427,7 +427,7 @@ tank loss + tank storage + coil heat, coil heat vs ventilation load m·(1−r)·
   inefficiency there. Remaining levers: the overheated tail of zones, and pre-occupancy recovery / setback depth
   (10–24% of gas, already tuned). Together they are unlikely to reach the ≈ 6% needed for 0.0090.
 
-Public notebook HeatBalanceDispatchPolicy (Dec 3, `sbx/controller/hbd.py`, LB 0.00953 vs our 0.0096;
+Public notebook HeatBalanceDispatchPolicy (Dec 3, `sbx/analytical/controller/hbd.py`, LB 0.00953 vs our 0.0096;
 `results/m4_hbd/vertex_hbd.log`, 7 d) vs osm6lean_flush, cold-weighted: val **+2.04%** (41 better / 11 worse),
 test **+1.38%** (42 / 8), test_large **−0.98%** (20 / 28, worst −10.6% 2000/denver_0903). Small buildings: deep cold
 +2.0% (never worse), cold +2.5%, mild +2.0%, hot +0.8%; large: −0.6..−2.0% in every climate.
@@ -446,8 +446,8 @@ most likely resembles the kit buildings, so val/test are the relevant sets and t
 This also explains HBD's better public score (0.00953 vs 0.0096). A hybrid (ours above 6000 cells/zone, else HBD):
 val +2.04%, test +1.38%, test_large +0.15% vs osm6lean_flush.
 
-M5 oracle (Nov 29, `sbx/oracle/planner.py`, `results/m5_oracle/shift1h`): clairvoyant one-step improvement over
-TunablePolicy defaults. Every hour, branch the simulator bit-exactly (`sbx/oracle/branch.py`, verified identical
+M5 oracle (Nov 29, `sbx/analytical/oracle/planner.py`, `results/m5_oracle/shift1h`): clairvoyant one-step improvement over
+TunablePolicy defaults. Every hour, branch the simulator bit-exactly (`sbx/analytical/oracle/branch.py`, verified identical
 rewards), try a building-wide band shift of −1/−0.5/0/+0.5/+1 K for one hour, score 6 h ahead, apply the best.
 8 scenarios × 7 d: **+0.97% overall** (+0.3% phoenix_5 … +2.3% fairbanks_7), shifts nonzero 2–16% of hours (slightly
 deeper night setback in deep cold, small nudges at 06–07 h). **Below the 5% gate: stop.** A learned supervisory
@@ -480,7 +480,7 @@ outweighs the 10–20% price difference. Cooling is not a lever either.
   (900 → 300 kW fairbanks_1) as the thermal mass recharges. With the 0.7 recirculation cap one useful W into a 21 C
   zone at −35 C outside costs ≈ 2.2 W of gas (≈ 1.75 W at 15 C). Late on the coldest mornings: fairbanks_2 ready 1–1.5 h
   late on Mon/Tue, nearly all its comfort loss.
-- **Night floor (`sbx/controller/hbd_night.py`, negative):** hold zones at a floor while idle before workdays, to move
+- **Night floor (`sbx/analytical/controller/hbd_night.py`, negative):** hold zones at a floor while idle before workdays, to move
   mass recharge to cheaper night heat. 10/13/16 C for 8 h, 13/16 C for 14 h, 19 C for 4 h, on the five scenarios above:
   **−3.1 / −5.3 / −6.5 / −6.7 / −9.7 / −5.2%**, worse everywhere except one neutral cell. Extra envelope loss outweighs the
   cheaper heat: free-floating overnight is right.
@@ -489,7 +489,7 @@ outweighs the 10–20% price difference. Cooling is not a lever either.
 - Conclusion: on kit buildings HBD sits near the plant/band floor; what is left is tuning-sized (h1: +1.2..+2.2% outside
   Fairbanks winter). Next: capacity-limited scenarios (late mornings, large buildings), the one structural lead.
 
-**Capacity-limited mornings and optimal start (Dec 5, local, 7 d; `results/m6_cap`, `sbx/controller/hbd_ostart.py`,
+**Capacity-limited mornings and optimal start (Dec 5, local, 7 d; `results/m6_cap`, `sbx/analytical/controller/hbd_ostart.py`,
 negative).** On the 10 worst deep-cold suite scenarios HBD's comfort is 6–17% of the score in 1027/fairbanks_0205,
 2000/2007 fairbanks_1126, 2006/1040 fairbanks_0205 (0–2% elsewhere); the coldest zones reach the band at 10–15 h or
 never. Heating starts ≈ 03:05 (LEAD_MAX_HOURS cap). Zone trace (1027, Monday): water already 350 K, valve open, coil at
@@ -574,7 +574,7 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   Public gain vs 0.00944: +1.0% / +0.85%; local 30-day predicted +0.64% / +0.49%: same order, public slightly larger.
   With H2's observer group the margins no longer matter (MARGIN_SIGMA 0 is fine). 30-day kit ranking keeps
   transferring. Pending: `p2_h2obs` (local +0.58%).
-- **Wide oracle (Dec 9, `sbx/oracle/wide.py`, `results/m11_wide/`, over regime_h2_mild):** hourly bit-exact branching on
+- **Wide oracle (Dec 9, `sbx/analytical/oracle/wide.py`, `results/m11_wide/`, over regime_h2_mild):** hourly bit-exact branching on
   weekdays 02–19 h, 12 arms held 1 h (band ±0.5 K, hot water 320/350 K, comfort weight ×0.3/×3, electricity weight
   ×0.5/×2, all AHUs off "coast", preheat, 15 C floor), scored on 6 h lookahead. Base-only replay reproduces the plain
   score exactly. Gains: fairbanks_8 −0.14% (2 d), phoenix_4 +0.17% (2 d), atlanta_8 +2.20% (3 d; one Tuesday 05:00
@@ -584,7 +584,7 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   the 5% is not in operating decisions of this kind.** Kit configs fix all device constants (fan 0.9, VAV 2.0 m3/s,
   water factor 0.108, recirc 0.7) and vary only envelope/mass and occupancy (1 or 2 per zone).
 - **Device stress suite (Dec 9, `results/stress/` build.py + run.sh, `results/m12_stress`, regime_h2_mild, 6 kit
-  scenarios × 8 variants × 7 d; `sbx/controller/hbd_informed.py` = same controller told the true constants).** Score
+  scenarios × 8 variants × 7 d; `sbx/analytical/controller/hbd_informed.py` = same controller told the true constants).** Score
   change vs unmodified (mean over 6): VAV max flow 1.0 −0.7%, 4.0 +8.9% worse; reheat water factor ×0.5 +84% worse
   (heating scenarios +67..+361%, comfort 4–12%), ×2 +4.8%; fan efficiency 0.6 +3.0%; recirculation cap 0.5 +22%; AHU
   max flow 6 m3/s 0%. Informed vs plain: water ×0.5 +26.6% (40–78% on heating scenarios), water ×2 +4.6%, recirc 0.5
@@ -617,9 +617,9 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   resumable. Output `results/tune/h3_mild`, log `results/h3.log`. Afterwards: regime file = H3 mean mild + h2 cold,
   30-day kit check against regime_h2_mild (`results/m7_30d`) before any submission. Hot water is already tuned
   (HOT_WATER_ACTIVE/IDLE); the oracle's 15 C pre-Monday floor is not added (a night floor lost 3–10% on kit, Dec 5).
-- **Marker probes (Dec 10): measure the public set's composition.** `sbx/controller/hbd_marker.py` = regime_h2_mild
+- **Marker probes (Dec 10): measure the public set's composition.** `sbx/analytical/controller/hbd_marker.py` = regime_h2_mild
   plus, in one class of scenario only, every AHU at 2000 Pa, dampers open, recirculation cap, coils off, Saturdays
-  00–06 h (unoccupied: no comfort term). `python -m submission.build --regime ... --marker '{...}'` (unmarked build
+  00–06 h (unoccupied: no comfort term). `python -m submission.analytical.build --regime ... --marker '{...}'` (unmarked build
   unchanged: sha 38899367). Calibration (`results/marker/`, `results/m15_marker_cal.log`, 30 d, 15 kit scenarios vs
   regime_h2_mild in `results/m7_30d`): +0.0037..+0.0047 per marked scenario (mean 0.0047 incl. deep cold), deep-cold
   Fairbanks +0.0062..+0.0103 (cold air also costs heat); 1 h marker +0.0006..+0.0008 (×~6, linear). Large buildings
@@ -637,14 +637,14 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   scenarios (≈ one scenario if the board uses ~7–11), hot (> 30 C) ≈ 41–46%. With public scores ~0.02–0.04 for a
   deep-cold kit scenario vs ~0.005–0.014 for others, the one deep-cold scenario likely carries 25–45% of the public
   mean. Public ≈ kit 30-day: h2mild kit 30 d mean 0.00899 (15 scenarios) vs public 0.00935.
-- **Perfect occupancy sensing ceiling (Dec 11, `sbx/oracle/occupancy_hbd.py`, `results/m17_occ`, 15 kit × 30 d vs
+- **Perfect occupancy sensing ceiling (Dec 11, `sbx/analytical/oracle/occupancy_hbd.py`, `results/m17_occ`, 15 kit × 30 d vs
   regime_h2_mild):** HBD's own release logic fed the true per-zone occupancy one step late. "gone" (release zones whose
   occupants left for the day): **+2.64%** mean per-scenario, +2.17% plain mean, better on 15/15 (phoenix_3 +5.3%,
   denver_5 +4.6%, fairbanks_1 +1.5%). "gone+never" (also zones nobody entered by 12:00): **+3.50%** / +2.66%, 15/15
   (phoenix_3 +8.7%, denver_5 +7.4%). With public ≈ 1.2–1.5× local gains, that is ~0.0090–0.0091: the gap. HBD's own
   detector (notebook's thermal sensing) captures little of it. Next: build a sharper per-zone detector (the zone
   readings are nearly noise-free; one occupant = 70 W) and measure how much of the ceiling it reaches.
-- **Detector anatomy (Dec 11, `sbx/oracle/occ_log_hbd.py` logs in `data/occ_logs_hbd`, 6 kit × 7 d):** the
+- **Detector anatomy (Dec 11, `sbx/analytical/oracle/occ_log_hbd.py` logs in `data/occ_logs_hbd`, 6 kit × 7 d):** the
   num_occupants observation equals the true total exactly 2 steps earlier (6/6 scenarios), so the time of every
   arrival/departure is known; only the zone is unknown. HBD's own sensing (13–19 h, 4 scenarios): **precision 1.00**
   (never released an occupied zone), recall 0.46–0.61 of empty zone-time, credits 55–78% of departures. Attribution by
@@ -654,7 +654,7 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   0–6 mK (closed-loop cancellation). The noise is HBD's approximate HVAC heat model (delivered heat per zone), not the
   sensors. Path to the ceiling: an exact replica of the simulator's VAV/coil/AHU equations from observable commands and
   sensors, so each zone's delivered heat is known exactly and the residual is mostly the occupant.
-- **Exact zone heat + per-zone occupancy tracker (Dec 11, `sbx/controller/zone_heat.py`):** the simulator's box,
+- **Exact zone heat + per-zone occupancy tracker (Dec 11, `sbx/analytical/controller/zone_heat.py`):** the simulator's box,
   coil and mixing equations evaluated on the observation reproduce each zone's HVAC heat to float precision (validated
   vs the simulator on 3 scenarios × 2 days: conductance, supply temperature, coil and air heat errors < 0.02 W). Decoding
   traps: the AHU supply-temperature sensor echoes the setpoint (true supply = min(setpoint, recirc mix) while on; mix
@@ -668,7 +668,7 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   count is 0), held-out days 4–7, 08–19 h, 6 kit scenarios: **occupied-status accuracy 0.968–1.000** (2 scenarios
   perfect). Analysis scripts in the session scratchpad; logs in `data/occ_replica`. Next: online RLS version inside
   RegimeHBD driving the release logic (the "gone+never" ceiling was +3.5% local), then 30-day kit.
-- **TrackedRegimeHBD 30-day kit (Dec 11, `sbx/controller/hbd_tracked.py`, `results/m7_30d`, vs regime_h2_mild):**
+- **TrackedRegimeHBD 30-day kit (Dec 11, `sbx/analytical/controller/hbd_tracked.py`, `results/m7_30d`, vs regime_h2_mild):**
   online RLS version of the tracker; people regressor = count spread evenly (feeding back its own guesses compounded
   errors: 79–91% accuracy); arms only at an empty building. Versions:
   1. no safety: gone −8.8%, gone+never −17.6% (comfort; fairbanks_1 comfort ×18).
@@ -688,7 +688,7 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   ≈ 0 (−0.008..+0.02%). Rule `heating_off`: releases only if the building's reheat over the last 24 h (from ZoneHeat)
   averaged below 70 W. 30-day kit, gone: **+0.97% mean per-scenario, plain mean +0.78%, 13/15 wins**; deep cold
   neutral (+0.05%); losses atlanta_2 −1.32% (one weekday, 09–12 h comfort: a confident wrong release) and denver_7
-  −0.01%. Submission candidate `results/probes/p4_tracked` (inference sha aa3933bd; `python -m submission.build
+  −0.01%. Submission candidate `results/probes/p4_tracked` (inference sha aa3933bd; `python -m submission.analytical.build
   --regime results/m6_regime/params/regime_h2_mild.json --tracker '{"mode": "gone"}'`); built notebook = evaluated
   controller step for step (phoenix_5, denver_6, 864 steps, 0 controller errors). Expected public ≈ 0.00935 × (1 −
   0.8..1.2%) ≈ 0.0092–0.00928. Not yet the 0.0090 target: the rest of the ceiling is in heating days and arrivals.
@@ -826,8 +826,8 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   pre-conditions holiday mornings for nobody; `meta["holidays"]` is empty. 27 weekday holidays fall in the 30 kit
   windows (23 scenarios; fairbanks_1 has Jan 2 and Jan 16). Upper bound from the existing 30-day runs (holiday warm-up
   vs a weekend's same hours): ≈ 1.6% of the plain-mean score (fairbanks_1 3.4%, fairbanks_4 6.7%, atlanta_1 5.3%),
-  before the extra recovery the day after. Ceiling code ready, not yet run: `sbx/controller/hbd_holiday.py`
-  (HolidayTrackedHBD; holidays treated as weekends given `start_date`) and `sbx/oracle/holiday_run.py` /
+  before the extra recovery the day after. Ceiling code ready, not yet run: `sbx/analytical/controller/hbd_holiday.py`
+  (HolidayTrackedHBD; holidays treated as weekends given `start_date`) and `sbx/analytical/oracle/holiday_run.py` /
   `results/m36_holiday.sh` (true dates from the configs, 23 scenarios). Date source for a real policy: the weather is
   replayed from the kit's real 2023 hourly station files (`smart_buildings/weather/csv/*.csv`, 6 stations) and every
   episode starts Sunday 06:00, so matching the first hours of outside temperature against ~52 Sundays × 6 stations
@@ -838,6 +838,27 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   41.8%, fans 6.3%, comfort 1.0%; fairbanks_1 (0.0418): 00–06 h 24%, 06–09 h 29%.
 5. Find the ≥ 5% structural gain the field has (see context above): large buildings in deep cold are the lead
    hypothesis (most expensive scenarios, comfort-limited warm-up, hidden building sizes).
+
+## Approach B: RL residual on p12's targets (Dec 14)
+
+- **Design** (`sbx/rl/`, README there): PPO residual on p12's own targets, not its actuators: per-zone shift of
+  [low, high] (±1 K), hot-water target (±8 K), dispatch comfort weight (×½..×2), warm-up lead (×½..×2). Shared
+  per-zone net + mean-pooled building head + critic, 42k parameters, heads start at 0 (= p12 bit-exactly,
+  `tests/test_rl_residual.py`). Train on `tune` (deep-cold weighted), 7-day episodes, γ 0.997; judge on `val`.
+- **Local run (2 h budget, Vertex slow):** 16 then 12 workers; ≈ 70–100 steps/s in total (simulator 92–96% of the
+  time; 5–6 steps/s per worker under contention, vs ≈ 40 alone). 200k steps at lr 3e-4 / 4 epochs barely moved the
+  heads (output biases ≈ 0.003); +104k at lr 1e-3 / 10 epochs (KL ≈ 0.009, clip ≈ 12%) = ckpt 304k
+  (`results/rl/local2/ckpt_104448.pt`).
+- **Result, val 56 × 7 d** (`results/rl_local1_val7`): p12 0.00819 → RL 0.00821 (**−0.26% plain**, per-scenario
+  mean −0.05%, 12/56 wins, worst −3.4% building_1050/fairbanks_1119); deep_cold −0.45%, cold −0.23%, mild +0.46%,
+  hot −0.06%. No sanitizer fixes. **Gate (≥ +1% on val) not met.** At 304k steps this mostly says the residual is
+  still ≈ p12 plus a little noise; it is not evidence either way about 5–10M steps, which would take ≈ 15–40 h of
+  this machine alone.
+- Pitfalls fixed on the way: math libraries must be pinned to 1 thread per worker (93 threads each → 5 steps/s);
+  killing the trainer must terminate its spawn workers (now SIGTERM → terminate all, then join).
+- **Next (Vertex, `WORKERS=30 HOURS=10 bash results/rl_long.sh`):** resume from the 304k checkpoint
+  (`results/rl/start_304k.pt`), lr 1e-3 → 1e-4 linear over 10M steps, 10 epochs, checkpoints every 500k, wall-time
+  limit; then p12 + last 3 checkpoints on val 56 × 7 d. Same gate (≥ +1%).
 
 ## Compute
 

@@ -3,3 +3,4 @@
 smart-buildings-competition @ git+https://github.com/smart-buildings-2026/starter-kit.git@1fb75606d12e016463fbc63de704967c5b2bf9d5
 pytest
 cma  # CMA-ES for sbx.tune (M4)
+torch  # sbx/rl; CPU wheel: uv pip install torch --index-url https://download.pytorch.org/whl/cpu

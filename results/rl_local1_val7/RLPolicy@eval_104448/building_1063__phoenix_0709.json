@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1063/phoenix_0709",
+  "policy": "sbx.rl.policy:RLPolicy@results/rl/local2/eval_104448.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -19.39423776930198,
+  "mean_reward": -0.009620157623661698,
+  "score": 0.009620157623661698,
+  "mean_comfort": -4.6602217173872404e-05,
+  "mean_elec_cost": -0.007779809739927804,
+  "mean_gas_cost": 0.0,
+  "mean_elec_carbon": -0.001793745534544848,
+  "mean_gas_carbon": 0.0,
+  "terms_residual_max": 3.1857412194358226e-09,
+  "worst_step_reward": -0.0480540506541729,
+  "num_ahus": 7,
+  "num_zones": 65,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 11.901752598001622,
+    "policy_init": 0.42367577600089135,
+    "policy": 16.01919211792847,
+    "sim": 273.72893296508846,
+    "reward_terms": 23.79363091290361,
+    "wall": 325.9071734160025
+  }
+}
