@@ -67,6 +67,9 @@ class TrackedRegimeHBD(RegimeHBD):
         self.day_events = self.day_unsure = 0
         self.last_unsure_rate = None             # share of ambiguous events on the last working day
         self.parent_state = None
+        self.unlocated = 0                                 # mht: arrivals no zone clearly showed today
+        self.suspect = np.zeros(n, dtype=bool)             # mht: zones such an arrival may have gone to
+        self.hyps = [(0.0, np.zeros(n), np.zeros(n))]   # mht: (log weight, per-zone count, arrivals today)
         self.tstats = {"rows": 0, "events": 0, "fallbacks": 0, "trusted_rows": 0, "unsure_events": 0}
 
     # ------------------------------------------------------------ tracker
@@ -125,7 +128,11 @@ class TrackedRegimeHBD(RegimeHBD):
                     # A clear departure pulse is direct evidence that someone left this zone, whichever zone the event
                     # is credited to (no same-day returns; PLAN.md Dec 12: 878 pulses <= -0.7, none in an occupied zone).
                     self.clear_departures += pulse <= -0.7
-                if dC > 0:                                   # arrivals: the largest positive pulses
+                if self.tracker_cfg.get("mht"):
+                    step = self._mht_event(pulse, 1.0 if dC > 0 else -1.0, k)
+                    if dC > 0:
+                        self.extra_evidence = np.maximum(self.extra_evidence, pulse - step)
+                elif dC > 0:                                 # arrivals: the largest positive pulses
                     for _ in range(k):
                         z = int(np.argmax(pulse - step * 1.0))
                         step[z] += 1
@@ -150,7 +157,7 @@ class TrackedRegimeHBD(RegimeHBD):
                 sign = 1.0 if dC > 0 else -1.0
                 chosen = step != 0
                 eligible = ~chosen if dC > 0 else (~chosen & (self.nhat > 0))
-                if chosen.any() and eligible.any():
+                if chosen.any() and eligible.any() and not self.tracker_cfg.get("mht"):
                     weakest = float(np.min(sign * pulse[chosen]))
                     margin = weakest - float(np.max(sign * pulse[eligible]))
                     self.day_events += 1
@@ -160,7 +167,11 @@ class TrackedRegimeHBD(RegimeHBD):
                         self.blocked |= chosen | close
                         self.tstats["unsure_events"] += 1
                 self.tstats["events"] += 1
-                self.nhat = np.maximum(self.nhat + step, 0)
+                if self.tracker_cfg.get("mht"):
+                    self.nhat = self.hyps[0][1].copy()
+                    self.arrived = self.hyps[0][2].copy()
+                else:
+                    self.nhat = np.maximum(self.nhat + step, 0)
             elif np.isfinite(dC):
                 self.noise_track = 0.98 * self.noise_track + 0.02 * float(np.median(np.abs(pulse)))
             if self.hist[r]["count"] == 0:
@@ -171,6 +182,9 @@ class TrackedRegimeHBD(RegimeHBD):
                 self.extra_evidence[:] = 0.0
                 self.arrived[:] = 0
                 self.clear_departures[:] = 0
+                self.hyps = [(0.0, np.zeros(self.nz), np.zeros(self.nz))]
+                self.unlocated = 0
+                self.suspect[:] = False
                 if self.day_events >= 10:              # quality of the day just ended
                     self.last_unsure_rate = self.day_unsure / self.day_events
                 self.day_events = self.day_unsure = 0
@@ -183,6 +197,83 @@ class TrackedRegimeHBD(RegimeHBD):
             del self.hist[:drop], self.people[:drop]
         if len(self.J) > 16:
             del self.J[:len(self.J) - 16]
+
+    def _mht_event(self, pulse, sign, k):
+        """Multi-hypothesis assignment (PLAN.md Dec 14). Each hypothesis holds per-zone counts and today's arrivals;
+        an event of k persons expands every hypothesis over the zones it could be, weighted by how well a one-person
+        pulse there explains the residual (Gaussian core plus a wide outlier component). Arrivals respect the
+        building's per-zone headcount, departures need an occupant, so later events can settle an ambiguous one
+        instead of blocking its zones for the day. Returns the step of the most likely hypothesis."""
+        cfg = self.tracker_cfg["mht"]
+        sigma = max(float(cfg.get("sigma_min", 0.12)), float(cfg.get("sigma_scale", 1.5)) * self.noise_track / 0.674)
+        eps, wide = float(cfg.get("eps", 0.05)), float(cfg.get("wide", 0.6))
+        width, keep = int(cfg.get("branch", 6)), int(cfg.get("keep", 64))
+        cap = self._capacity() if cfg.get("cap_hard", True) else np.inf
+
+        ghost = float(cfg.get("ghost", 3.0))           # log-penalty: a departure from a zone with no credited occupant
+
+        def logp(e):
+            return np.logaddexp(np.log((1.0 - eps) / sigma) - 0.5 * (e / sigma) ** 2,
+                                np.log(eps / wide) - 0.5 * (e / wide) ** 2)
+
+        hyps = [(lw, n, a, np.zeros(self.nz)) for lw, n, a in self.hyps]
+        for _ in range(k):
+            out = {}
+            for lw, n, a, st in hyps:
+                if sign > 0:
+                    ok = a < cap - 1e-9
+                    if not ok.any():
+                        ok = np.ones(self.nz, dtype=bool)
+                    gain = logp(pulse - sign * (np.abs(st) + 1.0)) - logp(pulse - sign * np.abs(st))
+                    gain = np.where(ok, gain, -np.inf)
+                else:
+                    # A departure from a zone with no credited occupant means its arrival was missed: allowed, at a cost.
+                    gain = logp(pulse - sign * (np.abs(st) + 1.0)) - logp(pulse - sign * np.abs(st))
+                    gain = np.where(n > 0, gain, gain - ghost if ghost >= 0 else -np.inf)
+                for z in np.argsort(-gain)[:width]:
+                    if not np.isfinite(gain[z]):
+                        break
+                    n2, a2, st2 = n.copy(), a.copy(), st.copy()
+                    st2[z] += sign
+                    if sign > 0:
+                        n2[z] += 1
+                        a2[z] += 1
+                    elif n2[z] > 0:
+                        n2[z] -= 1
+                    else:
+                        a2[z] = max(a2[z], 1.0)            # ghost: it was entered, and is empty now
+                    key = (n2.tobytes(), a2.tobytes())
+                    w = lw + float(gain[z])
+                    if key in out:
+                        out[key] = (np.logaddexp(out[key][0], w),) + out[key][1:] if w <= out[key][0] else \
+                            (np.logaddexp(out[key][0], w), n2, a2, st2)
+                    else:
+                        out[key] = (w, n2, a2, st2)
+            if not out:                                   # nothing consistent: restart from the greedy MAP view
+                self.tstats["mht_resets"] = self.tstats.get("mht_resets", 0) + 1
+                return np.zeros(self.nz)                  # (no hypothesis has an occupant to lose: ignore the event)
+            hyps = sorted(out.values(), key=lambda h: -h[0])[:keep]
+        top = hyps[0][0]
+        if sign > 0:
+            # An arrival no zone clearly shows (the MAP's credited pulse below `weak`) may be in any zone: no
+            # never-entered releases for the rest of the day.
+            st = hyps[0][3]
+            if (st > 0).any() and float(np.min(pulse[st > 0] / st[st > 0])) < float(cfg.get("weak", 0.6)):
+                band = cfg.get("suspect_band")
+                if band is None:
+                    self.unlocated += 1
+                else:
+                    # Only the zones whose pulse came close to the weakest credited one could hold the arrival.
+                    self.suspect |= pulse >= float(np.min(pulse[st > 0] / st[st > 0])) - float(band)
+        self.hyps = [(lw - top, n, a) for lw, n, a, _ in hyps]
+        return hyps[0][3]
+
+    def _mht_probs(self):
+        w = np.exp(np.array([h[0] for h in self.hyps]))
+        w /= w.sum()
+        n = np.array([h[1] for h in self.hyps])
+        a = np.array([h[2] for h in self.hyps])
+        return w @ ((a > 0) & (n == 0)), w @ (a == 0), w @ (n > 0)
 
     def _rls(self, x, y):
         lam = float(self.tracker_cfg["forget"])
@@ -198,7 +289,11 @@ class TrackedRegimeHBD(RegimeHBD):
         ready = (self.rows >= int(self.tracker_cfg["warmup_rows"]) and self.noise_track < float(self.tracker_cfg["max_noise"])
                  and bool(np.all(self.theta[:, 0] > 0)))
         if not ready:
-            self.armed = False
+            # With `keep_armed`, a passing noise spike (the first morning's arrivals) only pauses the tracker: its counts
+            # have run since the last empty building, so they stay valid (PLAN.md Dec 14).
+            if not (self.tracker_cfg.get("keep_armed") and getattr(self, "armed", False)
+                    and bool(np.all(self.theta[:, 0] > 0))):
+                self.armed = False
             return False
         # Start only from an empty building, so the per-zone counts begin from a known state.
         if not getattr(self, "armed", False) and self.hist and self.hist[-1]["count"] == 0:
@@ -238,6 +333,15 @@ class TrackedRegimeHBD(RegimeHBD):
             return                                      # heated in the last 24 h: releases did not pay (PLAN.md)
         self.tstats["trusted_rows"] += 1
         gone = self.entered & ~occupied & ~self.blocked
+        mht = self.tracker_cfg.get("mht")
+        if mht:
+            p_gone, p_unentered, _ = self._mht_probs()
+            sure = 1.0 - float(mht.get("delta", 0.02))
+            gone = p_gone >= sure
+            if mht.get("suspect_band") is not None:
+                # A zone that may have taken a weak arrival, credited fewer arrivals than its headcount, may still
+                # hold that occupant when its credited ones have left (train_2 zone 6, PLAN.md Dec 14).
+                gone &= ~(self.suspect & (self.hyps[0][2] < self._capacity()))
         if self.tracker_cfg.get("extra_max") is not None:
             # Headcount per zone is uniform within a building (the parent's capacity: peak count / zones). A zone
             # credited fewer arrivals than that, with arrival evidence its credits do not explain, may still hold an
@@ -248,7 +352,12 @@ class TrackedRegimeHBD(RegimeHBD):
             # As many clear departures as the zone's capacity: empty for the day, even if an ambiguous event blocked it.
             gone |= self.clear_departures >= self._capacity()
         if self.tracker_cfg["mode"] == "gone+never" and hour >= float(self.tracker_cfg["never_hour"]):
-            gone |= ~self.entered & ~self.blocked & (self.arrival_evidence < float(self.tracker_cfg["min_margin"]))
+            if mht:
+                if self.unlocated == 0:
+                    gone |= ((p_unentered >= sure) & ~self.suspect
+                             & (self.arrival_evidence < float(self.tracker_cfg["min_margin"])))
+            else:
+                gone |= ~self.entered & ~self.blocked & (self.arrival_evidence < float(self.tracker_cfg["min_margin"]))
         # Never release less than the parent would on its own: blocked or untracked zones keep its own releases.
         own_released, own_leaving, own_day_off = self.parent_state
         if own_leaving and not own_day_off:

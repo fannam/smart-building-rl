@@ -798,6 +798,29 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   and forecast control from the embedded weather are closed as public leads. A date-free holiday signal (no arrival
   anywhere in the building by mid-morning) is the only remaining form of the holiday gain (ceiling ≤ the +0.6% plain
   holiday gain, less the morning warm-up already spent).
+- **Multi-hypothesis tracker (Dec 14): p11, p12.** `tracker["mht"]` in `hbd_tracked.py` replaces greedy assignment +
+  day-blocking: each event expands up to 64 hypotheses (per-zone counts, arrivals today) weighted by a Gaussian +
+  outlier pulse likelihood (log space), arrivals capped at the building's per-zone headcount, departures from an
+  uncredited zone allowed at a 3-nat penalty ("ghost": its arrival was missed); release when P(gone) or P(never
+  entered) ≥ 0.98. Steps (30-day plain, kit / holdout, vs p7 +1.25 / +1.21):
+  1. Plain MHT: kit +1.22 (phoenix_3 4.49 → 1.30: a weak arrival spread thin made one occupied zone 98% "never
+     entered"; atlanta_2: a missed arrival forced a double departure). Also a NaN bug for |pulse| > ~3.
+  2. + ghost departures, log-space likelihood, weak-arrival guard (an arrival whose credited pulse < 0.6 stops
+     never-releases for the day): kit +1.36 (11/15, worst −0.02) but **holdout +1.04** (singapore_1 −1.59, phoenix_6
+     −1.55: train_2 zone 6's first occupant arrives 05:55 with a 0.16 pulse, the second's departure at 14:00 empties it
+     on paper; released for 5 h with someone in).
+  3. Suspect zones instead (`suspect_band` 0.3: a weak arrival marks zones with pulse ≥ weakest credited − 0.3; no
+     never-release for them, and no gone-release while they hold fewer credited arrivals than the headcount):
+     kit +1.36, holdout +1.38. Gone releases now match the true-occupancy rule (median 3 steps after the departure);
+     train_7's remaining gap is the first Monday (phoenix_3: 0.48 of 1.43 reward) and a few guard days.
+  4. First Monday: an idle Sunday cannot identify the heat coefficient, and the Monday rush pushed the noise estimate
+     over `max_noise`, disarming until evening. `keep_armed` (a noise spike pauses, does not disarm) + `warmup_rows`
+     200: 3 days +0.98% plain (denver_5 +12%), 30 days **kit +1.42 / holdout +1.39** = **p11**
+     `results/probes/p11_mht` (sha b82b0811; = evaluated controller over 2016 steps of denver_5 and atlanta_2).
+  5. Cold gate: fully open (no 0 °C gate, no cold-set gate) fairbanks_1 −0.76, fairbanks_2 −0.53; `min_outside_c` −10:
+     fairbanks_2 +1.09, fairbanks_8 +0.49, fairbanks_1 +0.02, others unchanged. **kit +1.51 / holdout +1.56 (worst vs
+     p7 −0.10)** = **p12** `results/probes/p12_mht_cold` (sha b3407f89; = evaluated controller over 2016 steps of
+     fairbanks_2/8). Expected public ≈ 0.00921 × (1 − 0.3%) ≈ 0.00918.
 - **Lead to resume: US holidays (Dec 12, paused).** Occupants never come in on US federal holidays
   (`conversion_utils.is_work_day` uses `holidays.US()`), but observations carry only time of day and day of week, so HBD
   pre-conditions holiday mornings for nobody; `meta["holidays"]` is empty. 27 weekday holidays fall in the 30 kit

@@ -1,0 +1,63 @@
+30 jobs (0 already done), 15 workers, steps=8640 -> /home/fannam/workspace/smart-building-rl/results/m7_30d
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:212: RuntimeWarning: divide by zero encountered in log
+  return np.log(core + tail)
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:212: RuntimeWarning: divide by zero encountered in log
+  return np.log(core + tail)
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:212: RuntimeWarning: divide by zero encountered in log
+  return np.log(core + tail)
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:226: RuntimeWarning: invalid value encountered in subtract
+  gain = logp(pulse - sign * (np.abs(st) + 1.0)) - logp(pulse - sign * np.abs(st))
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:212: RuntimeWarning: divide by zero encountered in log
+  return np.log(core + tail)
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:226: RuntimeWarning: invalid value encountered in subtract
+  gain = logp(pulse - sign * (np.abs(st) + 1.0)) - logp(pulse - sign * np.abs(st))
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:212: RuntimeWarning: divide by zero encountered in log
+  return np.log(core + tail)
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:226: RuntimeWarning: invalid value encountered in subtract
+  gain = logp(pulse - sign * (np.abs(st) + 1.0)) - logp(pulse - sign * np.abs(st))
+[1/30] TrackedRegimeHBD@tracked_mht_d02 building_train_8/fairbanks_8   score=0.02081 steps=8640 wall=396s sim=334s policy=26.2s (396s elapsed)
+[2/30] TrackedRegimeHBD@tracked_mht_d02 building_train_8/singapore_7   score=0.00505 steps=8640 wall=400s sim=337s policy=27.5s (400s elapsed)
+[3/30] TrackedRegimeHBD@tracked_mht_d02 building_train_8/denver_6      score=0.00278 steps=8640 wall=404s sim=340s policy=27.8s (404s elapsed)
+[4/30] TrackedRegimeHBD@tracked_mht_d02 building_train_8/atlanta_1     score=0.00381 steps=8640 wall=405s sim=340s policy=27.8s (405s elapsed)
+[5/30] TrackedRegimeHBD@tracked_mht_d02 building_train_8/phoenix_4     score=0.00896 steps=8640 wall=408s sim=342s policy=28.0s (408s elapsed)
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:212: RuntimeWarning: divide by zero encountered in log
+  return np.log(core + tail)
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:226: RuntimeWarning: invalid value encountered in subtract
+  gain = logp(pulse - sign * (np.abs(st) + 1.0)) - logp(pulse - sign * np.abs(st))
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:212: RuntimeWarning: divide by zero encountered in log
+  return np.log(core + tail)
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:226: RuntimeWarning: invalid value encountered in subtract
+  gain = logp(pulse - sign * (np.abs(st) + 1.0)) - logp(pulse - sign * np.abs(st))
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:212: RuntimeWarning: divide by zero encountered in log
+  return np.log(core + tail)
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:226: RuntimeWarning: invalid value encountered in subtract
+  gain = logp(pulse - sign * (np.abs(st) + 1.0)) - logp(pulse - sign * np.abs(st))
+[6/30] TrackedRegimeHBD@tracked_mht_d02 building_train_7/atlanta_8     score=0.00553 steps=8640 wall=438s sim=371s policy=25.1s (438s elapsed)
+[7/30] TrackedRegimeHBD@tracked_mht_d02 building_train_7/singapore_6   score=0.00517 steps=8640 wall=441s sim=373s policy=25.7s (441s elapsed)
+[8/30] TrackedRegimeHBD@tracked_mht_d02 building_train_7/fairbanks_7   score=0.00668 steps=8640 wall=443s sim=376s policy=25.8s (443s elapsed)
+[9/30] TrackedRegimeHBD@tracked_mht_d02 building_train_7/phoenix_3     score=0.00518 steps=8640 wall=445s sim=377s policy=26.4s (445s elapsed)
+[10/30] TrackedRegimeHBD@tracked_mht_d02 building_train_7/denver_5      score=0.00391 steps=8640 wall=448s sim=380s policy=26.1s (448s elapsed)
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:212: RuntimeWarning: divide by zero encountered in log
+  return np.log(core + tail)
+[11/30] TrackedRegimeHBD@tracked_mht_d02 building_train_1/fairbanks_1   score=0.04182 steps=8640 wall=659s sim=568s policy=35.2s (660s elapsed)
+[12/30] TrackedRegimeHBD@tracked_mht_d02 building_train_1/phoenix_5     score=0.01358 steps=8640 wall=664s sim=570s policy=36.6s (664s elapsed)
+[13/30] TrackedRegimeHBD@tracked_mht_d02 building_train_1/atlanta_2     score=0.00257 steps=8640 wall=665s sim=571s policy=36.6s (665s elapsed)
+[14/30] TrackedRegimeHBD@tracked_mht_d02 building_train_1/singapore_8   score=0.00596 steps=8640 wall=665s sim=572s policy=35.6s (665s elapsed)
+[15/30] TrackedRegimeHBD@tracked_mht_d02 building_train_1/denver_7      score=0.00145 steps=8640 wall=668s sim=574s policy=36.1s (668s elapsed)
+/home/fannam/workspace/smart-building-rl/sbx/controller/hbd_tracked.py:212: RuntimeWarning: divide by zero encountered in log
+  return np.log(core + tail)
+[16/30] TrackedRegimeHBD@tracked_mht_d005 building_train_7/denver_5      score=0.00391 steps=8640 wall=458s sim=388s policy=26.8s (899s elapsed)
+[17/30] TrackedRegimeHBD@tracked_mht_d005 building_train_7/atlanta_8     score=0.00553 steps=8640 wall=462s sim=392s policy=26.8s (900s elapsed)
+[18/30] TrackedRegimeHBD@tracked_mht_d005 building_train_7/phoenix_3     score=0.00518 steps=8640 wall=458s sim=389s policy=27.2s (904s elapsed)
+[19/30] TrackedRegimeHBD@tracked_mht_d005 building_train_7/fairbanks_7   score=0.00668 steps=8640 wall=461s sim=391s policy=26.6s (904s elapsed)
+[20/30] TrackedRegimeHBD@tracked_mht_d005 building_train_7/singapore_6   score=0.00517 steps=8640 wall=460s sim=390s policy=26.8s (908s elapsed)
+[21/30] TrackedRegimeHBD@tracked_mht_d005 building_train_1/atlanta_2     score=0.00257 steps=8640 wall=624s sim=535s policy=35.1s (1020s elapsed)
+[22/30] TrackedRegimeHBD@tracked_mht_d005 building_train_1/denver_7      score=0.00145 steps=8640 wall=621s sim=536s policy=33.6s (1022s elapsed)
+[23/30] TrackedRegimeHBD@tracked_mht_d005 building_train_1/fairbanks_1   score=0.04182 steps=8640 wall=619s sim=533s policy=32.8s (1023s elapsed)
+[24/30] TrackedRegimeHBD@tracked_mht_d005 building_train_8/atlanta_1     score=0.00381 steps=8640 wall=364s sim=306s policy=25.1s (1024s elapsed)
+[25/30] TrackedRegimeHBD@tracked_mht_d005 building_train_1/singapore_8   score=0.00597 steps=8640 wall=618s sim=531s policy=34.0s (1026s elapsed)
+[26/30] TrackedRegimeHBD@tracked_mht_d005 building_train_8/phoenix_4     score=0.00896 steps=8640 wall=361s sim=304s policy=24.7s (1026s elapsed)
+[27/30] TrackedRegimeHBD@tracked_mht_d005 building_train_8/denver_6      score=0.00278 steps=8640 wall=362s sim=305s policy=25.0s (1027s elapsed)
+[28/30] TrackedRegimeHBD@tracked_mht_d005 building_train_8/singapore_7   score=0.00505 steps=8640 wall=359s sim=302s policy=24.6s (1027s elapsed)
+[29/30] TrackedRegimeHBD@tracked_mht_d005 building_train_1/phoenix_5     score=0.01360 steps=8640 wall=623s sim=535s policy=34.5s (1027s elapsed)
+[30/30] TrackedRegimeHBD@tracked_mht_d005 building_train_8/fairbanks_8   score=0.02081 steps=8640 wall=363s sim=306s policy=24.0s (1028s elapsed)

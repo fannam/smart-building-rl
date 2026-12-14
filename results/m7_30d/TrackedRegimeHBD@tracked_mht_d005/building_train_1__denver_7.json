@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_1/denver_7",
+  "policy": "sbx.controller.hbd_tracked:TrackedRegimeHBD@results/m6_regime/params/tracked_mht_d005.json",
+  "max_steps": 8640,
+  "steps": 8640,
+  "terminated_naturally": false,
+  "total_reward": -12.513236416567452,
+  "mean_reward": -0.0014482912519175291,
+  "score": 0.0014482912519175291,
+  "mean_comfort": -1.8872685894602415e-05,
+  "mean_elec_cost": -0.0003755443291430709,
+  "mean_gas_cost": -0.00023172667566782575,
+  "mean_elec_carbon": -8.881236869181018e-05,
+  "mean_gas_carbon": -0.000733335170564847,
+  "terms_residual_max": 3.3210184602339154e-09,
+  "worst_step_reward": -0.07272268086671829,
+  "num_ahus": 4,
+  "num_zones": 39,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 4.995120211999961,
+    "policy_init": 0.19590417899996737,
+    "policy": 33.58201176100704,
+    "sim": 535.5607111550016,
+    "reward_terms": 47.11025886598918,
+    "wall": 621.4665844330001
+  }
+}

@@ -1,0 +1,13 @@
+12 jobs (0 already done), 12 workers, steps=8640 -> /home/fannam/workspace/smart-building-rl/results/m7_30d
+[1/12] TrackedRegimeHBD@tracked_mht5_m10 building_train_8/fairbanks_8   score=0.02071 steps=8640 wall=379s sim=317s policy=26.3s (379s elapsed)
+[2/12] TrackedRegimeHBD@tracked_mht5_cold building_train_8/fairbanks_8   score=0.02065 steps=8640 wall=382s sim=319s policy=27.2s (382s elapsed)
+[3/12] TrackedRegimeHBD@tracked_mht5_m10 building_train_7/fairbanks_7   score=0.00668 steps=8640 wall=406s sim=342s policy=24.3s (406s elapsed)
+[4/12] TrackedRegimeHBD@tracked_mht5_cold building_train_7/fairbanks_7   score=0.00668 steps=8640 wall=407s sim=343s policy=24.3s (407s elapsed)
+[5/12] TrackedRegimeHBD@tracked_mht5_m10 building_train_1/fairbanks_1   score=0.04181 steps=8640 wall=536s sim=461s policy=27.6s (536s elapsed)
+[6/12] TrackedRegimeHBD@tracked_mht5_cold building_train_1/fairbanks_1   score=0.04214 steps=8640 wall=538s sim=463s policy=28.4s (538s elapsed)
+[7/12] TrackedRegimeHBD@tracked_mht5_m10 building_train_4/fairbanks_4   score=0.00099 steps=8640 wall=662s sim=577s policy=26.2s (662s elapsed)
+[8/12] TrackedRegimeHBD@tracked_mht5_cold building_train_4/fairbanks_4   score=0.00099 steps=8640 wall=662s sim=577s policy=26.4s (662s elapsed)
+[9/12] TrackedRegimeHBD@tracked_mht5_cold building_train_5/fairbanks_5   score=0.00126 steps=8640 wall=678s sim=566s policy=44.4s (678s elapsed)
+[10/12] TrackedRegimeHBD@tracked_mht5_m10 building_train_5/fairbanks_5   score=0.00126 steps=8640 wall=683s sim=571s policy=44.3s (683s elapsed)
+[11/12] TrackedRegimeHBD@tracked_mht5_m10 building_train_2/fairbanks_2   score=0.00975 steps=8640 wall=798s sim=686s policy=43.2s (798s elapsed)
+[12/12] TrackedRegimeHBD@tracked_mht5_cold building_train_2/fairbanks_2   score=0.00991 steps=8640 wall=800s sim=687s policy=43.8s (800s elapsed)
