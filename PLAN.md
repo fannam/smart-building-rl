@@ -792,6 +792,12 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   p8 up to step 1656 (Saturday 00:00), 72 marker steps, date found, 0 errors (atlanta_8, singapore_7, 1800 steps).
   Reading: share ≈ 1 means the public windows replay the 2023 kit weather, so the exact future weather is usable
   (forecast control is the next lead); ≈ 0 means p8/p9 act as p7 on public and that lead is closed.
+- **Public (Dec 14): p8 0.00921, p9 0.00921, p10 0.00921** (= p7). p10's marker would add ≈ 0.0004 per public
+  scenario whose date is found, so the date is found in **no** public scenario: the public windows do not replay the
+  kit's 2023 station weather exactly (other years, other stations or perturbed sensors). Holiday awareness by date
+  and forecast control from the embedded weather are closed as public leads. A date-free holiday signal (no arrival
+  anywhere in the building by mid-morning) is the only remaining form of the holiday gain (ceiling ≤ the +0.6% plain
+  holiday gain, less the morning warm-up already spent).
 - **Lead to resume: US holidays (Dec 12, paused).** Occupants never come in on US federal holidays
   (`conversion_utils.is_work_day` uses `holidays.US()`), but observations carry only time of day and day of week, so HBD
   pre-conditions holiday mornings for nobody; `meta["holidays"]` is empty. 27 weekday holidays fall in the 30 kit
