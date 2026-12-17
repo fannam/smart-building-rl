@@ -1,0 +1,46 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "4",
+    "--steps",
+    "2016",
+    "--run",
+    "m63_stress",
+    "--policies",
+    "submission.analytical.inference:SafePolicy",
+    "--scenario-root",
+    "/home/fannam/workspace/smart-building-rl/results/stress/scenarios",
+    "--scenarios",
+    "wat*_building_train_7/*",
+    "wat*_building_train_8/fairbanks_8",
+    "rec5_*/*"
+  ],
+  "repo_sha": "cd99c6aefadc4eb41600d28d72cc461f40b582c6",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/results/stress/scenarios",
+  "splits": null,
+  "scenarios": [
+    "rec5_building_train_1/phoenix_5",
+    "rec5_building_train_1/singapore_8",
+    "rec5_building_train_7/atlanta_8",
+    "rec5_building_train_7/fairbanks_7",
+    "rec5_building_train_8/denver_6",
+    "rec5_building_train_8/fairbanks_8",
+    "wat05_building_train_7/atlanta_8",
+    "wat05_building_train_7/fairbanks_7",
+    "wat05_building_train_8/fairbanks_8",
+    "wat06_building_train_7/atlanta_8",
+    "wat06_building_train_7/fairbanks_7",
+    "wat06_building_train_8/fairbanks_8",
+    "wat2_building_train_7/atlanta_8",
+    "wat2_building_train_7/fairbanks_7",
+    "wat2_building_train_8/fairbanks_8"
+  ],
+  "policies": [
+    "submission.analytical.inference:SafePolicy"
+  ],
+  "max_steps": 2016,
+  "workers": 4,
+  "started": "2026-12-17T03:52:20"
+}

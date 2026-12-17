@@ -52,6 +52,7 @@ def test_safe_policy_first_step_error_gives_neutral_action():
 
 def test_built_inference_is_current():
     """submission/analytical/inference.py must be regenerated after changing the controller or the sanitizer."""
+    import ast
     import json
     import re
 
@@ -59,7 +60,15 @@ def test_built_inference_is_current():
     # A tuned build embeds its parameters; rebuild with the same ones.
     r = re.search(r"^REGIME_PARAMS = (\{.*?^\})", text, re.S | re.M)
     if r:
-        assert text == build.build_inference(regime=json.loads(r.group(1)))
+        # Tracker and flush builds embed their own settings too.
+        extra = {}
+        for name in ("TRACKER", "FLUSH", "WARMUP"):
+            m = re.search(rf"^{name} = (\{{.*\}})$", text, re.M)
+            if m:
+                extra[name.lower()] = ast.literal_eval(m.group(1))
+        holiday = "class HolidayTrackedHBD" in text
+        assert text == build.build_inference(regime=json.loads(r.group(1)), holiday=holiday,
+                                            adapt="class AdaptiveHBD" in text, **extra)
         return
     m = re.search(r"^TUNED_PARAMS = (\{.*?^\})", text, re.S | re.M)
     hbd = f"class {build.HBD_CLASS}" in text

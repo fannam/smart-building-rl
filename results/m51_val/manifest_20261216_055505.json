@@ -1,0 +1,54 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--policies",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/e1.json",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/e2.json",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/e3.json",
+    "--split",
+    "val",
+    "--scenarios",
+    "building_1009/denver_0604",
+    "building_1009/minneapolis_0716",
+    "building_1009/phoenix_0416",
+    "building_1026/atlanta_1008",
+    "building_1026/fairbanks_0716",
+    "building_1035/denver_0827",
+    "building_1035/atlanta_0423",
+    "building_1075/minneapolis_0604",
+    "building_1004/phoenix_1001",
+    "building_1063/denver_0716",
+    "--steps",
+    "2016",
+    "--workers",
+    "18",
+    "--run",
+    "m51_val"
+  ],
+  "repo_sha": "cd99c6aefadc4eb41600d28d72cc461f40b582c6",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": null,
+  "splits": [
+    "val"
+  ],
+  "scenarios": [
+    "building_1026/atlanta_1008",
+    "building_1035/atlanta_0423",
+    "building_1009/denver_0604",
+    "building_1035/denver_0827",
+    "building_1063/denver_0716",
+    "building_1026/fairbanks_0716",
+    "building_1009/minneapolis_0716",
+    "building_1075/minneapolis_0604",
+    "building_1004/phoenix_1001",
+    "building_1009/phoenix_0416"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/e1.json",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/e2.json",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/e3.json"
+  ],
+  "max_steps": 2016,
+  "workers": 18,
+  "started": "2026-12-16T05:55:05"
+}

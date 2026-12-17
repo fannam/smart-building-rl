@@ -1,0 +1,62 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--policies",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/v1.json",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/v2.json",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/v3.json",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/v4.json",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/v5.json",
+    "--split",
+    "val",
+    "--scenarios",
+    "building_1004/atlanta_0827",
+    "building_1004/phoenix_1001",
+    "building_1009/denver_0604",
+    "building_1009/minneapolis_0716",
+    "building_1009/phoenix_0416",
+    "building_1026/atlanta_1008",
+    "building_1026/fairbanks_0716",
+    "building_1035/denver_0827",
+    "building_1050/atlanta_0604",
+    "building_1063/denver_0716",
+    "building_1035/atlanta_0423",
+    "building_1075/minneapolis_0604",
+    "--steps",
+    "2016",
+    "--workers",
+    "18",
+    "--run",
+    "m51_val"
+  ],
+  "repo_sha": "cd99c6aefadc4eb41600d28d72cc461f40b582c6",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": null,
+  "splits": [
+    "val"
+  ],
+  "scenarios": [
+    "building_1004/atlanta_0827",
+    "building_1026/atlanta_1008",
+    "building_1035/atlanta_0423",
+    "building_1050/atlanta_0604",
+    "building_1009/denver_0604",
+    "building_1035/denver_0827",
+    "building_1063/denver_0716",
+    "building_1026/fairbanks_0716",
+    "building_1009/minneapolis_0716",
+    "building_1075/minneapolis_0604",
+    "building_1004/phoenix_1001",
+    "building_1009/phoenix_0416"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/v1.json",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/v2.json",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/v3.json",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/v4.json",
+    "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/v5.json"
+  ],
+  "max_steps": 2016,
+  "workers": 18,
+  "started": "2026-12-16T04:17:15"
+}

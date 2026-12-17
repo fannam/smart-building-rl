@@ -1,0 +1,9 @@
+building_train_8/fairbanks_8             base 0.01950 oracle 0.01876 gain +3.79%  ['lead1.5', 'base', 'lead0.7', 'lead0.7', 'lead2.5', 'lead4', 'lead1.5', 'lead1.5', 'lead0.7']  1241s
+building_train_1/fairbanks_1             base 0.05363 oracle 0.05249 gain +2.14%  ['lead0.7', 'lead0.7', 'lead0.7', 'base', 'base', 'lead2.5', 'base', 'lead0.7', 'lead0.7']  2082s
+a/scenarios/building_1004/fairbanks_0129 base 0.05953 oracle 0.05770 gain +3.07%  ['lead2.5', 'lead2.5', 'lead0.7', 'lead0.7', 'base', 'lead2.5', 'lead1.5', 'lead1.5', 'lead1.5']  4240s
+a/scenarios/building_1035/fairbanks_1119 base 0.02393 oracle 0.02362 gain +1.28%  ['lead0.7', 'lead0.7', 'base', 'lead0.7', 'lead0.7', 'lead1.5', 'lead0.7', 'lead0.7', 'lead0.7']  2771s
+building_train_8/phoenix_4               base 0.00937 oracle 0.00937 gain +0.09%  ['lead2.5', 'lead1.5', 'lead0.7', 'lead4', 'base', 'base', 'lead2.5', 'lead1.5', 'lead1.5']  1257s
+building_train_7/denver_5                base 0.00278 oracle 0.00275 gain +1.20%  ['base', 'noflush', 'lead0.7', 'lead0.7', 'base', 'lead0.7', 'lead4', 'lead1.5', 'base']  1499s
+building_train_2/fairbanks_2             base 0.01132 oracle 0.01091 gain +3.55%  ['lead4', 'base', 'lead0.7', 'lead0.7', 'base', 'lead0.7', 'lead4', 'lead0.7', 'lead0.7']  3860s
+building_train_5/denver_3                base 0.00332 oracle 0.00328 gain +1.42%  ['lead0.7', 'lead0.7', 'lead0.7', 'lead1.5', 'lead0.7', 'lead0.7', 'lead0.7', 'lead0.7', 'lead0.7']  3044s
+building_train_8/singapore_7             base 0.00560 oracle 0.00560 gain +0.01%  ['base', 'base', 'lead0.7', 'lead1.5', 'lead0.7', 'base', 'lead0.7', 'base', 'base']  1350s

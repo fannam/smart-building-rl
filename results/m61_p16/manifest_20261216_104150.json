@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "6",
+    "--steps",
+    "8640",
+    "--run",
+    "m61_p16",
+    "--policies",
+    "submission.analytical.inference:SafePolicy",
+    "--scenarios",
+    "building_train_4/phoenix_8",
+    "building_train_2/denver_8",
+    "building_train_2/atlanta_3",
+    "building_train_5/denver_3",
+    "building_train_5/fairbanks_5",
+    "building_train_5/phoenix_1",
+    "building_train_7/atlanta_8",
+    "building_train_8/atlanta_1",
+    "building_train_8/denver_6"
+  ],
+  "repo_sha": "cd99c6aefadc4eb41600d28d72cc461f40b582c6",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/starter-kit/smart_buildings/training_scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_train_2/atlanta_3",
+    "building_train_2/denver_8",
+    "building_train_4/phoenix_8",
+    "building_train_5/denver_3",
+    "building_train_5/fairbanks_5",
+    "building_train_5/phoenix_1",
+    "building_train_7/atlanta_8",
+    "building_train_8/atlanta_1",
+    "building_train_8/denver_6"
+  ],
+  "policies": [
+    "submission.analytical.inference:SafePolicy"
+  ],
+  "max_steps": 8640,
+  "workers": 6,
+  "started": "2026-12-16T10:41:50"
+}

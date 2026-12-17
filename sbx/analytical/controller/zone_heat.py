@@ -48,6 +48,8 @@ class ZoneHeat:
         self.ahu_index = np.array([self.ahus.index(ahu_of[r]) for r in rooms])
         zmap = np.asarray(meta["zone_map"])
         self.area = np.array([CV_M2 * float(np.sum(zmap == int(r.split("_")[1]))) for r in rooms])
+        self.kv = KV                        # reheat water constant (hbd_adaptive.py may re-estimate it)
+        self.max_flow = BOX_MAX_FLOW
         self.tw_prev = None
         self.out_prev = None
 
@@ -85,7 +87,7 @@ class ZoneHeat:
         self.tw_prev = tw_now
         comfort = self._get(obs, "comfort_mode_now", "comfort_mode_now") > 0.5 if "comfort_mode_now" in self.col else True
 
-        demand = np.maximum(damper * BOX_MAX_FLOW * np.sqrt(np.maximum(pressure[self.ahu_index], 0.0) / DESIGN_PA), 1e-5)
+        demand = np.maximum(damper * self.max_flow * np.sqrt(np.maximum(pressure[self.ahu_index], 0.0) / DESIGN_PA), 1e-5)
         total = np.bincount(self.ahu_index, weights=demand, minlength=len(self.ahus))
         ratio = np.minimum(1.0, AHU_CAP / np.maximum(total, 1e-12))[self.ahu_index]
         flow = demand * ratio
@@ -97,13 +99,20 @@ class ZoneHeat:
         on = pressure > 0.0
         supply = np.where(on & (mixed > setpoint), setpoint, mixed)
         ts = supply[self.ahu_index]
-        water = valve * KV * math.sqrt(max(dp, 0.0)) / 3600.0
-        eff = np.minimum(1.0, WATER_CP * WATER_RHO * water / c_air)
+        water = valve * self.kv * math.sqrt(max(dp, 0.0)) / 3600.0
+        wet = WATER_CP * WATER_RHO * water / c_air
+        eff = np.minimum(1.0, wet)
         gap = tw - ts
         heating = gap > 0
         headroom = T_DISCHARGE_MAX - ts
         cap = np.where(headroom <= 0, 0.0, headroom / np.where(heating, gap, 1.0))
         eff = np.where(heating, np.minimum(eff, cap), eff)
         coil = eff * c_air * gap
+        self.coil_inputs = (wet, c_air, gap, np.where(heating, cap, np.inf))
         internal = INTERNAL_W_PER_M2 * self.area * (1.0 if comfort else STANDBY)
         return c_air, ts, coil, internal
+
+    def coil_at(self, scale):
+        """Coil heat (W) of the step just read if the water constant were `scale` x the current one."""
+        wet, c_air, gap, cap = self.coil_inputs
+        return np.minimum(np.minimum(1.0, wet * scale), cap) * c_air * gap

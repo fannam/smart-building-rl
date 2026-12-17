@@ -821,6 +821,59 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
      fairbanks_2 +1.09, fairbanks_8 +0.49, fairbanks_1 +0.02, others unchanged. **kit +1.51 / holdout +1.56 (worst vs
      p7 −0.10)** = **p12** `results/probes/p12_mht_cold` (sha b3407f89; = evaluated controller over 2016 steps of
      fairbanks_2/8). Expected public ≈ 0.00921 × (1 − 0.3%) ≈ 0.00918.
+     **Public (Dec 15): 0.00919, new best.**
+- **Night flushing (Dec 16): p13, p14 — first structural gain since the tracker.** `sbx/analytical/controller/hbd_flush.py`
+  (`FlushHBD` over p12). HBD is one-step greedy: zones with surplus heat float to the upper limit and are held there by
+  the chiller, although the night before was 5–10 K colder than the building mass and a fan (200 Pa, full outside air)
+  moves that heat for a fraction of the chiller's price. The Nov 28 flush test (old controller, no zone selection) was
+  neutral, and the m11/m13 oracles had no outside-air arm, so this was never seen.
+  - Measured on denver_6: ≈ 65% of the cold stored overnight is recovered the next day.
+  - Design: per-zone demand = chiller heat of the last working day; airflow from marginal fan power vs marginal heat drawn
+    from the mass; last 8 h up to 0.3 h before the start, later cold valued higher (`tau_h` 8); zone air ≥ 293.6 K.
+    `prior_wh_m2` covers the first Monday when the idle building already sits above 24 °C.
+  - **Building gate** (coil heat ≤ 12% of chiller fuel over the last 2 working days): without it mixed-season buildings
+    lose badly on 30 days (phoenix_8 −18%, denver_7 −12%, phoenix_1 −10%): the cold leaks into neighbours and is bought
+    back as gas.
+  - Tuned on 10–14 warm val scenarios × 7 d (`results/m51_val`; +10% plain on them). Flat in price 0.7–1.4; budget never
+    binds; demand correction by weather and daytime free cooling gave nothing; stopping at warmer air was worse.
+  - **30-day kit vs p12 (`results/m7_30d`, `flush_f3.json`): plain +1.00%, mean per scenario +1.89% (all 30), 11 better, 0 worse, 19 unchanged** (fairbanks_5 +19.5,
+    atlanta_3 +8.1, denver_5 +7.7, atlanta_5 +4.4, phoenix_4 +3.1). Of the 19, 5 were run for 30 days and 14 for 4 days only**
+  - Test split, untouched before this (`results/m53_test`, 27 Apr–Oct strips without Singapore, 7 d): plain +3.63%, mean +3.72%, 13 better, 2 worse
+    (1076/atlanta_1015 −8.1%, 1012/fairbanks_0723 −4.7%), 12 unchanged.
+  - Candidates: `results/probes/p14_flush` (sha fd3e89a0; notebook code = evaluated controller, action difference 0 over
+    1300 steps of fairbanks_5 and atlanta_3) and the earlier `p13_flush` (sha 27f23af6; no late hour, retention weight or
+    prior; kit +0.67%, slightly high: denver_8 was compared with a non-p12 baseline). Not submitted yet.
+  - Remaining losses: losing nights cancel ≈ a fifth of the net gain (p13, 8 kit scenarios: −10.3 against +51.7 net, in
+    % of each scenario's score); ≈ 45% of that is flushing before public holidays, the rest mostly sudden cool days.
+- **Weaknesses pass (Dec 16-17): p15, p16.** All comparisons: `python results/m61_final.py`.
+  - **p14 on the full kit.** The 14 scenarios so far run for 4 days only were completed: p14 vs p12 is **+1.13% plain, +2.07% mean,
+    17 better, 1 worse** (singapore_8 -0.28). The earlier "unchanged" was wrong: flushing starts later in the month (singapore_1 +2.9).
+  - **Whole-day oracle** (`sbx/analytical/oracle/day.py`, `results/m57_day`; 12 days, a plan per evening, 24 h lookahead, outside-air
+    arms). fairbanks_8 +3.8%, fairbanks_2 +3.5, 1004/fairbanks_0129 +3.1, fairbanks_1 +2.1, denver_3 +1.4, 1035/fairbanks_1119 +1.3,
+    denver_5 +1.2 (mostly one holiday), phoenix_4 +0.1, singapore_7 0.0. The 6 h oracles (m11, m13) missed the warm-up part. Switching
+    flushing off costs 2.4-3.7% on phoenix_4 / denver_5 and no flush arm beats it: the flush rule is near its ceiling.
+  - **Cause:** Mondays after a cold weekend. The mild set pins the lead at 50 min (LEAD_MIN; the self-tuned scale cannot move it), the
+    cold set caps it at 3 h, while the median zone is 16-33 K below the band (weekdays <= 10 K).
+  - **`hbd_warmup.py`:** `slack` 1 (the heating ramp ends 1 step before the start, not 3) and `deep_k` 0.6 (lead of at least 0.6 h per K
+    by which the median gap exceeds 12 K, largest gap since closing, at most 12 h). The same slack for cooling gave nothing.
+    - slack, test split 56 x 7 d (untouched): +0.26% plain, 33 better, 2 worse (1040/phoenix_0319 -2.5, 1076/atlanta_1015 -1.5).
+    - deep_k chosen on fairbanks_1/8 and three val scenarios. Unseen cold test strips, 10 x 12 d: **+0.42% plain, 3 better, 0 worse**
+      (best 1012/fairbanks_0205 +2.0). Kit: fairbanks_8 +4.6, fairbanks_1 +0.6, fairbanks_2 -0.2 (a holiday Monday heated for nobody).
+  - **Kit 30 d, p16 vs p12: +2.00% plain, +2.58% mean, 28 better, 2 worse** (phoenix_1 -1.4, singapore_8 -0.3); vs p14 +0.89% plain.
+    13 hot scenarios (gas < 3% of the score) use the slack-only run: the deep rule cannot trigger there. The kit gain leans on
+    fairbanks_8, which was used to choose deep_k, so expect less on public: about 0.0090-0.0091.
+  - **Plant constants (`hbd_adaptive.py`), insurance only.** A bank of 13 zone models finds the reheat water constant; the recirculation
+    cap and box airflow are read from the observation. First version (12 steps, all errors counted) **misfired on 7 normal test
+    scenarios (1027/denver_1126 -20.7%)**; the kit alone had not shown it. Now fading errors, >= 36 steps with >= 1 kW per zone, ratio
+    0.5: normal plants stay >= 0.81 (46 judged, 24 buildings not used for the rule), modified ones reach <= 0.14
+    (`results/m62_bank.py`, `m62_rule.py`). Built p16 = p15 bit for bit on 56 test scenarios. Loss vs the standard plant, 7 d, heating
+    scenarios: water x0.5 +177 -> +30%, x0.6 +72 -> +17%, x2 +52 -> +13%, recirculation 0.5 +24 -> +17%.
+  - Candidates: **p16** `results/probes/p16_warmup` (sha c08df15f), same without the plant check `p15_warmup` (sha 844c8384). Not submitted.
+  - Still open in deep cold: weekdays want a slightly shorter lead (x0.7: 0.1-2%), holidays are invisible, and the tracker is off below -10 C.
+  - 9 local simulator processes ended in a WSL restart: keep to 4.
+- **Duty-cycled air handlers (Dec 16): dead end.** `hbd_cycle.py` overshoots inside the band so the handler can switch off
+  for 1–4 steps and skip the damper-floor ventilation: 6 kit scenarios × 2 d, 0 to −6%. Floor flow mostly removes surplus
+  gains, and zones with real heating need cannot coast for one step.
 - **Lead to resume: US holidays (Dec 12, paused).** Occupants never come in on US federal holidays
   (`conversion_utils.is_work_day` uses `holidays.US()`), but observations carry only time of day and day of week, so HBD
   pre-conditions holiday mornings for nobody; `meta["holidays"]` is empty. 27 weekday holidays fall in the 30 kit

@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "4",
+    "--steps",
+    "8640",
+    "--run",
+    "m7_30d",
+    "--policies",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/s1.json",
+    "--scenarios",
+    "building_train_1/fairbanks_1",
+    "building_train_8/fairbanks_8",
+    "building_train_2/fairbanks_2",
+    "building_train_7/fairbanks_7"
+  ],
+  "repo_sha": "cd99c6aefadc4eb41600d28d72cc461f40b582c6",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/starter-kit/smart_buildings/training_scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_train_1/fairbanks_1",
+    "building_train_2/fairbanks_2",
+    "building_train_7/fairbanks_7",
+    "building_train_8/fairbanks_8"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/s1.json"
+  ],
+  "max_steps": 8640,
+  "workers": 4,
+  "started": "2026-12-16T07:49:44"
+}

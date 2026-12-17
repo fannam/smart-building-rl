@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "4",
+    "--steps",
+    "2016",
+    "--run",
+    "m55_cool",
+    "--policies",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/s1h1.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h0.json",
+    "--scenarios",
+    "building_train_8/phoenix_4",
+    "building_train_4/atlanta_5",
+    "building_train_4/singapore_3",
+    "building_train_7/denver_5"
+  ],
+  "repo_sha": "cd99c6aefadc4eb41600d28d72cc461f40b582c6",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/starter-kit/smart_buildings/training_scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_train_4/atlanta_5",
+    "building_train_4/singapore_3",
+    "building_train_7/denver_5",
+    "building_train_8/phoenix_4"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/s1h1.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h0.json"
+  ],
+  "max_steps": 2016,
+  "workers": 4,
+  "started": "2026-12-16T07:46:47"
+}

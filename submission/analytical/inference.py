@@ -760,6 +760,8 @@ class ZoneHeat:
         self.ahu_index = np.array([self.ahus.index(ahu_of[r]) for r in rooms])
         zmap = np.asarray(meta["zone_map"])
         self.area = np.array([CV_M2 * float(np.sum(zmap == int(r.split("_")[1]))) for r in rooms])
+        self.kv = KV                        # reheat water constant (hbd_adaptive.py may re-estimate it)
+        self.max_flow = BOX_MAX_FLOW
         self.tw_prev = None
         self.out_prev = None
 
@@ -797,7 +799,7 @@ class ZoneHeat:
         self.tw_prev = tw_now
         comfort = self._get(obs, "comfort_mode_now", "comfort_mode_now") > 0.5 if "comfort_mode_now" in self.col else True
 
-        demand = np.maximum(damper * BOX_MAX_FLOW * np.sqrt(np.maximum(pressure[self.ahu_index], 0.0) / DESIGN_PA), 1e-5)
+        demand = np.maximum(damper * self.max_flow * np.sqrt(np.maximum(pressure[self.ahu_index], 0.0) / DESIGN_PA), 1e-5)
         total = np.bincount(self.ahu_index, weights=demand, minlength=len(self.ahus))
         ratio = np.minimum(1.0, AHU_CAP / np.maximum(total, 1e-12))[self.ahu_index]
         flow = demand * ratio
@@ -809,16 +811,23 @@ class ZoneHeat:
         on = pressure > 0.0
         supply = np.where(on & (mixed > setpoint), setpoint, mixed)
         ts = supply[self.ahu_index]
-        water = valve * KV * math.sqrt(max(dp, 0.0)) / 3600.0
-        eff = np.minimum(1.0, WATER_CP * WATER_RHO * water / c_air)
+        water = valve * self.kv * math.sqrt(max(dp, 0.0)) / 3600.0
+        wet = WATER_CP * WATER_RHO * water / c_air
+        eff = np.minimum(1.0, wet)
         gap = tw - ts
         heating = gap > 0
         headroom = T_DISCHARGE_MAX - ts
         cap = np.where(headroom <= 0, 0.0, headroom / np.where(heating, gap, 1.0))
         eff = np.where(heating, np.minimum(eff, cap), eff)
         coil = eff * c_air * gap
+        self.coil_inputs = (wet, c_air, gap, np.where(heating, cap, np.inf))
         internal = INTERNAL_W_PER_M2 * self.area * (1.0 if comfort else STANDBY)
         return c_air, ts, coil, internal
+
+    def coil_at(self, scale):
+        """Coil heat (W) of the step just read if the water constant were `scale` x the current one."""
+        wet, c_air, gap, cap = self.coil_inputs
+        return np.minimum(np.minimum(1.0, wet * scale), cap) * c_air * gap
 
 
 LAGS = 3          # heat and temperature lags
@@ -1166,9 +1175,305 @@ class TrackedRegimeHBD(RegimeHBD):
 TRACKER = {'extra_max': 0.3, 'heating_off': False, 'keep_armed': True, 'mht': {'delta': 0.02, 'suspect_band': 0.3}, 'min_outside_c': -10.0, 'mode': 'gone+never', 'never_hour': 13.0, 'warmup_rows': 200}
 
 
-class TunedPolicy(TrackedRegimeHBD):
+# ---------------------------------------------------------------------------------------------------------------
+# Night flushing (ours): sbx/analytical/controller/hbd_flush.py. Before a working day, zones the chiller served on
+# the last one are cooled with outside air while that costs less fan energy than the chiller energy it saves.
+# ---------------------------------------------------------------------------------------------------------------
+class FlushHBD(TrackedRegimeHBD):
+    FLUSH = {"hours": 8.0, "until_h": 0.3, "retain": 0.65, "tau_h": 8.0, "price": 1.2, "air_low": 293.6,
+             "late_low": 294.4, "gas_penalty": 0.7, "heat_wh_m2": 2.0, "min_wh_m2": 10.0, "min_dt": 2.0,
+             "max_heat": 0.12, "heat_days": 2, "prior_wh_m2": 60.0}
+
+    def __init__(self, meta, spec, params=None):
+        params = dict(params or {})
+        self.fl = {**self.FLUSH, **(params.pop("flush", None) or {})}
+        super().__init__(meta, spec, params)
+
+    def reset(self):
+        super().reset()
+        n = self.nz
+        self.chilled = np.zeros(n)        # J the chiller took out of each zone today
+        self.heated = np.zeros(n)         # J of coil heat since last evening
+        self.stored = np.zeros(n)         # J the flush took out since last evening
+        self.demand = np.zeros(n)         # J, last working day: chiller + what the flush covered
+        self.budget = np.zeros(n)         # J the flush may still take out tonight
+        self.need_heat = np.zeros(n, dtype=bool)
+        self.days = []                    # (coil heat, chiller fuel) of the building on the last working days
+        self.heating_season = True        # it heated noticeably on them: flushed cold would be bought back as gas
+        self.was_now = False
+        self.peak_today = 0.0
+        self.phase, self.late, self.worth = "off", False, 1.0
+        self.fstats = {"night_steps": 0}
+
+    def _targets(self, obs, estimate, hour, day):
+        low, high, now, engaged = super()._targets(obs, estimate, hour, day)
+        fl = self.fl
+        if self.was_now and not now:
+            if self.peak_today > 0:              # a holiday says nothing about the next working day
+                self.demand = self.chilled + float(fl["retain"]) * self.stored
+                self.need_heat = self.heated > float(fl["heat_wh_m2"]) * 3600.0 * self.area
+                self.days.append((float(self.heated.sum()),
+                                  self.ELECTRIC_WEIGHT / self.COOLING_COP * float(self.demand.sum())))
+                del self.days[:-int(fl["heat_days"])]
+                heat, cooling = np.sum(self.days, axis=0)
+                self.heating_season = bool(heat > float(fl["max_heat"]) * cooling)
+            self.chilled[:] = 0.0
+            self.heated[:] = 0.0
+            self.stored[:] = 0.0
+        if now:
+            count = float(obs[self.count_col]) if self.count_col is not None else 1.0
+            self.peak_today = max(self.peak_today if self.was_now else 0.0, count)
+        self.was_now = now
+        wait = 0.0 if now else self._hours_to_start(hour, day)
+        self.late = False
+        self.worth = math.exp((3.5 - wait) / float(fl["tau_h"]))      # cold stored later keeps better
+        if not self.days and self.demand.sum() == 0.0 and fl["prior_wh_m2"] and not now and wait <= float(fl["hours"]):
+            # No working day seen yet: an idle building already above the upper limit will need the chiller.
+            hot = estimate > self.comfort[1]
+            if hot.mean() >= 0.5:
+                self.demand = np.where(hot, float(fl["prior_wh_m2"]) * 3600.0 * self.area, 0.0)
+                self.heating_season = False
+        if engaged:
+            self.phase = "on"
+            # the last hour before the start has the coldest air: keep flushing where the warm-up has nothing to heat
+            self.late = not now and not self.heating_season and wait > float(fl["until_h"])
+        elif not now and not self.heating_season and float(fl["until_h"]) < wait <= float(fl["hours"]):
+            self.phase = "night"
+        else:
+            self.phase = "off"
+        demand = np.where(self.demand > float(fl["min_wh_m2"]) * 3600.0 * self.area, self.demand, 0.0)
+        self.budget = np.where(self.need_heat, 0.0, demand / float(fl["retain"])) - self.stored
+        return low, high, now, engaged
+
+    def _night(self, group, temp, pull, mass, outside, max_flow, low):
+        """Fan-only plan at full outside air, or None if it does not pay."""
+        gain, tie = self.gain[group], self.coupling[group]
+        gap = np.maximum(mass - outside, 0.0)
+        want = (self.budget[group] > 0) & (gap > float(self.fl["min_dt"]))
+        if not want.any():
+            return None
+        v = float(self.fl["price"]) * float(self.fl["retain"]) * self.ELECTRIC_WEIGHT / self.COOLING_COP * self.worth
+        worth = np.where(want, v, np.where(self.need_heat[group], -float(self.fl["gas_penalty"]), 0.0))
+        room = np.maximum((temp + gain * pull - low * (1.0 + gain * tie)) / (gain * max(low - outside, 0.5)), 0.0)
+        best = None
+        for p in self.PRESSURES[:4]:
+            full = self.AIR_WK * max_flow * math.sqrt(p / self.DESIGN_PRESSURE)
+            fan = 2.0 * p / self.FAN_EFFICIENCY / self.AIR_WK * self.ELECTRIC_WEIGHT
+            g = np.where(want, tie * (np.sqrt(v * gap / fan) - 1.0), 0.0)
+            g = np.clip(np.minimum(g, room), self.DAMPER_FLOOR * full, full)
+            worth_w = float(np.sum(worth * g * tie / (g + tie) * gap)) - fan * float(g.sum())
+            if best is None or worth_w > best[0]:
+                best = (worth_w, p, g, full)
+        worth_w, p, g, full = best
+        if worth_w <= 0.0:
+            return None
+        return {"run": 1, "pressure": float(p), "setpoint": 305.0, "recirc": 0.0,
+                "damper": np.clip(g / full, self.DAMPER_FLOOR, 1.0), "conductance": g,
+                "supply": np.full(group.size, outside), "coil": np.zeros(group.size), "miss": 0.0}
+
+    def _dispatch(self, group, temp, low, high, load, mass, outside, water, max_flow, engaged):
+        plan = super()._dispatch(group, temp, low, high, load, mass, outside, water, max_flow, engaged)
+        if self.phase == "night" and not plan["run"]:
+            flush = self._night(group, temp, load + self.coupling[group] * mass, mass, outside, max_flow,
+                                float(self.fl["air_low"]))
+            if flush is not None:
+                self.fstats["night_steps"] += 1
+                self.stored[group] += self.STEP_SECONDS * np.maximum(flush["conductance"] * (temp - outside), 0.0)
+                return flush
+        if self.late and plan["coil"].sum() <= 1.0:
+            flush = self._night(group, temp, load + self.coupling[group] * mass, mass, outside, max_flow,
+                                float(self.fl["late_low"]))
+            if flush is not None and flush["conductance"].sum() > plan["conductance"].sum():
+                self.fstats["night_steps"] += 1
+                self.stored[group] += self.STEP_SECONDS * np.maximum(flush["conductance"] * (temp - outside), 0.0)
+                return flush
+        if plan["run"] and self.phase == "on":
+            g, sup, w = plan["conductance"], plan["supply"], self.last_flow[group]
+            back = float(np.sum(w * temp) / max(np.sum(w), 1e-9))
+            lift = max(plan["recirc"] * back + (1.0 - plan["recirc"]) * outside - float(sup[0]), 0.0)
+            self.chilled[group] += self.STEP_SECONDS * np.where(
+                plan["coil"] <= 1.0, np.clip(g * lift, 0.0, np.maximum(g * (temp - sup), 0.0)), 0.0)
+        self.heated[group] += self.STEP_SECONDS * plan["coil"]
+        return plan
+
+    def experiment_diagnostics(self):
+        return {**super().experiment_diagnostics(), "flush": self.fstats}
+
+
+FLUSH = {'air_low': 293.6, 'gas_penalty': 0.7, 'heat_days': 2, 'heat_wh_m2': 2.0, 'hours': 8.0, 'late_low': 294.4, 'max_heat': 0.12, 'min_dt': 2.0, 'min_wh_m2': 10.0, 'price': 1.2, 'prior_wh_m2': 60.0, 'retain': 0.65, 'tau_h': 8.0, 'until_h': 0.3}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Warm-up shape (ours): sbx/analytical/controller/hbd_warmup.py. The heating ramp before the start ends later.
+# ---------------------------------------------------------------------------------------------------------------
+LEADS = ("LEAD_BASE_HOURS", "LEAD_HOURS_PER_K", "LEAD_MIN_HOURS", "LEAD_MAX_HOURS")
+
+
+class WarmupHBD(FlushHBD):
+    WARMUP = {"slack": 3.0, "lead": 1.0, "push": 1.0, "rate": 0.0, "slack_high": 3.0,
+              "deep_k": 0.0, "deep_from": 12.0, "deep_max": 12.0}
+
+    def __init__(self, meta, spec, params=None):
+        params = dict(params or {})
+        self.wu = {**self.WARMUP, **(params.pop("warmup", None) or {})}
+        super().__init__(meta, spec, params)
+
+    def reset(self):
+        super().reset()
+        self.deep_gap = 0.0
+
+    def _targets(self, obs, estimate, hour, day):
+        keep = {k: getattr(self, k) for k in LEADS}
+        for k, v in keep.items():
+            setattr(self, k, v * float(self.wu["lead"]))
+        if self.wu["deep_k"]:
+            idle = obs[self.now_col] <= 0.5 if self.now_col is not None else not self.day_start <= hour < self.day_end
+            self.deep_gap = max(self.deep_gap, float(np.median(self.comfort[0] - estimate))) if idle else 0.0
+            need = min(float(self.wu["deep_k"]) * (self.deep_gap - float(self.wu["deep_from"])), float(self.wu["deep_max"]))
+            if need > 0.0:
+                self.LEAD_MIN_HOURS = max(self.LEAD_MIN_HOURS, need)
+                self.LEAD_MAX_HOURS = max(self.LEAD_MAX_HOURS, need)
+        try:
+            low, high, now, engaged = super()._targets(obs, estimate, hour, day)
+        finally:
+            for k, v in keep.items():
+                setattr(self, k, v)
+        rate = float(self.wu["rate"])
+        if rate and not now:
+            margin = np.clip(self.BASE_MARGIN + self.MARGIN_SIGMA * self.noise, self.BASE_MARGIN, self.MAX_MARGIN)
+            goal = self.comfort[0] + margin
+            gap = np.maximum(goal - estimate, 0.0)
+            steps = max(1.0, self._hours_to_start(hour, day) * 12.0 - float(self.wu["slack"]))
+            start = gap >= rate * (steps - 1.0)          # at `rate` K per step it would only just arrive
+            idle = np.full(self.nz, self.comfort[0] - self.SETBACK_COLD)
+            low = np.where(start, np.minimum(estimate + gap / steps, goal), idle)
+            return low, high, now, bool(engaged or (start & (gap > 0)).any())
+        if engaged and not now and float(self.wu["slack_high"]) != 3.0:
+            margin = np.clip(self.BASE_MARGIN + self.MARGIN_SIGMA * self.noise, self.BASE_MARGIN, self.MAX_MARGIN)
+            top = self.comfort[1] - margin
+            steps = max(1.0, self._hours_to_start(hour, day) * 12.0 - float(self.wu["slack_high"]))
+            high = np.where(estimate > top, estimate - (estimate - top) / steps, top)
+        if engaged and not now:
+            margin = np.clip(self.BASE_MARGIN + self.MARGIN_SIGMA * self.noise, self.BASE_MARGIN, self.MAX_MARGIN)
+            goal = self.comfort[0] + margin
+            steps = max(1.0, self._hours_to_start(hour, day) * 12.0 - float(self.wu["slack"]))
+            share = min(1.0, float(self.wu["push"]) / steps) if steps > 1.0 else 1.0
+            low = np.minimum(np.where(estimate < goal, estimate + (goal - estimate) * share, goal), goal)
+        return low, high, now, engaged
+
+
+WARMUP = {'deep_k': 0.6, 'slack': 1.0}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Plant constants checked online (ours): sbx/analytical/controller/hbd_adaptive.py. No effect on the kit's plant.
+# ---------------------------------------------------------------------------------------------------------------
+class AdaptiveHBD(WarmupHBD):
+    ADAPT = {"min_steps": 36, "max_steps": 288, "ratio": 0.5, "ratio_again": 0.9, "fade": 0.97,
+             "heat_w_per_zone": 1000.0}
+    SCALES = 2.0 ** (np.arange(-6, 7) / 4.0)          # 0.35 .. 2.8 in steps of 19%
+
+    def __init__(self, meta, spec, params=None):
+        params = dict(params or {})
+        self.ad = {**self.ADAPT, **(params.pop("adapt", None) or {})}
+        super().__init__(meta, spec, params)
+
+    def reset(self):
+        super().reset()
+        self.__dict__.pop("COIL_WK", None)
+        self.water_scale = 1.0
+        m = len(self.SCALES)
+        self.bank_theta = np.zeros((m, self.nz, self.dim))
+        self.bank_cov = np.broadcast_to(np.eye(self.dim) * 1e3, (m, self.nz, self.dim, self.dim)).copy()
+        self.bank_err = np.zeros(m)
+        self.bank_steps = 0
+        self.sent_recirc = None
+        self.recirc_col = [self.col.get(f"ahs_{a}_recirculation_percentage_command") for a in self.ahus]
+
+    # ------------------------------------------------------------ water constant
+    def _track(self, obs):
+        if np.all(self.flow_col >= 0):
+            flow = obs[self.flow_col]
+            if np.all(np.isfinite(flow) & (flow > 0.01) & (flow < 100.0)):
+                self.heat.max_flow = flow
+        super()._track(obs)
+        if self.bank_steps < int(self.ad["max_steps"]) and self.hist:
+            try:
+                self._check_water()
+            except Exception:                  # the check is insurance: never let it take the tracker down
+                self.bank_steps = int(self.ad["max_steps"])
+
+    def _check_water(self):
+        self.hist[-1]["coils"] = np.stack([self.heat.coil_at(s / self.water_scale) for s in self.SCALES])
+        r = len(self.hist) - 2
+        if r < LAGS + 1 or any("coils" not in self.hist[r - lag] for lag in range(LAGS)):
+            return
+        x = np.repeat(self._features(r)[None], len(self.SCALES), axis=0)
+        for lag in range(LAGS):
+            h = self.hist[r - lag]
+            x[:, :, lag] += (h["coils"] - h["coil"]) / Q_SCALE
+        y = self.hist[r + 1]["T0"] - self.hist[r]["T0"]
+        err = y - np.einsum("mzd,mzd->mz", x, self.bank_theta)
+        Px = np.einsum("mzij,mzj->mzi", self.bank_cov, x)
+        gain = Px / (1.0 + np.einsum("mzi,mzi->mz", x, Px))[..., None]
+        self.bank_theta += gain * err[..., None]
+        self.bank_cov -= gain[..., None] * Px[:, :, None, :]
+        if float(np.mean(self.hist[r]["coil"])) < float(self.ad["heat_w_per_zone"]):
+            return
+        self.bank_err = float(self.ad["fade"]) * self.bank_err + np.mean(np.minimum(err ** 2, 0.25), axis=1)
+        self.bank_steps += 1
+        best = int(np.argmin(self.bank_err))
+        used = int(np.argmin(np.abs(self.SCALES - self.water_scale)))
+        if (best != used and self.bank_steps >= int(self.ad["min_steps"])
+                and self.bank_err[best] < self.bank_err[used]
+                * float(self.ad["ratio" if self.water_scale == 1.0 else "ratio_again"])):
+            self._use_scale(best)
+
+    def _use_scale(self, i):
+        old, new = self.water_scale, float(self.SCALES[i])
+        self.water_scale = new
+        self.COIL_WK = type(self).COIL_WK * new
+        self.heat.kv *= new / old
+        for h in self.hist:
+            if "coils" in h:
+                h["coil"] = h["coils"][i]
+        # The tracker was fitted on the wrong heat: give it this candidate's model and let it arm again.
+        self.theta, self.cov = self.bank_theta[i].copy(), self.bank_cov[i].copy()
+        self.J, self.noise_track, self.armed, self.unsure, self.rows = [], 0.5, False, True, 0
+
+    # ------------------------------------------------------------ recirculation cap
+    def _decide(self, obs):
+        arr = np.asarray(obs, dtype=float).reshape(-1)
+        if self.sent_recirc is not None:
+            for sent, col in zip(self.sent_recirc, self.recirc_col):
+                if sent is None or col is None:
+                    continue
+                seen = float(arr[col])
+                if 0.0 <= seen < sent - 0.02:
+                    self._cap_recirculation(seen)
+        self._plans = []
+        action = super()._decide(obs)
+        self.sent_recirc = self._plans if len(self._plans) == self.na else None
+        return action
+
+    def _dispatch(self, *args):
+        plan = super()._dispatch(*args)
+        self._plans.append(plan["recirc"] if plan["run"] else None)
+        return plan
+
+    def _cap_recirculation(self, cap):
+        self.RECIRCULATION_CAP = cap
+        self.RECIRCULATIONS = np.unique(np.minimum(self.RECIRCULATIONS, cap))[::-1]
+        p, s, r = np.meshgrid(self.PRESSURES, self.SETPOINTS, self.RECIRCULATIONS, indexing="ij")
+        self.grid_p, self.grid_s, self.grid_r = p.ravel(), s.ravel(), r.ravel()
+
+    def experiment_diagnostics(self):
+        return {**super().experiment_diagnostics(), "water_scale": self.water_scale, "recirc_cap": self.RECIRCULATION_CAP}
+
+
+class TunedPolicy(AdaptiveHBD):
     def __init__(self, building_meta_data, action_spec=None):
-        super().__init__(building_meta_data, action_spec, {**REGIME_PARAMS, "tracker": TRACKER})
+        super().__init__(building_meta_data, action_spec, {**REGIME_PARAMS, "tracker": TRACKER, "flush": FLUSH, "warmup": WARMUP})
 
 
 # ---------------------------------------------------------------------------------------------------------------

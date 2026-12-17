@@ -1,0 +1,46 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "4",
+    "--steps",
+    "3456",
+    "--split",
+    "test",
+    "--run",
+    "m60_deep",
+    "--policies",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/d6.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/s1.json",
+    "--scenarios",
+    "*/fairbanks_0205",
+    "*/fairbanks_1126",
+    "*/minneapolis_0205",
+    "*/denver_0205"
+  ],
+  "repo_sha": "cd99c6aefadc4eb41600d28d72cc461f40b582c6",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": null,
+  "splits": [
+    "test"
+  ],
+  "scenarios": [
+    "building_1055/denver_0205",
+    "building_1040/fairbanks_1126",
+    "building_1055/fairbanks_0205",
+    "building_1055/minneapolis_0205",
+    "building_1005/fairbanks_1126",
+    "building_1012/fairbanks_0205",
+    "building_1027/fairbanks_0205",
+    "building_1040/fairbanks_0205",
+    "building_1055/fairbanks_1126",
+    "building_1065/fairbanks_1126"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/d6.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/s1.json"
+  ],
+  "max_steps": 3456,
+  "workers": 4,
+  "started": "2026-12-16T10:04:01"
+}

@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1020/atlanta_1126",
+  "policy": "sbx.analytical.controller.hbd_flush:FlushHBD@results/m6_regime/params/flush_f3.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -2.075058460544369,
+  "mean_reward": -0.0010292948713017704,
+  "score": 0.0010292948713017704,
+  "mean_comfort": -0.00011292033467430908,
+  "mean_elec_cost": -0.00017003030937323853,
+  "mean_gas_cost": -0.0001792195942547008,
+  "mean_elec_carbon": -4.1824037088538815e-05,
+  "mean_gas_carbon": -0.0005253005850579285,
+  "terms_residual_max": 1.3810665250302279e-09,
+  "worst_step_reward": -0.031306229531764984,
+  "num_ahus": 7,
+  "num_zones": 45,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 3.9625839959990117,
+    "policy_init": 0.15301694099980523,
+    "policy": 7.394798789984634,
+    "sim": 102.44917240492214,
+    "reward_terms": 9.181245016072353,
+    "wall": 123.15064603599967
+  }
+}

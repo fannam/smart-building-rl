@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1005/singapore_0604",
+  "policy": "submission.analytical.inference:SafePolicy",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -12.653424134477973,
+  "mean_reward": -0.0062765000667053435,
+  "score": 0.0062765000667053435,
+  "mean_comfort": -9.856319067811465e-06,
+  "mean_elec_cost": -0.00508964477091611,
+  "mean_gas_cost": 0.0,
+  "mean_elec_carbon": -0.001176998879137185,
+  "mean_gas_carbon": 0.0,
+  "terms_residual_max": 1.917826855657445e-09,
+  "worst_step_reward": -0.02976052463054657,
+  "num_ahus": 8,
+  "num_zones": 74,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 4.960264432999793,
+    "policy_init": 0.2198711769997317,
+    "policy": 9.429452647999824,
+    "sim": 139.2240492809915,
+    "reward_terms": 10.92532758901416,
+    "wall": 164.77399246500045
+  }
+}

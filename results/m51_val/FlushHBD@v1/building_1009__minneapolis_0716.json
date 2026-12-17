@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1009/minneapolis_0716",
+  "policy": "sbx.analytical.controller.hbd_flush:FlushHBD@results/m51_flush/params/v1.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -5.39495863414777,
+  "mean_reward": -0.002676070751065362,
+  "score": 0.002676070751065362,
+  "mean_comfort": -8.843022020356423e-06,
+  "mean_elec_cost": -0.0021663436415979187,
+  "mean_gas_cost": 0.0,
+  "mean_elec_carbon": -0.0005008840506101088,
+  "mean_gas_carbon": 0.0,
+  "terms_residual_max": 8.872542717891507e-10,
+  "worst_step_reward": -0.010400529950857162,
+  "num_ahus": 8,
+  "num_zones": 75,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 6.9713361140002235,
+    "policy_init": 0.35508564099927753,
+    "policy": 13.478984797008707,
+    "sim": 207.42250338495433,
+    "reward_terms": 21.293971108035294,
+    "wall": 249.56405677900057
+  }
+}

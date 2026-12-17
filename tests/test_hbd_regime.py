@@ -24,7 +24,7 @@ def test_param_files_resolve(path):
     """The shipped regime files load through the same path sbx.evaluate uses on Vertex."""
     resolve(f"sbx.analytical.controller.hbd_regime:RegimeHBD@{path}")
     cfg = json.loads(path.read_text())["params"]
-    assert set(cfg) <= {"mild", "cold", "threshold_c", "tau_hours", "hysteresis_k"}
+    assert set(cfg) <= {"mild", "cold", "threshold_c", "tau_hours", "hysteresis_k", "tracker", "holiday", "flush"}
 
 
 def _first_shipped_scenario():

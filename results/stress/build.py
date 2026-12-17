@@ -16,6 +16,7 @@ VARIANTS = {
     "vav1": [(r"^vav_max_air_flowrate = .*$", "vav_max_air_flowrate = 1.0")],
     "vav4": [(r"^vav_max_air_flowrate = .*$", "vav_max_air_flowrate = 4.0")],
     "wat05": [(r"^vav_reheat_water_flowrate = .*$", "vav_reheat_water_flowrate = 0.054")],
+    "wat06": [(r"^vav_reheat_water_flowrate = .*$", "vav_reheat_water_flowrate = 0.065")],
     "wat2": [(r"^vav_reheat_water_flowrate = .*$", "vav_reheat_water_flowrate = 0.216")],
     "fan6": [(r"^fan_efficiency = .*$", "fan_efficiency = 0.6")],
     "rec5": [(r"^max_recirculation = .*$", "max_recirculation = 0.5")],

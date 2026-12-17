@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1075/atlanta_0312",
+  "policy": "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/push05.json",
+  "max_steps": 2460,
+  "steps": 2460,
+  "terminated_naturally": false,
+  "total_reward": -10.777596642767094,
+  "mean_reward": -0.00438113684665329,
+  "score": 0.00438113684665329,
+  "mean_comfort": -2.474805700059229e-05,
+  "mean_elec_cost": -0.00022672187415463283,
+  "mean_gas_cost": -0.00100953675175331,
+  "mean_elec_carbon": -5.4067184057991365e-05,
+  "mean_gas_carbon": -0.0030660629145931114,
+  "terms_residual_max": 3.9503779136751405e-09,
+  "worst_step_reward": -0.09034743905067444,
+  "num_ahus": 6,
+  "num_zones": 53,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 5.03273407800225,
+    "policy_init": 0.196060980000766,
+    "policy": 15.440190192919545,
+    "sim": 165.25758940807646,
+    "reward_terms": 17.661531092922814,
+    "wall": 203.61030510199998
+  }
+}

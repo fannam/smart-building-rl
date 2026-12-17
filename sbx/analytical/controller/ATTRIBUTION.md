@@ -81,3 +81,22 @@ Cell 3 is also a working example of the **real Kaggle submission wiring**, which
 1. Get it running locally against the starter kit and score it on all 30 training scenarios, recording the comfort/energy/carbon breakdown and runtime for each scenario.
 2. Use it as the score to beat and as a safe fallback submission.
 3. Candidate improvements: residual RL or learned corrections on top of its actions, better tuning of `comfort_cost` and margins on generated buildings, and a faster implementation.
+
+---
+
+# Current base (since December 2026): Heat-Balance Dispatch (`HeatBalanceDispatchPolicy`)
+
+> **Attribution: not our work.** Every current submission (RegimeHBD, the occupancy tracker, night flushing) is built on
+> the public Kaggle notebook *Smart Buildings: Heat-Balance Dispatch + Thermal Occupancy Sensing*, written by another
+> competitor. Local copy: `results/baselines/smartbuildingbynmindui.ipynb` (notebook run 2026-12-01; public score
+> 0.00953). Ported to `hbd.py`; the submission notebook embeds it unmodified and credits it in its first cell.
+
+| Part | Whose |
+|---|---|
+| `HeatBalanceDispatchPolicy`: zone observer, dispatch, own occupancy sensing (`hbd.py`) | notebook author |
+| Tuned constants, regime switch (`hbd_regime.py`) | ours |
+| Zone heat replica and occupancy tracker (`zone_heat.py`, `hbd_tracked.py`) | ours |
+| Night flushing (`hbd_flush.py`), warm-up shape (`hbd_warmup.py`) | ours |
+
+**Still to do by hand, before the final submission:** the notebook file holds no URL, author name or license. Record its
+Kaggle link, author and license here, and check that the license allows reuse in a prize-eligible entry.

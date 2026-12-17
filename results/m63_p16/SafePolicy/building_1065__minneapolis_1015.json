@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1065/minneapolis_1015",
+  "policy": "submission.analytical.inference:SafePolicy",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -3.529767428211926,
+  "mean_reward": -0.0017508767005019474,
+  "score": 0.0017508767005019474,
+  "mean_comfort": -5.83984017838747e-06,
+  "mean_elec_cost": -0.00021267176526971272,
+  "mean_gas_cost": -0.00035466732759584956,
+  "mean_elec_carbon": -4.992278623586948e-05,
+  "mean_gas_carbon": -0.0011277749622982554,
+  "terms_residual_max": 2.8867008505795155e-09,
+  "worst_step_reward": -0.04892432317137718,
+  "num_ahus": 10,
+  "num_zones": 93,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 4.903332097999737,
+    "policy_init": 0.23807102000046143,
+    "policy": 9.094470667007045,
+    "sim": 149.10211201300353,
+    "reward_terms": 12.162950341989017,
+    "wall": 175.51512566600013
+  }
+}
