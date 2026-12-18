@@ -845,6 +845,8 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
     prior; kit +0.67%, slightly high: denver_8 was compared with a non-p12 baseline). Not submitted yet.
   - Remaining losses: losing nights cancel ≈ a fifth of the net gain (p13, 8 kit scenarios: −10.3 against +51.7 net, in
     % of each scenario's score); ≈ 45% of that is flushing before public holidays, the rest mostly sudden cool days.
+- **Public (Dec 17): p14 (sha fd3e89a0) 0.00910, new best** (p12 0.00919): -1.0%, against +1.13% on the 30-day kit. Night
+  flushing transfers at about 0.9x.
 - **Weaknesses pass (Dec 16-17): p15, p16.** All comparisons: `python results/m61_final.py`.
   - **p14 on the full kit.** The 14 scenarios so far run for 4 days only were completed: p14 vs p12 is **+1.13% plain, +2.07% mean,
     17 better, 1 worse** (singapore_8 -0.28). The earlier "unchanged" was wrong: flushing starts later in the month (singapore_1 +2.9).
@@ -871,6 +873,59 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   - Candidates: **p16** `results/probes/p16_warmup` (sha c08df15f), same without the plant check `p15_warmup` (sha 844c8384). Not submitted.
   - Still open in deep cold: weekdays want a slightly shorter lead (x0.7: 0.1-2%), holidays are invisible, and the tracker is off below -10 C.
   - 9 local simulator processes ended in a WSL restart: keep to 4.
+- **Where p16 still loses (Dec 17, `results/m64_loss.py`, kit 30 d).** Gas 51%, electricity 48%, comfort 1%. Heating scenarios (10) 52% of
+  the total, 62% of it at 03-09 h; cooling scenarios (16) 45%, 81% of it at 07-19 h. fairbanks_1 + fairbanks_8 = 32%.
+  - Closed: **holidays** cost 1.75%, but 1.2% is before 06:00 and the 15-minute empty check leaves only 0.05% after it. **Shorter weekday
+    lead:** x0.7 on every Tue-Fri gives -0.9 to +0.75% by scenario (m57_day); only clairvoyant picking gains.
+  - Tracker vs true occupancy (15 kit scenarios): +1.51 of +2.63% plain; over half of what is left is fairbanks_1/8, where it is off.
+  - Not measured yet: per-zone staggered warm-up (`rate` in hbd_warmup, m54 z07-z25 never ran).
+- **Full-day study on p16 (Dec 17, `results/m65_day.sh`, `m65_read.py`): daytime cooling is closed.** Whole-day oracle with 46 h of
+  lookahead, 12 scenarios, daytime arms (pre-cooling, drifting, late release, water temperature, economiser weight, recirculation).
+  Best possible pick per day: hot scenarios +0.02 to +0.08% (phoenix_3/4/5, singapore_3, atlanta_5). Cold or mixed: fairbanks_8 +0.35,
+  fairbanks_1 +0.42, atlanta_8 +0.90, denver_3 +1.23, denver_5 +1.63, fairbanks_2 +2.80, 1004/fairbanks_0129 +0.15. In denver_3 and atlanta_8
+  one fixed choice, a shorter morning lead, gives more than that (+1.63, +1.05).
+  - Joint operating point (pressure x supply temperature x recirculation) on a finer grid: 0 to 0.36% by the controller's own model. Closed.
+  - Air-handler floor flow to released zones is 40% of phoenix_4's cooling cost at 16-19 h, but switching handlers on and off only while
+    zones are released (`hbd_pulse.py`, m66) loses 0.25 to 1.21%. Closed.
+- **Simulator behaviour: occupancy repeats (Dec 17, `sbx/analytical/oracle/future_occ.py`, `results/m67_future.log`). NOT USED.**
+  `RandomizedArrivalDepartureOccupancy` has a default seed (17321) that the scenario configs do not override: each kit building has the same
+  arrivals and departures, day for day, in all 5 climates. Value over p16, 5 days, arrivals known 1 h ahead: phoenix_4 +3.5%, singapore_8
+  +2.5, denver_5 +8.8, fairbanks_8 +10.5, fairbanks_1 +13.4, atlanta_8 +25.0. Enough to explain the gap to the leader, but whether anyone uses
+  it is a guess. Replaying the seed would be hard-coding a hidden property (see the rules notes, 3.3). **Decided Dec 18: not used, it is
+  cheating.**
+- **Neighbour-aware tracker (Dec 17, `neighbors`, `pulse_ar`, `zone_noise` in hbd_tracked; m68).** In deep cold the tracker mistook a
+  neighbour whose heat was switched off for an occupant leaving, so it was off below -10 C. Each zone's model now also sees its neighbours'
+  temperature change, weighted by shared wall length from the floor plan. Event accuracy, fairbanks_1: arrivals 87 -> 97%, departures 95 -> 98%.
+  - First version failed on the first Monday (singapore_3 -2.9%): one idle Sunday cannot teach the neighbour terms. They are alike in six
+    buildings (0.035, 0, 0.004), so they start there with a tight prior. Second failure: fairbanks_1 day 16 (-1.1%), where a few zones are
+    ~20x noisier than the rest; `zone_noise` keeps a noise level per zone and does not release a zone that stands out.
+  - **Kit 30 d vs p16 (`w2`): +0.35% plain, +0.25% mean, 23 better, 2 worse, worst -0.09** (phoenix_3).
+- **Shorter lead on easy mornings (Dec 17, `easy*` in hbd_warmup; m69).** Lead x0.55 when the median heating gap stays below 5 K and the outside
+  air above 0 C, both judged by the worst value since closing. Validation, denver + atlanta, 16 x 7 d: +0.39% plain, +0.73% mean, 9 better, 3 worse
+  (worst -0.9). The first version had neither the 0 C limit nor the memory: at -40 C the gap fell below 5 K during the ramp, the lead was cut
+  and the heating switched on and off (1027/fairbanks_0205 -1.4%, a test scenario: the limit was chosen after seeing it).
+- **Air-handler coordination (Dec 18): closed, no lever.** Handlers share only the hot-water loop (pump 0.2% of the score,
+  `results/energy/h2mild_30d.json`; boiler standing loss tiny next to the heat delivered) and the walls between their zones. Each
+  handler's return air is from its own zones, and the cooling COP is constant (`air_handler.py`, `simulator_flexible_floor_plan.py`
+  `_recirculation_temps`). Through walls: heated zones sit at the lower limit and cooled ones at the upper, so heat already flows from
+  cooled to heated zones, which helps both. Within one handler the operating point is already chosen jointly for all its zones.
+- **Candidate p17 (Dec 17) = p16 + neighbour-aware tracker + easy-morning lead.** `results/probes/p17_neighbors` (sha 8665bfac), built by
+  `results/m70_build_p17.sh` from `results/m54_warmup/params/w6.json`; run `results/m70_p17.sh`, read `results/m70_read.py`. The built file itself was
+  evaluated:
+  - Kit 30 d: vs p16 **+0.49% plain, +0.65% mean, 25 better, 1 worse** (phoenix_3 -0.08); vs p14 +1.37% plain (phoenix_1 -0.61, the rest >= -0.08).
+  - Unseen test split, 56 x 7 d: vs p16 **+1.13% plain (+0.98 without its 3 best), 51 better, 3 worse, worst -0.20**; vs p14 +1.38%. Two of the
+    largest gains (1020/atlanta_1126 +13%, 1012/singapore_0716 +11%) are p16 releasing an occupied zone, which the new tracker does not.
+  - **Public (Dec 18): 0.00898, new best** (p14 0.00910, -1.3%). Predicted 0.00898 from p14 less the 1.37% kit gain: kit gains keep
+    transferring at about 1x.
+  - Next: the 0 C limit looks too cautious. The first build without it (sha 7938e66e) was 0.21% better on the test split. Choose the limit on
+    validation in cold climates (`results/m71_easycold` was started for that and stopped), not on the test split.
+- **Easy-morning outdoor limit (Dec 18, `results/m73_read.py`; m73 cold months 18 x 7 d, m69 denver/atlanta 16 x 7 d; validation only).**
+  All with the hold, vs d6: cold months 0 C +0.03% plain (4 better / 0 worse), -10 C +0.05, **none +0.11 (8 / 0)**; denver/atlanta 0 C +0.39,
+  -10 C +0.48, **none +0.48 (10 / 2, worst 1075/atlanta_0312 -0.96, as with every variant)**. The hold was the fix; the limit only cost.
+  -> **p18** = p17 with `easy_out` None, `results/probes/p18_easy` (sha e48e984f), built by `results/m74_build_p18.sh`; check `results/m74_p18.sh`, read `results/m74_read.py`.
+  - Built p18 vs built p17, heating scenarios only (hot ones are p17 by construction): test 40 x 7 d **+0.13% plain, 10 better, 2 worse
+    (worst 1012/minneapolis_0319 -0.18)**; kit 18 x 30 d **+0.01% plain, 6 better, 2 worse (fairbanks_1, denver_8 -0.12)**. vs p16 on the
+    40 test scenarios +1.30%. Expected public: within rounding of p17's 0.00898. Not submitted.
 - **Duty-cycled air handlers (Dec 16): dead end.** `hbd_cycle.py` overshoots inside the band so the handler can switch off
   for 1–4 steps and skip the damper-floor ventilation: 6 kit scenarios × 2 d, 0 to −6%. Floor flow mostly removes surplus
   gains, and zones with real heating need cannot coast for one step.

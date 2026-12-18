@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--policies",
+    "sbx.analytical.controller.hbd_pulse:PulseHBD@results/m66_pulse/params/f.json",
+    "sbx.analytical.controller.hbd_pulse:PulseHBD@results/m66_pulse/params/g.json",
+    "sbx.analytical.controller.hbd_pulse:PulseHBD@results/m66_pulse/params/h.json",
+    "sbx.analytical.controller.hbd_pulse:PulseHBD@results/m66_pulse/params/i.json",
+    "--scenarios",
+    "building_train_8/phoenix_4",
+    "--workers",
+    "4",
+    "--steps",
+    "1440",
+    "--run",
+    "m66_pulse"
+  ],
+  "repo_sha": "ca87caa627f81de141e7b4f81ba27c4266a7650b",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/starter-kit/smart_buildings/training_scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_train_8/phoenix_4"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_pulse:PulseHBD@results/m66_pulse/params/f.json",
+    "sbx.analytical.controller.hbd_pulse:PulseHBD@results/m66_pulse/params/g.json",
+    "sbx.analytical.controller.hbd_pulse:PulseHBD@results/m66_pulse/params/h.json",
+    "sbx.analytical.controller.hbd_pulse:PulseHBD@results/m66_pulse/params/i.json"
+  ],
+  "max_steps": 1440,
+  "workers": 4,
+  "started": "2026-12-17T05:52:30"
+}

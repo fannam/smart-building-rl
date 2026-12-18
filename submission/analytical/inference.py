@@ -834,12 +834,14 @@ LAGS = 3          # heat and temperature lags
 BASELINE = 3      # rows the pulse is measured against
 Q_SCALE = 1000.0  # W -> kW keeps the least-squares well conditioned
 T_REF = 293.15
+WALL_PRIOR = (0.035, 0.0, 0.004)     # neighbours' change this step, the step before, and the gap to them
+WALL_PRIOR_P = (5.0, 2.0, 0.3)       # their prior variance in units of the model's noise variance
 
 
 class TrackedRegimeHBD(RegimeHBD):
     TRACKER = {"mode": "gone+never", "never_hour": 12.0, "warmup_rows": 288, "max_noise": 0.25, "forget": 1.0,
                "min_margin": 0.3, "cold_off": True, "heating_off": False,
-               "min_outside_c": 0.0}
+               "min_outside_c": 0.0, "neighbors": False, "pulse_ar": None, "zone_noise": None}
 
     def __init__(self, meta, spec, params=None):
         params = dict(params or {})
@@ -851,9 +853,11 @@ class TrackedRegimeHBD(RegimeHBD):
         super().reset()
         n = self.nz
         self.heat = ZoneHeat(self._meta_for_heat, self.zones)
-        self.dim = LAGS + LAGS + 4 + 3
+        self.wall = self._shared_walls(self._meta_for_heat.get("zone_map")) if self.tracker_cfg["neighbors"] else None
+        self.dim = LAGS + LAGS + 4 + 3 + (3 if self.wall is not None else 0)
         self.theta = np.zeros((n, self.dim))
         self.cov = np.repeat(np.eye(self.dim)[None] * 1e3, n, axis=0)
+        self._wall_prior(self.theta, self.cov)
         self.hist = []                     # per obs: dict(T0, G, Ts, coil, fr, out, count)
         self.people = []                   # per row: occupants assumed in the heat regressor
         self.J = []                        # per row: prediction error in person units
@@ -872,12 +876,70 @@ class TrackedRegimeHBD(RegimeHBD):
         self.day_events = self.day_unsure = 0
         self.last_unsure_rate = None             # share of ambiguous events on the last working day
         self.parent_state = None
+        self.zone_abs = np.full(n, 0.1)                    # zone_noise: running mean |pulse| of each zone
+        self.noisy = np.zeros(n, dtype=bool)               # zone_noise: zones too noisy to judge now or today
+        self.loud_steps = np.zeros(n)
         self.unlocated = 0                                 # mht: arrivals no zone clearly showed today
         self.suspect = np.zeros(n, dtype=bool)             # mht: zones such an arrival may have gone to
         self.hyps = [(0.0, np.zeros(n), np.zeros(n))]   # mht: (log weight, per-zone count, arrivals today)
         self.tstats = {"rows": 0, "events": 0, "fallbacks": 0, "trusted_rows": 0, "unsure_events": 0}
 
     # ------------------------------------------------------------ tracker
+    def _shared_walls(self, zone_map, reach=5):
+        """(nz, nz) share of each zone's inner walls that borders each other zone, or None if the map does not fit.
+        Rooms are the connected regions of zeros, numbered in row-major order of their first cell."""
+        if hasattr(self, "_walls"):
+            return self._walls
+        self._walls = None
+        try:
+            free = np.asarray(zone_map) == 0
+            rows, cols = free.shape
+            # union of horizontal runs: fast enough for large plans without scipy
+            start = free & ~np.pad(free, ((0, 0), (1, 0)))[:, :-1]
+            run = np.where(free, np.cumsum(start.ravel()).reshape(free.shape), 0)
+            parent = np.arange(int(run.max()) + 1)
+
+            def find(i):
+                while parent[i] != i:
+                    parent[i] = parent[parent[i]]
+                    i = parent[i]
+                return i
+
+            touch = free[1:] & free[:-1]
+            for a, b in np.unique(np.stack([run[:-1][touch], run[1:][touch]], 1), axis=0):
+                a, b = find(a), find(b)
+                if a != b:
+                    parent[max(a, b)] = min(a, b)      # the root is the first run in row-major order
+            root = np.array([find(i) for i in range(len(parent))])
+            rooms = np.unique(root[1:])
+            if len(rooms) != self.nz:
+                return None
+            number = np.zeros(len(parent), dtype=int)
+            number[rooms] = np.arange(1, self.nz + 1)
+            label = np.where(free, number[root[run]], 0)
+            share = np.zeros((self.nz, self.nz))
+            for grid in (label, label.T):
+                for gap in range(2, reach + 1):
+                    a, b = grid[:-gap], grid[gap:]
+                    ok = (a > 0) & (b > 0) & (a != b)
+                    for k in range(1, gap):
+                        ok &= grid[k:k - gap] == 0
+                    np.add.at(share, (a[ok] - 1, b[ok] - 1), 1.0 / (gap - 1))
+            order = [int(z.rsplit("_", 1)[1]) - 1 for z in self.zones]
+            share = (share + share.T)[np.ix_(order, order)]
+            self._walls = share / np.maximum(share.sum(axis=1, keepdims=True), 1e-9)
+        except Exception:
+            self._walls = None
+        return self._walls
+
+    def _wall_prior(self, theta, cov):
+        """One idle Sunday cannot teach the neighbour terms; they are alike in all buildings (PLAN.md, Dec 17): start there."""
+        if self.wall is None:
+            return
+        theta[..., -3:] = WALL_PRIOR
+        for j, p in enumerate(WALL_PRIOR_P):
+            cov[..., self.dim - 3 + j, self.dim - 3 + j] = p
+
     def _features(self, r):
         h = self.hist
         q = []
@@ -890,6 +952,8 @@ class TrackedRegimeHBD(RegimeHBD):
         t0 = h[r]["T0"]
         others = (t0.sum() - t0) / max(self.nz - 1, 1) - T_REF
         rest = [np.full(self.nz, h[r]["out"] - T_REF), others, np.ones(self.nz)]
+        if self.wall is not None:
+            rest += [self.wall @ (h[r + 1]["T0"] - t0), self.wall @ (t0 - h[r - 1]["T0"]), self.wall @ t0 - t0]
         return np.stack(q + t + fr + rest, axis=1)      # (nz, dim)
 
     def _track(self, obs):
@@ -921,11 +985,12 @@ class TrackedRegimeHBD(RegimeHBD):
         self.J.append(J)
         self.J_raw = J
         if len(self.J) > BASELINE + 1:
-            pulse = J - np.mean(self.J[-1 - BASELINE:-1], axis=0)
+            ar = self.tracker_cfg["pulse_ar"]
+            pulse = J - (np.mean(self.J[-1 - BASELINE:-1], axis=0) if ar is None else float(ar) * self.J[-2])
             dC = self.hist[r]["count"] - self.hist[r - 1]["count"]
+            step = np.zeros(self.nz)
             if np.isfinite(dC) and dC != 0:
                 k = int(round(abs(dC)))
-                step = np.zeros(self.nz)
                 if dC > 0:
                     # Arrival evidence per zone today: a zone that lost an arrival to a neighbour still shows a pulse.
                     self.arrival_evidence = np.maximum(self.arrival_evidence, pulse)
@@ -979,7 +1044,18 @@ class TrackedRegimeHBD(RegimeHBD):
                     self.nhat = np.maximum(self.nhat + step, 0)
             elif np.isfinite(dC):
                 self.noise_track = 0.98 * self.noise_track + 0.02 * float(np.median(np.abs(pulse)))
+            limit = self.tracker_cfg["zone_noise"]
+            if limit is not None:
+                calm = step == 0                          # zones the event is not credited to still tell their noise
+                self.zone_abs[calm] += 0.05 * (np.minimum(np.abs(pulse[calm]), 3.0) - self.zone_abs[calm])
+                # Only a zone that stands out: the plant's first start upsets every zone's model at once.
+                # Blocked while it lasts, and for the day after 3 h of it (a start-up burst passes sooner).
+                loud = self.zone_abs > max(float(limit), 4.0 * float(np.median(self.zone_abs)))
+                self.loud_steps += loud
+                self.noisy = loud | (self.loud_steps >= 36)
             if self.hist[r]["count"] == 0:
+                self.noisy[:] = False
+                self.loud_steps[:] = 0
                 self.nhat[:] = 0
                 self.unsure = False
                 self.blocked[:] = False
@@ -1012,6 +1088,9 @@ class TrackedRegimeHBD(RegimeHBD):
         cfg = self.tracker_cfg["mht"]
         sigma = max(float(cfg.get("sigma_min", 0.12)), float(cfg.get("sigma_scale", 1.5)) * self.noise_track / 0.674)
         eps, wide = float(cfg.get("eps", 0.05)), float(cfg.get("wide", 0.6))
+        if self.tracker_cfg["zone_noise"] is not None:
+            sigma = np.maximum(sigma, 1.25 * self.zone_abs)        # mean |x| -> standard deviation
+            wide = np.maximum(wide, 3.0 * sigma)
         width, keep = int(cfg.get("branch", 6)), int(cfg.get("keep", 64))
         cap = self._capacity() if cfg.get("cap_hard", True) else np.inf
 
@@ -1153,6 +1232,8 @@ class TrackedRegimeHBD(RegimeHBD):
             # occupant whose arrival went to another zone: one such release cost a month's gain (PLAN.md Dec 12).
             short = self.arrived < self._capacity()
             gone &= ~(short & (self.extra_evidence >= float(self.tracker_cfg["extra_max"])))
+        if self.tracker_cfg["zone_noise"] is not None:
+            gone &= ~self.noisy
         if self.tracker_cfg.get("clear_release"):
             # As many clear departures as the zone's capacity: empty for the day, even if an ambiguous event blocked it.
             gone |= self.clear_departures >= self._capacity()
@@ -1163,6 +1244,8 @@ class TrackedRegimeHBD(RegimeHBD):
                              & (self.arrival_evidence < float(self.tracker_cfg["min_margin"])))
             else:
                 gone |= ~self.entered & ~self.blocked & (self.arrival_evidence < float(self.tracker_cfg["min_margin"]))
+        if self.tracker_cfg["zone_noise"] is not None:
+            gone &= ~self.noisy
         # Never release less than the parent would on its own: blocked or untracked zones keep its own releases.
         own_released, own_leaving, own_day_off = self.parent_state
         if own_leaving and not own_day_off:
@@ -1172,7 +1255,7 @@ class TrackedRegimeHBD(RegimeHBD):
         self.day_off = False
 
 
-TRACKER = {'extra_max': 0.3, 'heating_off': False, 'keep_armed': True, 'mht': {'delta': 0.02, 'suspect_band': 0.3}, 'min_outside_c': -10.0, 'mode': 'gone+never', 'never_hour': 13.0, 'warmup_rows': 200}
+TRACKER = {'cold_off': False, 'extra_max': 0.3, 'heating_off': False, 'keep_armed': True, 'mht': {'delta': 0.02, 'suspect_band': 0.3}, 'min_outside_c': -99.0, 'mode': 'gone+never', 'neighbors': True, 'never_hour': 13.0, 'pulse_ar': 0.3, 'warmup_rows': 200, 'zone_noise': 0.35}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1311,7 +1394,8 @@ LEADS = ("LEAD_BASE_HOURS", "LEAD_HOURS_PER_K", "LEAD_MIN_HOURS", "LEAD_MAX_HOUR
 
 class WarmupHBD(FlushHBD):
     WARMUP = {"slack": 3.0, "lead": 1.0, "push": 1.0, "rate": 0.0, "slack_high": 3.0,
-              "deep_k": 0.0, "deep_from": 12.0, "deep_max": 12.0}
+              "deep_k": 0.0, "deep_from": 12.0, "deep_max": 12.0, "easy": 1.0, "easy_gap": 5.0,
+              "easy_out": None, "easy_hold": False}
 
     def __init__(self, meta, spec, params=None):
         params = dict(params or {})
@@ -1321,11 +1405,28 @@ class WarmupHBD(FlushHBD):
     def reset(self):
         super().reset()
         self.deep_gap = 0.0
+        self.night_gap, self.night_out = 0.0, np.inf
+
+    def _outside_c(self, obs):
+        col = next((c for c in self.outside_col if c is not None), None)
+        return self._kelvin(obs[col], "outside_air_temperature_sensor", 290.0) - 273.15 if col is not None else 16.85
 
     def _targets(self, obs, estimate, hour, day):
         keep = {k: getattr(self, k) for k in LEADS}
         for k, v in keep.items():
             setattr(self, k, v * float(self.wu["lead"]))
+        if self.wu["easy"] != 1.0:
+            gap, out = float(np.median(self.comfort[0] - estimate)), self._outside_c(obs)
+            if self.wu["easy_hold"]:
+                shut = obs[self.now_col] <= 0.5 if self.now_col is not None else not self.day_start <= hour < self.day_end
+                self.night_gap, self.night_out = (max(self.night_gap, gap), min(self.night_out, out)) if shut else (0.0, np.inf)
+                worst_gap, out = self.night_gap, self.night_out
+            else:
+                worst_gap = gap
+            limit = self.wu["easy_out"]
+            if gap > 0.0 and worst_gap < float(self.wu["easy_gap"]) and (limit is None or out > float(limit)):
+                for k in LEADS:
+                    setattr(self, k, getattr(self, k) * float(self.wu["easy"]))
         if self.wu["deep_k"]:
             idle = obs[self.now_col] <= 0.5 if self.now_col is not None else not self.day_start <= hour < self.day_end
             self.deep_gap = max(self.deep_gap, float(np.median(self.comfort[0] - estimate))) if idle else 0.0
@@ -1362,7 +1463,7 @@ class WarmupHBD(FlushHBD):
         return low, high, now, engaged
 
 
-WARMUP = {'deep_k': 0.6, 'slack': 1.0}
+WARMUP = {'deep_k': 0.6, 'easy': 0.55, 'easy_hold': True, 'easy_out': None, 'slack': 1.0}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1385,6 +1486,7 @@ class AdaptiveHBD(WarmupHBD):
         m = len(self.SCALES)
         self.bank_theta = np.zeros((m, self.nz, self.dim))
         self.bank_cov = np.broadcast_to(np.eye(self.dim) * 1e3, (m, self.nz, self.dim, self.dim)).copy()
+        self._wall_prior(self.bank_theta, self.bank_cov)
         self.bank_err = np.zeros(m)
         self.bank_steps = 0
         self.sent_recirc = None

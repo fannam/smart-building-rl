@@ -1,0 +1,6 @@
+building_train_1/fairbanks_1             base 0.04809 oracle 0.04788 gain +0.42%  ['lead0.7', 'lead1.5', 'lead0.7', 'base', 'base', 'rate.3']  3140s
+building_train_8/fairbanks_8             base 0.01882 oracle 0.01875 gain +0.35%  ['cw.4', 'hw345', 'cw.4', 'lead0.7', 'cw.4', 'cw.4']  2166s
+building_train_2/fairbanks_2             base 0.01256 oracle 0.01221 gain +2.80%  ['rate.3', 'lead0.7', 'lead0.7', 'lead0.7', 'base', 'hw315']  5715s
+building_train_7/atlanta_8               base 0.00507 oracle 0.00503 gain +0.90%  ['cw.4', 'lead0.7', 'lead0.7', 'lead0.7', 'lead0.7', 'lead0.7']  2299s
+building_train_5/denver_3                base 0.00320 oracle 0.00316 gain +1.23%  ['lead0.7', 'rate.7', 'rate.7', 'lead0.7', 'lead0.7', 'lead0.7']  4285s
+a/scenarios/building_1004/fairbanks_0129 base 0.05297 oracle 0.05289 gain +0.15%  ['cw2.5', 'rate.7', 'base', 'hw345', 'base', 'cw2.5']  6455s

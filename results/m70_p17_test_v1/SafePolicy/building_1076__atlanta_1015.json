@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1076/atlanta_1015",
+  "policy": "results.probes.p17_neighbors.inference:SafePolicy",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -4.666895031899912,
+  "mean_reward": -0.0023149280912201945,
+  "score": 0.0023149280912201945,
+  "mean_comfort": -1.5159872259542566e-05,
+  "mean_elec_cost": -0.000745445785408057,
+  "mean_gas_cost": -0.0003285218792673251,
+  "mean_elec_carbon": -0.00017562126840244102,
+  "mean_gas_carbon": -0.001050179246817441,
+  "terms_residual_max": 4.067762446324785e-09,
+  "worst_step_reward": -0.08328329771757126,
+  "num_ahus": 3,
+  "num_zones": 30,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 4.215568132000044,
+    "policy_init": 0.25085671299893875,
+    "policy": 10.846951513969543,
+    "sim": 117.60871290110663,
+    "reward_terms": 10.399901981953008,
+    "wall": 143.3386438259986
+  }
+}

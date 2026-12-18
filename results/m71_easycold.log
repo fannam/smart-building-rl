@@ -1,0 +1,7 @@
+48 jobs (0 already done), 2 workers, steps=1152 -> /home/fannam/workspace/smart-building-rl/results/m71_easycold
+[1/48] WarmupHBD@d6     building_1009/fairbanks_1008   score=0.00523 steps=1152 wall=138s sim=112s policy=5.9s (138s elapsed)
+[2/48] WarmupHBD@d6     building_1004/fairbanks_0129   score=0.04226 steps=1152 wall=200s sim=166s policy=7.6s (200s elapsed)
+[3/48] WarmupHBD@d6     building_1019/fairbanks_0423   score=0.00529 steps=1152 wall=95s sim=76s policy=6.8s (233s elapsed)
+[4/48] WarmupHBD@d6     building_1026/fairbanks_0716   score=0.00189 steps=1152 wall=117s sim=95s policy=6.9s (316s elapsed)
+[5/48] WarmupHBD@d6     building_1035/fairbanks_0604   score=0.00068 steps=1152 wall=130s sim=103s policy=8.8s (363s elapsed)
+[6/48] WarmupHBD@d6     building_1063/fairbanks_1119   score=0.02674 steps=1152 wall=154s sim=127s policy=7.1s (517s elapsed)

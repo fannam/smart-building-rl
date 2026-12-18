@@ -1,0 +1,6 @@
+building_train_1/phoenix_5               base 0.01039 oracle 0.01039 gain +0.04%  ['base', 'ew1.6', 'base', 'base', 'ew1.6']  2713s
+building_train_8/phoenix_4               base 0.00737 oracle 0.00737 gain +0.05%  ['cw.4', 'base', 'ew1.6', 'cw.4', 'cw.4']  1840s
+building_train_4/singapore_3             base 0.00555 oracle 0.00555 gain +0.08%  ['lead0.7', 'base', 'lead0.7', 'cw2.5', 'ew1.6']  3522s
+building_train_4/atlanta_5               base 0.00452 oracle 0.00452 gain +0.02%  ['lead0.7', 'base', 'base', 'cw.4', 'ew1.6']  3521s
+building_train_7/phoenix_3               base 0.00341 oracle 0.00341 gain +0.03%  ['ew1.6', 'cw.4', 'lead0.7', 'cw2.5', 'lead0.7']  1976s
+building_train_7/denver_5                base 0.00154 oracle 0.00151 gain +1.63%  ['night_ac', 'night_ac', 'lead0.7', 'lead0.7', 'base']  1959s

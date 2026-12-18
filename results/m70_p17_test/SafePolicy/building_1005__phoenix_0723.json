@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1005/phoenix_0723",
+  "policy": "results.probes.p17_neighbors.inference:SafePolicy",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -19.719917397014797,
+  "mean_reward": -0.009781705058043055,
+  "score": 0.009781705058043055,
+  "mean_comfort": -1.4410397531966383e-05,
+  "mean_elec_cost": -0.007940292642912829,
+  "mean_gas_cost": 0.0,
+  "mean_elec_carbon": -0.0018270018727959464,
+  "mean_gas_carbon": 0.0,
+  "terms_residual_max": 3.2159378007823314e-09,
+  "worst_step_reward": -0.05247993394732475,
+  "num_ahus": 8,
+  "num_zones": 74,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 9.67674926700056,
+    "policy_init": 0.6340216419994249,
+    "policy": 16.07264194002346,
+    "sim": 194.93823933492968,
+    "reward_terms": 16.896671761092875,
+    "wall": 238.2456202350004
+  }
+}

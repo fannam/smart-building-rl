@@ -8,7 +8,12 @@ params["warmup"] = {"slack": 3,      # steps before the start at which the ramp 
                     "rate": 0.0,     # K per step: each zone starts only when its own gap needs it (0: all together)
                     "slack_high": 3, # the same slack for the cooling ramp down to the upper limit
                     "deep_k": 0.0,   # hours of lead per kelvin by which the median zone's gap exceeds `deep_from`
-                    "deep_from": 12.0, "deep_max": 12.0}
+                    "deep_from": 12.0, "deep_max": 12.0,
+                    "easy": 1.0,     # multiplies the lead on mornings whose median heating gap is below `easy_gap` K
+                    "easy_gap": 5.0,
+                    "easy_out": None,     # ... and whose outside air is above this (C)
+                    "easy_hold": False}   # judge both by the worst value since the last closing, so that a ramp under
+                                          # way never loses its lead when the gap falls below `easy_gap`
 `deep_*` is for mornings after a cold weekend (PLAN.md, Dec 16: whole-day oracle): the building mass has cooled with the
 air, and HBD's lead (50 min in the mild set, at most 3 h in the cold one) leaves zones cold for hours after the start.
 The gap is the largest seen since the last closing, so the lead does not shrink as the zones warm.
@@ -25,7 +30,8 @@ LEADS = ("LEAD_BASE_HOURS", "LEAD_HOURS_PER_K", "LEAD_MIN_HOURS", "LEAD_MAX_HOUR
 
 class WarmupHBD(FlushHBD):
     WARMUP = {"slack": 3.0, "lead": 1.0, "push": 1.0, "rate": 0.0, "slack_high": 3.0,
-              "deep_k": 0.0, "deep_from": 12.0, "deep_max": 12.0}
+              "deep_k": 0.0, "deep_from": 12.0, "deep_max": 12.0, "easy": 1.0, "easy_gap": 5.0,
+              "easy_out": None, "easy_hold": False}
 
     def __init__(self, meta, spec, params=None):
         params = dict(params or {})
@@ -35,11 +41,28 @@ class WarmupHBD(FlushHBD):
     def reset(self):
         super().reset()
         self.deep_gap = 0.0
+        self.night_gap, self.night_out = 0.0, np.inf
+
+    def _outside_c(self, obs):
+        col = next((c for c in self.outside_col if c is not None), None)
+        return self._kelvin(obs[col], "outside_air_temperature_sensor", 290.0) - 273.15 if col is not None else 16.85
 
     def _targets(self, obs, estimate, hour, day):
         keep = {k: getattr(self, k) for k in LEADS}
         for k, v in keep.items():
             setattr(self, k, v * float(self.wu["lead"]))
+        if self.wu["easy"] != 1.0:
+            gap, out = float(np.median(self.comfort[0] - estimate)), self._outside_c(obs)
+            if self.wu["easy_hold"]:
+                shut = obs[self.now_col] <= 0.5 if self.now_col is not None else not self.day_start <= hour < self.day_end
+                self.night_gap, self.night_out = (max(self.night_gap, gap), min(self.night_out, out)) if shut else (0.0, np.inf)
+                worst_gap, out = self.night_gap, self.night_out
+            else:
+                worst_gap = gap
+            limit = self.wu["easy_out"]
+            if gap > 0.0 and worst_gap < float(self.wu["easy_gap"]) and (limit is None or out > float(limit)):
+                for k in LEADS:
+                    setattr(self, k, getattr(self, k) * float(self.wu["easy"]))
         if self.wu["deep_k"]:
             idle = obs[self.now_col] <= 0.5 if self.now_col is not None else not self.day_start <= hour < self.day_end
             self.deep_gap = max(self.deep_gap, float(np.median(self.comfort[0] - estimate))) if idle else 0.0

@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_4/singapore_3",
+  "policy": "results.probes.p17_neighbors.inference:SafePolicy",
+  "max_steps": 8640,
+  "steps": 8640,
+  "terminated_naturally": false,
+  "total_reward": -54.05121228816711,
+  "mean_reward": -0.006255927348167489,
+  "score": 0.006255927348167489,
+  "mean_comfort": -1.975619120078926e-05,
+  "mean_elec_cost": -0.0050655681357832955,
+  "mean_gas_cost": -1.8369254351636874e-06,
+  "mean_elec_carbon": -0.001162840684885567,
+  "mean_gas_carbon": -5.925319595066388e-06,
+  "terms_residual_max": 5.63193419678143e-09,
+  "worst_step_reward": -0.09544473886489868,
+  "num_ahus": 6,
+  "num_zones": 54,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 6.536923401999957,
+    "policy_init": 0.4017303849977907,
+    "policy": 35.99374140591681,
+    "sim": 527.2846671240841,
+    "reward_terms": 45.33485185697646,
+    "wall": 615.5767962869977
+  }
+}

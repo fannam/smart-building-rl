@@ -1,0 +1,58 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "2",
+    "--steps",
+    "1152",
+    "--split",
+    "val",
+    "--scenarios",
+    "*/fairbanks_*",
+    "*/minneapolis_*",
+    "--run",
+    "m71_easycold",
+    "--policies",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/d6.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/e55.json"
+  ],
+  "repo_sha": "ca87caa627f81de141e7b4f81ba27c4266a7650b",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": null,
+  "splits": [
+    "val"
+  ],
+  "scenarios": [
+    "building_1004/fairbanks_0129",
+    "building_1009/fairbanks_1008",
+    "building_1019/fairbanks_0423",
+    "building_1026/fairbanks_0716",
+    "building_1035/fairbanks_0604",
+    "building_1050/fairbanks_0827",
+    "building_1063/fairbanks_1119",
+    "building_1075/fairbanks_0312",
+    "building_1004/minneapolis_0312",
+    "building_1009/minneapolis_0716",
+    "building_1019/minneapolis_0129",
+    "building_1026/minneapolis_1008",
+    "building_1035/minneapolis_0423",
+    "building_1050/minneapolis_1119",
+    "building_1063/minneapolis_0827",
+    "building_1075/minneapolis_0604",
+    "building_1004/fairbanks_0312",
+    "building_1009/fairbanks_0129",
+    "building_1019/fairbanks_0312",
+    "building_1026/fairbanks_1119",
+    "building_1035/fairbanks_1119",
+    "building_1050/fairbanks_1119",
+    "building_1063/minneapolis_0129",
+    "building_1075/minneapolis_0129"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/d6.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/e55.json"
+  ],
+  "max_steps": 1152,
+  "workers": 2,
+  "started": "2026-12-17T08:22:38"
+}

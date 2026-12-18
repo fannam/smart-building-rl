@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "16",
+    "--steps",
+    "2016",
+    "--split",
+    "val",
+    "--scenarios",
+    "*/denver_*",
+    "*/atlanta_*",
+    "--run",
+    "m69_easy",
+    "--policies",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/ea.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/eb.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/ec.json"
+  ],
+  "repo_sha": "ca87caa627f81de141e7b4f81ba27c4266a7650b",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": null,
+  "splits": [
+    "val"
+  ],
+  "scenarios": [
+    "building_1004/atlanta_0827",
+    "building_1009/atlanta_0716",
+    "building_1019/atlanta_1119",
+    "building_1026/atlanta_1008",
+    "building_1035/atlanta_0423",
+    "building_1050/atlanta_0604",
+    "building_1063/atlanta_0129",
+    "building_1075/atlanta_0312",
+    "building_1004/denver_0423",
+    "building_1009/denver_0604",
+    "building_1019/denver_1008",
+    "building_1026/denver_0312",
+    "building_1035/denver_0827",
+    "building_1050/denver_1119",
+    "building_1063/denver_0716",
+    "building_1075/denver_0129"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/ea.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/eb.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/ec.json"
+  ],
+  "max_steps": 2016,
+  "workers": 16,
+  "started": "2026-12-17T08:34:21"
+}

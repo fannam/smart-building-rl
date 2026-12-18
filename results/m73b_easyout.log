@@ -1,0 +1,41 @@
+lowest available MB 7471
+32 jobs (0 already done), 3 workers, steps=2016 -> /home/fannam/workspace/smart-building-rl/results/m69_easy
+lowest available MB 6990
+lowest available MB 6021
+lowest available MB 5757
+[1/32] WarmupHBD@eo_none building_1019/atlanta_1119     score=0.00370 steps=2016 wall=83s sim=68s policy=4.8s (83s elapsed)
+[2/32] WarmupHBD@eo_none building_1009/atlanta_0716     score=0.00463 steps=2016 wall=128s sim=107s policy=6.2s (128s elapsed)
+[3/32] WarmupHBD@eo_none building_1004/atlanta_0827     score=0.00539 steps=2016 wall=183s sim=157s policy=6.1s (183s elapsed)
+[4/32] WarmupHBD@eo_none building_1026/atlanta_1008     score=0.00321 steps=2016 wall=102s sim=86s policy=4.8s (185s elapsed)
+lowest available MB 5726
+lowest available MB 5708
+lowest available MB 5561
+[5/32] WarmupHBD@eo_none building_1035/atlanta_0423     score=0.00160 steps=2016 wall=104s sim=86s policy=6.1s (232s elapsed)
+[6/32] WarmupHBD@eo_none building_1063/atlanta_0129     score=0.00190 steps=2016 wall=119s sim=101s policy=4.8s (304s elapsed)
+[7/32] WarmupHBD@eo_none building_1075/atlanta_0312     score=0.00494 steps=2016 wall=77s sim=64s policy=5.3s (309s elapsed)
+[8/32] WarmupHBD@eo_none building_1050/atlanta_0604     score=0.00438 steps=2016 wall=239s sim=207s policy=8.7s (422s elapsed)
+[9/32] WarmupHBD@eo_none building_1009/denver_0604      score=0.00138 steps=2016 wall=115s sim=98s policy=5.3s (424s elapsed)
+[10/32] WarmupHBD@eo_none building_1004/denver_0423      score=0.00337 steps=2016 wall=171s sim=150s policy=5.3s (474s elapsed)
+[11/32] WarmupHBD@eo_none building_1019/denver_1008      score=0.00272 steps=2016 wall=72s sim=61s policy=4.2s (494s elapsed)
+[12/32] WarmupHBD@eo_none building_1026/denver_0312      score=0.00807 steps=2016 wall=97s sim=82s policy=5.1s (521s elapsed)
+[13/32] WarmupHBD@eo_none building_1035/denver_0827      score=0.00210 steps=2016 wall=104s sim=88s policy=5.9s (578s elapsed)
+[14/32] WarmupHBD@eo_none building_1063/denver_0716      score=0.00429 steps=2016 wall=125s sim=108s policy=4.9s (645s elapsed)
+[15/32] WarmupHBD@eo_none building_1075/denver_0129      score=0.00613 steps=2016 wall=74s sim=61s policy=5.3s (652s elapsed)
+[16/32] WarmupHBD@eo_none building_1050/denver_1119      score=0.00094 steps=2016 wall=256s sim=224s policy=7.4s (750s elapsed)
+[17/32] WarmupHBD@eo_m10 building_1009/atlanta_0716     score=0.00463 steps=2016 wall=112s sim=95s policy=5.5s (764s elapsed)
+[18/32] WarmupHBD@eo_m10 building_1004/atlanta_0827     score=0.00539 steps=2016 wall=166s sim=146s policy=5.5s (812s elapsed)
+[19/32] WarmupHBD@eo_m10 building_1019/atlanta_1119     score=0.00370 steps=2016 wall=74s sim=63s policy=4.3s (824s elapsed)
+[20/32] WarmupHBD@eo_m10 building_1026/atlanta_1008     score=0.00321 steps=2016 wall=98s sim=84s policy=4.6s (862s elapsed)
+[21/32] WarmupHBD@eo_m10 building_1035/atlanta_0423     score=0.00160 steps=2016 wall=105s sim=88s policy=6.0s (917s elapsed)
+[22/32] WarmupHBD@eo_m10 building_1063/atlanta_0129     score=0.00190 steps=2016 wall=124s sim=107s policy=4.8s (986s elapsed)
+[23/32] WarmupHBD@eo_m10 building_1075/atlanta_0312     score=0.00494 steps=2016 wall=77s sim=64s policy=5.3s (994s elapsed)
+[24/32] WarmupHBD@eo_m10 building_1050/atlanta_0604     score=0.00438 steps=2016 wall=256s sim=223s policy=8.8s (1080s elapsed)
+[25/32] WarmupHBD@eo_m10 building_1009/denver_0604      score=0.00138 steps=2016 wall=114s sim=97s policy=5.5s (1107s elapsed)
+[26/32] WarmupHBD@eo_m10 building_1004/denver_0423      score=0.00337 steps=2016 wall=170s sim=149s policy=5.4s (1156s elapsed)
+[27/32] WarmupHBD@eo_m10 building_1019/denver_1008      score=0.00272 steps=2016 wall=76s sim=64s policy=4.3s (1156s elapsed)
+[28/32] WarmupHBD@eo_m10 building_1026/denver_0312      score=0.00807 steps=2016 wall=103s sim=88s policy=5.3s (1210s elapsed)
+[29/32] WarmupHBD@eo_m10 building_1035/denver_0827      score=0.00210 steps=2016 wall=109s sim=92s policy=6.2s (1264s elapsed)
+[30/32] WarmupHBD@eo_m10 building_1063/denver_0716      score=0.00429 steps=2016 wall=131s sim=113s policy=5.1s (1342s elapsed)
+[31/32] WarmupHBD@eo_m10 building_1075/denver_0129      score=0.00613 steps=2016 wall=78s sim=65s policy=5.5s (1343s elapsed)
+[32/32] WarmupHBD@eo_m10 building_1050/denver_1119      score=0.00094 steps=2016 wall=248s sim=217s policy=7.4s (1404s elapsed)
+exit 0

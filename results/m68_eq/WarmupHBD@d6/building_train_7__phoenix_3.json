@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_7/phoenix_3",
+  "policy": "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/d6.json",
+  "max_steps": 600,
+  "steps": 600,
+  "terminated_naturally": false,
+  "total_reward": -2.1858056943456177,
+  "mean_reward": -0.0036430094905760295,
+  "score": 0.0036430094905760295,
+  "mean_comfort": -0.00011289199992934903,
+  "mean_elec_cost": -0.002858962443197707,
+  "mean_gas_cost": 0.0,
+  "mean_elec_carbon": -0.0006711549890858777,
+  "mean_gas_carbon": 0.0,
+  "terms_residual_max": 1.4693554012401577e-09,
+  "worst_step_reward": -0.01633416675031185,
+  "num_ahus": 4,
+  "num_zones": 36,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 2.234351708999384,
+    "policy_init": 0.05708675200003199,
+    "policy": 0.7448627440207929,
+    "sim": 11.244256134987154,
+    "reward_terms": 0.9222326670205803,
+    "wall": 15.21073855099894
+  }
+}

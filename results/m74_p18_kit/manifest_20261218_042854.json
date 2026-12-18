@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "5",
+    "--run",
+    "m74_p18_kit",
+    "--policies",
+    "results.probes.p18_easy.inference:SafePolicy",
+    "--scenarios",
+    "*/fairbanks_*",
+    "*/denver_*",
+    "*/atlanta_*"
+  ],
+  "repo_sha": "ca87caa627f81de141e7b4f81ba27c4266a7650b",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/starter-kit/smart_buildings/training_scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_train_1/atlanta_2",
+    "building_train_1/denver_7",
+    "building_train_1/fairbanks_1",
+    "building_train_2/atlanta_3",
+    "building_train_2/denver_8",
+    "building_train_2/fairbanks_2",
+    "building_train_4/atlanta_5",
+    "building_train_4/denver_2",
+    "building_train_4/fairbanks_4",
+    "building_train_5/atlanta_6",
+    "building_train_5/denver_3",
+    "building_train_5/fairbanks_5",
+    "building_train_7/atlanta_8",
+    "building_train_7/denver_5",
+    "building_train_7/fairbanks_7",
+    "building_train_8/atlanta_1",
+    "building_train_8/denver_6",
+    "building_train_8/fairbanks_8"
+  ],
+  "policies": [
+    "results.probes.p18_easy.inference:SafePolicy"
+  ],
+  "max_steps": 8640,
+  "workers": 5,
+  "started": "2026-12-18T04:28:54"
+}

@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "2",
+    "--steps",
+    "600",
+    "--run",
+    "m68_eq",
+    "--scenarios",
+    "building_train_7/phoenix_3",
+    "building_train_4/singapore_3",
+    "--policies",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/d6.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/w2.json"
+  ],
+  "repo_sha": "ca87caa627f81de141e7b4f81ba27c4266a7650b",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/starter-kit/smart_buildings/training_scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_train_4/singapore_3",
+    "building_train_7/phoenix_3"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/d6.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/w2.json"
+  ],
+  "max_steps": 600,
+  "workers": 2,
+  "started": "2026-12-17T06:51:42"
+}

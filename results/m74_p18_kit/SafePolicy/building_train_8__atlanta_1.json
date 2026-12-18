@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_8/atlanta_1",
+  "policy": "results.probes.p18_easy.inference:SafePolicy",
+  "max_steps": 8640,
+  "steps": 8640,
+  "terminated_naturally": false,
+  "total_reward": -32.043797353133414,
+  "mean_reward": -0.003708772841797849,
+  "score": 0.003708772841797849,
+  "mean_comfort": -6.476155031374956e-06,
+  "mean_elec_cost": -0.0002308372936166569,
+  "mean_gas_cost": -0.0008976143653823807,
+  "mean_elec_carbon": -5.623214021682003e-05,
+  "mean_gas_carbon": -0.002517612829657992,
+  "terms_residual_max": 1.4079854421256144e-08,
+  "worst_step_reward": -0.22233861684799194,
+  "num_ahus": 3,
+  "num_zones": 30,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 1.8445938259992545,
+    "policy_init": 0.10327736500039464,
+    "policy": 18.172789564023333,
+    "sim": 188.7456305111118,
+    "reward_terms": 15.287512211998546,
+    "wall": 224.1709176280001
+  }
+}

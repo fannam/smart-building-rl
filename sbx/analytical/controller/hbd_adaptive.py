@@ -39,6 +39,7 @@ class AdaptiveHBD(WarmupHBD):
         m = len(self.SCALES)
         self.bank_theta = np.zeros((m, self.nz, self.dim))
         self.bank_cov = np.broadcast_to(np.eye(self.dim) * 1e3, (m, self.nz, self.dim, self.dim)).copy()
+        self._wall_prior(self.bank_theta, self.bank_cov)
         self.bank_err = np.zeros(m)
         self.bank_steps = 0
         self.sent_recirc = None
