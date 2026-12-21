@@ -1,0 +1,3 @@
+building_train_7/atlanta_8 day 1 (M) outside 7..18 C, zones at 04:00 16.5 C: p20 = 100 (discomfort 1.1, fan 4.8); energy by 19-24/0-4/4-6/6-9/9-13/13-19 h [0.0, 0.0, 15.9, 59.4, 17.9, 5.6]
+    gone  p20's own heat plan in this model  126.3 -> best   95.5  (strategy worth 24.4%; discomfort 0.0, fan 4.6)  energy by hour [0.0, 0.0, 13.6, 60.3, 18.3, 3.3]  passes 3, last window 3.00 K
+    all   p20's own heat plan in this model  126.6 -> best   72.5  (strategy worth 42.7%; discomfort 0.0, fan 4.0)  energy by hour [0.0, 0.0, 1.9, 41.9, 24.5, 4.2]  passes 5, last window 3.00 K

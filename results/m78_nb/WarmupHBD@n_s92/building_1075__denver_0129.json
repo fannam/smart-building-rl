@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1075/denver_0129",
+  "policy": "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/n_s92.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -12.19075080309267,
+  "mean_reward": -0.006046999406295967,
+  "score": 0.006046999406295967,
+  "mean_comfort": -4.511523088967379e-05,
+  "mean_elec_cost": -0.0002454369964515077,
+  "mean_gas_cost": -0.0015050119602627767,
+  "mean_elec_carbon": -6.006801009186302e-05,
+  "mean_gas_carbon": -0.004191367115495925,
+  "terms_residual_max": 1.0307295156275487e-08,
+  "worst_step_reward": -0.1428004652261734,
+  "num_ahus": 6,
+  "num_zones": 53,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 2.7524216219972004,
+    "policy_init": 0.16672549299983075,
+    "policy": 7.292338542967627,
+    "sim": 83.55073441101194,
+    "reward_terms": 7.773958331927133,
+    "wall": 101.54746071599948
+  }
+}

@@ -47,3 +47,18 @@ def test_prior_fills_only_the_last_three_terms():
     t.wall, theta = None, np.zeros((2, 16))
     t._wall_prior(theta, cov)
     assert not theta.any()
+
+
+def test_typical_start_fills_only_the_model_terms():
+    from sbx.analytical.controller.hbd_tracked import LAGS
+    t = _tracker(["VAV_1", "VAV_2"])
+    t.dim, t.gain, t.tracker_cfg = 16, np.array([1e-4, 2e-4]), {"heat_prior": 1000.0}
+    theta, cov = np.zeros((2, 16)), np.repeat(np.eye(16)[None] * 1e3, 2, axis=0)
+    cov[:, 0, 0] = 7.0
+    t._heat_prior(theta, cov)
+    assert np.allclose(theta[:, 0], [0.05, 0.1]) and np.allclose(theta[:, 1], [-0.05, -0.1]) and not theta[:, 2].any()
+    assert np.allclose(theta[:, LAGS:LAGS + 2], [0.5, -0.5]) and not theta[:, -3:].any()
+    assert np.allclose(cov[:, 0, 0], 1000.0)
+    t.tracker_cfg, theta = {"heat_prior": None}, np.zeros((2, 16))
+    t._heat_prior(theta, cov)
+    assert not theta.any()

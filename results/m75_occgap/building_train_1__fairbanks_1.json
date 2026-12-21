@@ -1,0 +1,1 @@
+{"scenario": "building_train_1/fairbanks_1", "steps": 2880, "arms": {"base": {"score": 0.04801762943287334, "comfort": 0.0007688570261797938, "errors": 0}, "past": {"score": 0.04690845192466845, "comfort": 0.0005537391637142485, "errors": 0}}}

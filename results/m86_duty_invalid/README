@@ -1,0 +1,1 @@
+Invalid: hbd_duty overwrote the tracker's self.heat, so no zone was ever released (Dec 19).

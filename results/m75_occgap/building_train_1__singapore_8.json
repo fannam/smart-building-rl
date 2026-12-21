@@ -1,0 +1,1 @@
+{"scenario": "building_train_1/singapore_8", "steps": 2880, "arms": {"base": {"score": 0.006798924575125259, "comfort": 2.2334714119954448e-05, "errors": 0}, "past": {"score": 0.006771608404758606, "comfort": 2.2652318492456898e-05, "errors": 0}}}

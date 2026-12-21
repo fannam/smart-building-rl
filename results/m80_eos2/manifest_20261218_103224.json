@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "1",
+    "--steps",
+    "2016",
+    "--split",
+    "test",
+    "--run",
+    "m80_eos2",
+    "--policies",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/n_eos.json",
+    "--scenarios",
+    "building_1020/atlanta_1126"
+  ],
+  "repo_sha": "10ed985112e0b7a0d04c972b93fcbd5b55a85149",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": null,
+  "splits": [
+    "test"
+  ],
+  "scenarios": [
+    "building_1020/atlanta_1126"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/n_eos.json"
+  ],
+  "max_steps": 2016,
+  "workers": 1,
+  "started": "2026-12-18T10:32:24"
+}

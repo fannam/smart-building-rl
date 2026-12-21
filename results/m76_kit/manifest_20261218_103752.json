@@ -1,0 +1,53 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "7",
+    "--run",
+    "m76_kit",
+    "--policies",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/n_eos.json"
+  ],
+  "repo_sha": "10ed985112e0b7a0d04c972b93fcbd5b55a85149",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/starter-kit/smart_buildings/training_scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_train_1/atlanta_2",
+    "building_train_1/denver_7",
+    "building_train_1/fairbanks_1",
+    "building_train_1/phoenix_5",
+    "building_train_1/singapore_8",
+    "building_train_2/atlanta_3",
+    "building_train_2/denver_8",
+    "building_train_2/fairbanks_2",
+    "building_train_2/phoenix_6",
+    "building_train_2/singapore_1",
+    "building_train_4/atlanta_5",
+    "building_train_4/denver_2",
+    "building_train_4/fairbanks_4",
+    "building_train_4/phoenix_8",
+    "building_train_4/singapore_3",
+    "building_train_5/atlanta_6",
+    "building_train_5/denver_3",
+    "building_train_5/fairbanks_5",
+    "building_train_5/phoenix_1",
+    "building_train_5/singapore_4",
+    "building_train_7/atlanta_8",
+    "building_train_7/denver_5",
+    "building_train_7/fairbanks_7",
+    "building_train_7/phoenix_3",
+    "building_train_7/singapore_6",
+    "building_train_8/atlanta_1",
+    "building_train_8/denver_6",
+    "building_train_8/fairbanks_8",
+    "building_train_8/phoenix_4",
+    "building_train_8/singapore_7"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/n_eos.json"
+  ],
+  "max_steps": 8640,
+  "workers": 7,
+  "started": "2026-12-18T10:37:52"
+}

@@ -1,0 +1,8 @@
+#!/bin/bash
+# Dec 18: ideas from two other teams' notebooks, over p19 (h1000): per-handler morning lead (all weather / outside < 10 C),
+# lead shrink x0.92, no conditioning on the comfort day's last step; validation split, 56 x 7 d.
+# Then the occupancy-seed check: p19 vs plain HBD on 10 kit scenarios x 7 d, default seed and seed 101.
+cd "$(dirname "$0")/.."
+.venv/bin/python -m sbx.evaluate --workers ${W:-10} --steps 2016 --split val --run m78_nb --policies sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/n_ahu10.json sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/n_ahu.json sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/n_s92.json sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/n_eos.json
+.venv/bin/python -m sbx.evaluate --workers ${W:-10} --steps 2016 --run m78_seed17321 --policies sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json sbx.analytical.controller.hbd:HeatBalanceDispatchPolicy --scenarios building_train_8/phoenix_4 building_train_1/singapore_8 building_train_7/atlanta_8 building_train_7/denver_5 building_train_5/denver_3 building_train_4/atlanta_5 building_train_2/phoenix_6 building_train_8/fairbanks_8 building_train_2/fairbanks_2 building_train_5/fairbanks_5
+.venv/bin/python -m sbx.evaluate --workers ${W:-10} --steps 2016 --scenario-root "$PWD/results/seed101/scenarios" --run m78_seed101 --policies sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json sbx.analytical.controller.hbd:HeatBalanceDispatchPolicy

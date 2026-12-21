@@ -12,8 +12,12 @@ params["warmup"] = {"slack": 3,      # steps before the start at which the ramp 
                     "easy": 1.0,     # multiplies the lead on mornings whose median heating gap is below `easy_gap` K
                     "easy_gap": 5.0,
                     "easy_out": None,     # ... and whose outside air is above this (C)
-                    "easy_hold": False}   # judge both by the worst value since the last closing, so that a ramp under
+                    "easy_hold": False,   # judge both by the worst value since the last closing, so that a ramp under
                                           # way never loses its lead when the gap falls below `easy_gap`
+                    "ahu_lead": False,    # each air handler starts by its own worst zone, not the building's
+                    "ahu_lead_out": None, # ... only while the outside average is below this (C)
+                    "shrink": 0.96,       # lead scale factor after a morning that was ready early (HBD: 0.96)
+                    "eos": 0}             # last steps of the comfort day left unconditioned (occupancy is 0 at its end)
 `deep_*` is for mornings after a cold weekend (PLAN.md, Dec 16: whole-day oracle): the building mass has cooled with the
 air, and HBD's lead (50 min in the mild set, at most 3 h in the cold one) leaves zones cold for hours after the start.
 The gap is the largest seen since the last closing, so the lead does not shrink as the zones warm.
@@ -31,7 +35,7 @@ LEADS = ("LEAD_BASE_HOURS", "LEAD_HOURS_PER_K", "LEAD_MIN_HOURS", "LEAD_MAX_HOUR
 class WarmupHBD(FlushHBD):
     WARMUP = {"slack": 3.0, "lead": 1.0, "push": 1.0, "rate": 0.0, "slack_high": 3.0,
               "deep_k": 0.0, "deep_from": 12.0, "deep_max": 12.0, "easy": 1.0, "easy_gap": 5.0,
-              "easy_out": None, "easy_hold": False}
+              "easy_out": None, "easy_hold": False, "ahu_lead": False, "ahu_lead_out": None, "shrink": 0.96, "eos": 0}
 
     def __init__(self, meta, spec, params=None):
         params = dict(params or {})
@@ -70,11 +74,39 @@ class WarmupHBD(FlushHBD):
             if need > 0.0:
                 self.LEAD_MIN_HOURS = max(self.LEAD_MIN_HOURS, need)
                 self.LEAD_MAX_HOURS = max(self.LEAD_MAX_HOURS, need)
+        checked, scale = self.morning_checked, self.lead_scale
         try:
             low, high, now, engaged = super()._targets(obs, estimate, hour, day)
+            late = None
+            if engaged and not now and self.wu["ahu_lead"]:
+                limit, ema = self.wu["ahu_lead_out"], getattr(self, "outside_ema", None)
+                if limit is None or (ema is not None and ema < 273.15 + float(limit)):
+                    margin = np.clip(self.BASE_MARGIN + self.MARGIN_SIGMA * self.noise, self.BASE_MARGIN, self.MAX_MARGIN)
+                    miss = np.maximum(np.maximum(self.comfort[0] + margin - estimate, estimate - self.comfort[1] + margin), 0.0)
+                    wait = self._hours_to_start(hour, day)
+                    late = np.zeros(self.nz, dtype=bool)
+                    for group in self.members:
+                        lead = float(np.clip((self.LEAD_BASE_HOURS + self.LEAD_HOURS_PER_K * float(miss[group].max()))
+                                             * self.lead_scale, self.LEAD_MIN_HOURS, self.LEAD_MAX_HOURS))
+                        late[group] = wait > lead
         finally:
             for k, v in keep.items():
                 setattr(self, k, v)
+        if float(self.wu["shrink"]) != 0.96 and self.morning_checked and not checked and self.lead_scale < scale:
+            self.lead_scale = float(np.clip(scale * float(self.wu["shrink"]), 0.5, 4.0))
+        if late is not None:
+            low, high, engaged = self._finish(obs, estimate, hour, day, low, high, now, engaged)
+            low = np.where(late, self.comfort[0] - self.SETBACK_COLD, low)
+            high = np.where(late, self.comfort[1] + self.SETBACK_WARM, high)
+            return low, high, now, bool((~late).any())
+        low, high, engaged = self._finish(obs, estimate, hour, day, low, high, now, engaged)
+        if self.wu["eos"] and now and (self.day_end - hour) % 24.0 <= float(self.wu["eos"]) / 12.0 + 1e-6:
+            # The reward of this step counts the occupancy at its end, which is zero when the comfort day closes.
+            return (np.full(self.nz, self.comfort[0] - self.SETBACK_COLD),
+                    np.full(self.nz, self.comfort[1] + self.SETBACK_WARM), now, False)
+        return low, high, now, engaged
+
+    def _finish(self, obs, estimate, hour, day, low, high, now, engaged):
         rate = float(self.wu["rate"])
         if rate and not now:
             margin = np.clip(self.BASE_MARGIN + self.MARGIN_SIGMA * self.noise, self.BASE_MARGIN, self.MAX_MARGIN)
@@ -84,7 +116,7 @@ class WarmupHBD(FlushHBD):
             start = gap >= rate * (steps - 1.0)          # at `rate` K per step it would only just arrive
             idle = np.full(self.nz, self.comfort[0] - self.SETBACK_COLD)
             low = np.where(start, np.minimum(estimate + gap / steps, goal), idle)
-            return low, high, now, bool(engaged or (start & (gap > 0)).any())
+            return low, high, bool(engaged or (start & (gap > 0)).any())
         if engaged and not now and float(self.wu["slack_high"]) != 3.0:
             margin = np.clip(self.BASE_MARGIN + self.MARGIN_SIGMA * self.noise, self.BASE_MARGIN, self.MAX_MARGIN)
             top = self.comfort[1] - margin
@@ -96,4 +128,4 @@ class WarmupHBD(FlushHBD):
             steps = max(1.0, self._hours_to_start(hour, day) * 12.0 - float(self.wu["slack"]))
             share = min(1.0, float(self.wu["push"]) / steps) if steps > 1.0 else 1.0
             low = np.minimum(np.where(estimate < goal, estimate + (goal - estimate) * share, goal), goal)
-        return low, high, now, engaged
+        return low, high, engaged

@@ -841,7 +841,8 @@ WALL_PRIOR_P = (5.0, 2.0, 0.3)       # their prior variance in units of the mode
 class TrackedRegimeHBD(RegimeHBD):
     TRACKER = {"mode": "gone+never", "never_hour": 12.0, "warmup_rows": 288, "max_noise": 0.25, "forget": 1.0,
                "min_margin": 0.3, "cold_off": True, "heating_off": False,
-               "min_outside_c": 0.0, "neighbors": False, "pulse_ar": None, "zone_noise": None}
+               "min_outside_c": 0.0, "neighbors": False, "pulse_ar": None, "zone_noise": None,
+               "heat_prior": None}
 
     def __init__(self, meta, spec, params=None):
         params = dict(params or {})
@@ -858,6 +859,7 @@ class TrackedRegimeHBD(RegimeHBD):
         self.theta = np.zeros((n, self.dim))
         self.cov = np.repeat(np.eye(self.dim)[None] * 1e3, n, axis=0)
         self._wall_prior(self.theta, self.cov)
+        self._heat_prior(self.theta, self.cov)
         self.hist = []                     # per obs: dict(T0, G, Ts, coil, fr, out, count)
         self.people = []                   # per row: occupants assumed in the heat regressor
         self.J = []                        # per row: prediction error in person units
@@ -939,6 +941,23 @@ class TrackedRegimeHBD(RegimeHBD):
         theta[..., -3:] = WALL_PRIOR
         for j, p in enumerate(WALL_PRIOR_P):
             cov[..., self.dim - 3 + j, self.dim - 3 + j] = p
+
+    def _heat_prior(self, theta, cov):
+        """`heat_prior` = variance: start every zone's model from the values it settles at, alike in six kit buildings
+        (PLAN.md, Dec 18). An idle Sunday hardly drives the coils, so without this the heat terms are still near zero on
+        the first Monday and the tracker cannot arm, and the first warm-up teaches the rest too late to trust it that day.
+        Heat terms are relative to the controller's own zone gain."""
+        var = self.tracker_cfg["heat_prior"]
+        if var is None:
+            return
+        g = np.asarray(self.gain, dtype=float) * Q_SCALE
+        theta[..., 0], theta[..., 1] = 0.5 * g, -0.5 * g
+        base = 2 * LAGS
+        theta[..., LAGS], theta[..., LAGS + 1] = 0.5, -0.5
+        theta[..., base], theta[..., base + 1] = -0.42, 0.43
+        theta[..., base + 4], theta[..., base + 6] = 0.0008, 0.001
+        for j in range(base + 7):
+            cov[..., j, j] = float(var)
 
     def _features(self, r):
         h = self.hist
@@ -1255,7 +1274,7 @@ class TrackedRegimeHBD(RegimeHBD):
         self.day_off = False
 
 
-TRACKER = {'cold_off': False, 'extra_max': 0.3, 'heating_off': False, 'keep_armed': True, 'mht': {'delta': 0.02, 'suspect_band': 0.3}, 'min_outside_c': -99.0, 'mode': 'gone+never', 'neighbors': True, 'never_hour': 13.0, 'pulse_ar': 0.3, 'warmup_rows': 200, 'zone_noise': 0.35}
+TRACKER = {'cold_off': False, 'extra_max': 0.3, 'heat_prior': 1000.0, 'heating_off': False, 'keep_armed': True, 'mht': {'delta': 0.02, 'suspect_band': 0.3}, 'min_outside_c': -99.0, 'mode': 'gone+never', 'neighbors': True, 'never_hour': 13.0, 'pulse_ar': 0.3, 'warmup_rows': 200, 'zone_noise': 0.35}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1395,7 +1414,7 @@ LEADS = ("LEAD_BASE_HOURS", "LEAD_HOURS_PER_K", "LEAD_MIN_HOURS", "LEAD_MAX_HOUR
 class WarmupHBD(FlushHBD):
     WARMUP = {"slack": 3.0, "lead": 1.0, "push": 1.0, "rate": 0.0, "slack_high": 3.0,
               "deep_k": 0.0, "deep_from": 12.0, "deep_max": 12.0, "easy": 1.0, "easy_gap": 5.0,
-              "easy_out": None, "easy_hold": False}
+              "easy_out": None, "easy_hold": False, "ahu_lead": False, "ahu_lead_out": None, "shrink": 0.96, "eos": 0}
 
     def __init__(self, meta, spec, params=None):
         params = dict(params or {})
@@ -1434,11 +1453,39 @@ class WarmupHBD(FlushHBD):
             if need > 0.0:
                 self.LEAD_MIN_HOURS = max(self.LEAD_MIN_HOURS, need)
                 self.LEAD_MAX_HOURS = max(self.LEAD_MAX_HOURS, need)
+        checked, scale = self.morning_checked, self.lead_scale
         try:
             low, high, now, engaged = super()._targets(obs, estimate, hour, day)
+            late = None
+            if engaged and not now and self.wu["ahu_lead"]:
+                limit, ema = self.wu["ahu_lead_out"], getattr(self, "outside_ema", None)
+                if limit is None or (ema is not None and ema < 273.15 + float(limit)):
+                    margin = np.clip(self.BASE_MARGIN + self.MARGIN_SIGMA * self.noise, self.BASE_MARGIN, self.MAX_MARGIN)
+                    miss = np.maximum(np.maximum(self.comfort[0] + margin - estimate, estimate - self.comfort[1] + margin), 0.0)
+                    wait = self._hours_to_start(hour, day)
+                    late = np.zeros(self.nz, dtype=bool)
+                    for group in self.members:
+                        lead = float(np.clip((self.LEAD_BASE_HOURS + self.LEAD_HOURS_PER_K * float(miss[group].max()))
+                                             * self.lead_scale, self.LEAD_MIN_HOURS, self.LEAD_MAX_HOURS))
+                        late[group] = wait > lead
         finally:
             for k, v in keep.items():
                 setattr(self, k, v)
+        if float(self.wu["shrink"]) != 0.96 and self.morning_checked and not checked and self.lead_scale < scale:
+            self.lead_scale = float(np.clip(scale * float(self.wu["shrink"]), 0.5, 4.0))
+        if late is not None:
+            low, high, engaged = self._finish(obs, estimate, hour, day, low, high, now, engaged)
+            low = np.where(late, self.comfort[0] - self.SETBACK_COLD, low)
+            high = np.where(late, self.comfort[1] + self.SETBACK_WARM, high)
+            return low, high, now, bool((~late).any())
+        low, high, engaged = self._finish(obs, estimate, hour, day, low, high, now, engaged)
+        if self.wu["eos"] and now and (self.day_end - hour) % 24.0 <= float(self.wu["eos"]) / 12.0 + 1e-6:
+            # The reward of this step counts the occupancy at its end, which is zero when the comfort day closes.
+            return (np.full(self.nz, self.comfort[0] - self.SETBACK_COLD),
+                    np.full(self.nz, self.comfort[1] + self.SETBACK_WARM), now, False)
+        return low, high, now, engaged
+
+    def _finish(self, obs, estimate, hour, day, low, high, now, engaged):
         rate = float(self.wu["rate"])
         if rate and not now:
             margin = np.clip(self.BASE_MARGIN + self.MARGIN_SIGMA * self.noise, self.BASE_MARGIN, self.MAX_MARGIN)
@@ -1448,7 +1495,7 @@ class WarmupHBD(FlushHBD):
             start = gap >= rate * (steps - 1.0)          # at `rate` K per step it would only just arrive
             idle = np.full(self.nz, self.comfort[0] - self.SETBACK_COLD)
             low = np.where(start, np.minimum(estimate + gap / steps, goal), idle)
-            return low, high, now, bool(engaged or (start & (gap > 0)).any())
+            return low, high, bool(engaged or (start & (gap > 0)).any())
         if engaged and not now and float(self.wu["slack_high"]) != 3.0:
             margin = np.clip(self.BASE_MARGIN + self.MARGIN_SIGMA * self.noise, self.BASE_MARGIN, self.MAX_MARGIN)
             top = self.comfort[1] - margin
@@ -1460,10 +1507,10 @@ class WarmupHBD(FlushHBD):
             steps = max(1.0, self._hours_to_start(hour, day) * 12.0 - float(self.wu["slack"]))
             share = min(1.0, float(self.wu["push"]) / steps) if steps > 1.0 else 1.0
             low = np.minimum(np.where(estimate < goal, estimate + (goal - estimate) * share, goal), goal)
-        return low, high, now, engaged
+        return low, high, engaged
 
 
-WARMUP = {'deep_k': 0.6, 'easy': 0.55, 'easy_hold': True, 'easy_out': None, 'slack': 1.0}
+WARMUP = {'deep_k': 0.6, 'easy': 0.55, 'easy_hold': True, 'easy_out': None, 'eos': 1, 'slack': 1.0}
 
 
 # ---------------------------------------------------------------------------------------------------------------

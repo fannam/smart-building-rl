@@ -1,0 +1,673 @@
+lowest available MB 8496
+274 jobs (6 already done), 7 workers, steps=2016 -> /home/fannam/workspace/smart-building-rl/results/m78_nb
+lowest available MB 6204
+lowest available MB 4307
+lowest available MB 3670
+[1/274] WarmupHBD@h1000  building_1019/denver_1008      score=0.00272 steps=2016 wall=89s sim=73s policy=5.3s (89s elapsed)
+lowest available MB 3494
+[2/274] WarmupHBD@h1000  building_1026/denver_0312      score=0.00802 steps=2016 wall=121s sim=101s policy=6.6s (121s elapsed)
+[3/274] WarmupHBD@h1000  building_1035/denver_0827      score=0.00208 steps=2016 wall=129s sim=106s policy=7.9s (129s elapsed)
+[4/274] WarmupHBD@h1000  building_1063/atlanta_0129     score=0.00189 steps=2016 wall=155s sim=132s policy=6.2s (155s elapsed)
+lowest available MB 3396
+[5/274] WarmupHBD@h1000  building_1004/denver_0423      score=0.00334 steps=2016 wall=209s sim=181s policy=7.0s (209s elapsed)
+[6/274] WarmupHBD@h1000  building_1004/atlanta_0827     score=0.00538 steps=2016 wall=212s sim=184s policy=7.3s (213s elapsed)
+[7/274] WarmupHBD@h1000  building_1075/denver_0129      score=0.00605 steps=2016 wall=100s sim=82s policy=7.4s (229s elapsed)
+[8/274] WarmupHBD@h1000  building_1063/denver_0716      score=0.00428 steps=2016 wall=173s sim=148s policy=7.1s (295s elapsed)
+[9/274] WarmupHBD@h1000  building_1019/fairbanks_0423   score=0.00422 steps=2016 wall=124s sim=103s policy=9.0s (337s elapsed)
+[10/274] WarmupHBD@h1000  building_1050/atlanta_0604     score=0.00437 steps=2016 wall=352s sim=304s policy=12.4s (352s elapsed)
+[11/274] WarmupHBD@h1000  building_1009/fairbanks_1008   score=0.00590 steps=2016 wall=198s sim=166s policy=10.6s (407s elapsed)
+[12/274] WarmupHBD@h1000  building_1026/fairbanks_0716   score=0.00141 steps=2016 wall=180s sim=151s policy=11.4s (410s elapsed)
+[13/274] WarmupHBD@h1000  building_1004/fairbanks_0129   score=0.03810 steps=2016 wall=275s sim=237s policy=11.3s (431s elapsed)
+[14/274] WarmupHBD@h1000  building_1050/denver_1119      score=0.00094 steps=2016 wall=410s sim=357s policy=13.4s (499s elapsed)
+[15/274] WarmupHBD@h1000  building_1035/fairbanks_0604   score=0.00053 steps=2016 wall=216s sim=174s policy=16.1s (511s elapsed)
+[16/274] WarmupHBD@h1000  building_1075/fairbanks_0312   score=0.01277 steps=2016 wall=159s sim=127s policy=13.4s (566s elapsed)
+[17/274] WarmupHBD@h1000  building_1063/fairbanks_1119   score=0.02209 steps=2016 wall=242s sim=201s policy=11.2s (594s elapsed)
+[18/274] WarmupHBD@h1000  building_1019/minneapolis_0129 score=0.03023 steps=2016 wall=125s sim=101s policy=9.4s (625s elapsed)
+[19/274] WarmupHBD@h1000  building_1009/minneapolis_0716 score=0.00263 steps=2016 wall=199s sim=163s policy=11.7s (630s elapsed)
+[20/274] WarmupHBD@h1000  building_1026/minneapolis_1008 score=0.00327 steps=2016 wall=147s sim=121s policy=7.2s (658s elapsed)
+[21/274] WarmupHBD@h1000  building_1004/minneapolis_0312 score=0.01617 steps=2016 wall=270s sim=229s policy=10.5s (680s elapsed)
+[22/274] WarmupHBD@h1000  building_1035/minneapolis_0423 score=0.00232 steps=2016 wall=135s sim=109s policy=7.9s (701s elapsed)
+[23/274] WarmupHBD@h1000  building_1075/minneapolis_0604 score=0.00199 steps=2016 wall=92s sim=76s policy=6.8s (722s elapsed)
+[24/274] WarmupHBD@h1000  building_1050/fairbanks_0827   score=0.00049 steps=2016 wall=401s sim=338s policy=16.4s (738s elapsed)
+[25/274] WarmupHBD@h1000  building_1063/minneapolis_0827 score=0.00272 steps=2016 wall=155s sim=133s policy=6.2s (779s elapsed)
+[26/274] WarmupHBD@h1000  building_1019/phoenix_0528     score=0.00715 steps=2016 wall=88s sim=73s policy=5.3s (789s elapsed)
+[27/274] WarmupHBD@h1000  building_1009/phoenix_0416     score=0.00316 steps=2016 wall=140s sim=118s policy=6.9s (820s elapsed)
+[28/274] WarmupHBD@h1000  building_1026/phoenix_1112     score=0.00180 steps=2016 wall=117s sim=99s policy=6.2s (839s elapsed)
+lowest available MB 3222
+[29/274] WarmupHBD@h1000  building_1004/phoenix_1001     score=0.00714 steps=2016 wall=202s sim=176s policy=6.9s (859s elapsed)
+[30/274] WarmupHBD@h1000  building_1035/phoenix_0122     score=0.00077 steps=2016 wall=126s sim=105s policy=7.7s (865s elapsed)
+[31/274] WarmupHBD@h1000  building_1050/minneapolis_1119 score=0.00216 steps=2016 wall=300s sim=262s policy=9.4s (894s elapsed)
+[32/274] WarmupHBD@h1000  building_1075/phoenix_0305     score=0.00104 steps=2016 wall=93s sim=77s policy=6.5s (913s elapsed)
+[33/274] WarmupHBD@h1000  building_1063/phoenix_0709     score=0.00958 steps=2016 wall=151s sim=129s policy=6.1s (940s elapsed)
+[34/274] WarmupHBD@h1000  building_1019/singapore_1112   score=0.00453 steps=2016 wall=90s sim=75s policy=6.0s (955s elapsed)
+lowest available MB 3202
+[35/274] WarmupHBD@h1000  building_1009/singapore_0820   score=0.00407 steps=2016 wall=137s sim=116s policy=6.8s (996s elapsed)
+[36/274] WarmupHBD@h1000  building_1026/singapore_0122   score=0.00470 steps=2016 wall=121s sim=103s policy=6.4s (1015s elapsed)
+[37/274] WarmupHBD@h1000  building_1004/singapore_0416   score=0.00688 steps=2016 wall=201s sim=175s policy=6.7s (1040s elapsed)
+[38/274] WarmupHBD@h1000  building_1035/singapore_0528   score=0.00415 steps=2016 wall=127s sim=107s policy=6.9s (1041s elapsed)
+[39/274] WarmupHBD@h1000  building_1050/phoenix_0820     score=0.00630 steps=2016 wall=301s sim=261s policy=11.0s (1081s elapsed)
+[40/274] WarmupHBD@h1000  building_1075/singapore_1001   score=0.00361 steps=2016 wall=92s sim=75s policy=6.6s (1088s elapsed)
+[41/274] WarmupHBD@h1000  building_1063/singapore_0305   score=0.00497 steps=2016 wall=151s sim=129s policy=6.0s (1105s elapsed)
+[42/274] WarmupHBD@h1000  building_1019/fairbanks_0312   score=0.02069 steps=2016 wall=91s sim=76s policy=6.0s (1132s elapsed)
+[43/274] WarmupHBD@h1000  building_1009/fairbanks_0129   score=0.02772 steps=2016 wall=139s sim=118s policy=7.0s (1178s elapsed)
+[44/274] WarmupHBD@h1000  building_1026/fairbanks_1119   score=0.03406 steps=2016 wall=120s sim=102s policy=5.8s (1201s elapsed)
+[45/274] WarmupHBD@h1000  building_1035/fairbanks_1119   score=0.01902 steps=2016 wall=128s sim=107s policy=7.0s (1216s elapsed)
+[46/274] WarmupHBD@h1000  building_1004/fairbanks_0312   score=0.01970 steps=2016 wall=201s sim=175s policy=6.8s (1216s elapsed)
+[47/274] WarmupHBD@h1000  building_1050/singapore_0709   score=0.00536 steps=2016 wall=301s sim=261s policy=10.7s (1241s elapsed)
+[48/274] WarmupHBD@h1000  building_1075/minneapolis_0129 score=0.01801 steps=2016 wall=93s sim=76s policy=6.8s (1271s elapsed)
+[49/274] WarmupHBD@h1000  building_1063/minneapolis_0129 score=0.01654 steps=2016 wall=154s sim=132s policy=6.1s (1286s elapsed)
+[50/274] WarmupHBD@n_ahu10 building_1019/atlanta_1119     score=0.00368 steps=2016 wall=90s sim=76s policy=5.3s (1307s elapsed)
+[51/274] WarmupHBD@n_ahu10 building_1009/atlanta_0716     score=0.00462 steps=2016 wall=142s sim=121s policy=6.8s (1358s elapsed)
+[52/274] WarmupHBD@n_ahu10 building_1026/atlanta_1008     score=0.00320 steps=2016 wall=120s sim=102s policy=5.7s (1360s elapsed)
+[53/274] WarmupHBD@n_ahu10 building_1035/atlanta_0423     score=0.00160 steps=2016 wall=127s sim=106s policy=7.5s (1399s elapsed)
+[54/274] WarmupHBD@n_ahu10 building_1004/atlanta_0827     score=0.00538 steps=2016 wall=202s sim=176s policy=6.9s (1402s elapsed)
+[55/274] WarmupHBD@h1000  building_1050/fairbanks_1119   score=0.01168 steps=2016 wall=300s sim=261s policy=9.6s (1405s elapsed)
+[56/274] WarmupHBD@n_ahu10 building_1075/atlanta_0312     score=0.00474 steps=2016 wall=95s sim=79s policy=6.6s (1453s elapsed)
+[57/274] WarmupHBD@n_ahu10 building_1063/atlanta_0129     score=0.00189 steps=2016 wall=153s sim=131s policy=6.0s (1460s elapsed)
+[58/274] WarmupHBD@n_ahu10 building_1019/denver_1008      score=0.00272 steps=2016 wall=92s sim=77s policy=5.5s (1494s elapsed)
+[59/274] WarmupHBD@n_ahu10 building_1026/denver_0312      score=0.00802 steps=2016 wall=124s sim=105s policy=6.6s (1529s elapsed)
+[60/274] WarmupHBD@n_ahu10 building_1009/denver_0604      score=0.00138 steps=2016 wall=145s sim=124s policy=6.9s (1544s elapsed)
+[61/274] WarmupHBD@n_ahu10 building_1004/denver_0423      score=0.00334 steps=2016 wall=206s sim=180s policy=6.8s (1567s elapsed)
+[62/274] WarmupHBD@n_ahu10 building_1035/denver_0827      score=0.00208 steps=2016 wall=133s sim=111s policy=7.9s (1586s elapsed)
+[63/274] WarmupHBD@n_ahu10 building_1050/atlanta_0604     score=0.00437 steps=2016 wall=312s sim=271s policy=11.2s (1598s elapsed)
+[64/274] WarmupHBD@n_ahu10 building_1075/denver_0129      score=0.00605 steps=2016 wall=96s sim=80s policy=6.9s (1626s elapsed)
+[65/274] WarmupHBD@n_ahu10 building_1063/denver_0716      score=0.00428 steps=2016 wall=162s sim=138s policy=6.5s (1656s elapsed)
+[66/274] WarmupHBD@n_ahu10 building_1019/fairbanks_0423   score=0.00422 steps=2016 wall=97s sim=81s policy=6.5s (1684s elapsed)
+[67/274] WarmupHBD@n_ahu10 building_1009/fairbanks_1008   score=0.00590 steps=2016 wall=147s sim=125s policy=6.4s (1714s elapsed)
+[68/274] WarmupHBD@n_ahu10 building_1026/fairbanks_0716   score=0.00141 steps=2016 wall=129s sim=109s policy=6.7s (1727s elapsed)
+[69/274] WarmupHBD@n_ahu10 building_1004/fairbanks_0129   score=0.03810 steps=2016 wall=214s sim=186s policy=7.5s (1757s elapsed)
+[70/274] WarmupHBD@n_ahu10 building_1035/fairbanks_0604   score=0.00053 steps=2016 wall=137s sim=113s policy=8.4s (1763s elapsed)
+[71/274] WarmupHBD@n_ahu10 building_1050/denver_1119      score=0.00094 steps=2016 wall=317s sim=276s policy=9.9s (1777s elapsed)
+[72/274] WarmupHBD@n_ahu10 building_1075/fairbanks_0312   score=0.01275 steps=2016 wall=102s sim=84s policy=7.3s (1815s elapsed)
+[73/274] WarmupHBD@n_ahu10 building_1063/fairbanks_1119   score=0.02190 steps=2016 wall=161s sim=138s policy=6.2s (1845s elapsed)
+[74/274] WarmupHBD@n_ahu10 building_1019/minneapolis_0129 score=0.03023 steps=2016 wall=95s sim=79s policy=6.5s (1858s elapsed)
+[75/274] WarmupHBD@n_ahu10 building_1026/minneapolis_1008 score=0.00327 steps=2016 wall=130s sim=111s policy=6.0s (1907s elapsed)
+[76/274] WarmupHBD@n_ahu10 building_1009/minneapolis_0716 score=0.00263 steps=2016 wall=152s sim=129s policy=7.4s (1910s elapsed)
+[77/274] WarmupHBD@n_ahu10 building_1004/minneapolis_0312 score=0.01617 steps=2016 wall=214s sim=186s policy=7.2s (1940s elapsed)
+[78/274] WarmupHBD@n_ahu10 building_1035/minneapolis_0423 score=0.00232 steps=2016 wall=138s sim=115s policy=8.2s (1953s elapsed)
+[79/274] WarmupHBD@n_ahu10 building_1050/fairbanks_0827   score=0.00049 steps=2016 wall=322s sim=279s policy=11.6s (1978s elapsed)
+[80/274] WarmupHBD@n_ahu10 building_1075/minneapolis_0604 score=0.00199 steps=2016 wall=100s sim=83s policy=7.2s (2007s elapsed)
+[81/274] WarmupHBD@n_ahu10 building_1063/minneapolis_0827 score=0.00272 steps=2016 wall=161s sim=138s policy=6.5s (2019s elapsed)
+[82/274] WarmupHBD@n_ahu10 building_1019/phoenix_0528     score=0.00715 steps=2016 wall=98s sim=82s policy=5.8s (2051s elapsed)
+[83/274] WarmupHBD@n_ahu10 building_1009/phoenix_0416     score=0.00316 steps=2016 wall=152s sim=129s policy=7.4s (2093s elapsed)
+[84/274] WarmupHBD@n_ahu10 building_1026/phoenix_1112     score=0.00180 steps=2016 wall=129s sim=110s policy=6.7s (2107s elapsed)
+lowest available MB 3164
+lowest available MB 3149
+[85/274] WarmupHBD@n_ahu10 building_1004/phoenix_1001     score=0.00714 steps=2016 wall=216s sim=188s policy=7.5s (2125s elapsed)
+[86/274] WarmupHBD@n_ahu10 building_1035/phoenix_0122     score=0.00077 steps=2016 wall=137s sim=114s policy=8.4s (2145s elapsed)
+[87/274] WarmupHBD@n_ahu10 building_1050/minneapolis_1119 score=0.00216 steps=2016 wall=322s sim=281s policy=9.8s (2167s elapsed)
+[88/274] WarmupHBD@n_ahu10 building_1075/phoenix_0305     score=0.00104 steps=2016 wall=96s sim=79s policy=6.8s (2189s elapsed)
+[89/274] WarmupHBD@n_ahu10 building_1063/phoenix_0709     score=0.00958 steps=2016 wall=158s sim=135s policy=6.4s (2209s elapsed)
+[90/274] WarmupHBD@n_ahu10 building_1019/singapore_1112   score=0.00453 steps=2016 wall=94s sim=78s policy=6.2s (2239s elapsed)
+[91/274] WarmupHBD@n_ahu10 building_1009/singapore_0820   score=0.00407 steps=2016 wall=148s sim=126s policy=7.1s (2273s elapsed)
+[92/274] WarmupHBD@n_ahu10 building_1026/singapore_0122   score=0.00470 steps=2016 wall=128s sim=109s policy=6.7s (2295s elapsed)
+[93/274] WarmupHBD@n_ahu10 building_1004/singapore_0416   score=0.00688 steps=2016 wall=208s sim=181s policy=7.1s (2315s elapsed)
+[94/274] WarmupHBD@n_ahu10 building_1035/singapore_0528   score=0.00415 steps=2016 wall=132s sim=111s policy=7.3s (2321s elapsed)
+[95/274] WarmupHBD@n_ahu10 building_1050/phoenix_0820     score=0.00630 steps=2016 wall=319s sim=277s policy=11.4s (2339s elapsed)
+[96/274] WarmupHBD@n_ahu10 building_1075/singapore_1001   score=0.00361 steps=2016 wall=96s sim=80s policy=6.8s (2370s elapsed)
+[97/274] WarmupHBD@n_ahu10 building_1063/singapore_0305   score=0.00497 steps=2016 wall=159s sim=137s policy=6.3s (2398s elapsed)
+[98/274] WarmupHBD@n_ahu10 building_1019/fairbanks_0312   score=0.02064 steps=2016 wall=93s sim=77s policy=6.2s (2414s elapsed)
+[99/274] WarmupHBD@n_ahu10 building_1009/fairbanks_0129   score=0.02651 steps=2016 wall=143s sim=121s policy=7.2s (2458s elapsed)
+[100/274] WarmupHBD@n_ahu10 building_1026/fairbanks_1119   score=0.03399 steps=2016 wall=126s sim=107s policy=6.1s (2465s elapsed)
+[101/274] WarmupHBD@n_ahu10 building_1035/fairbanks_1119   score=0.01929 steps=2016 wall=132s sim=111s policy=7.3s (2502s elapsed)
+[102/274] WarmupHBD@n_ahu10 building_1004/fairbanks_0312   score=0.01964 steps=2016 wall=210s sim=183s policy=7.0s (2505s elapsed)
+[103/274] WarmupHBD@n_ahu10 building_1050/singapore_0709   score=0.00536 steps=2016 wall=317s sim=276s policy=11.2s (2527s elapsed)
+[104/274] WarmupHBD@n_ahu10 building_1075/minneapolis_0129 score=0.01801 steps=2016 wall=95s sim=78s policy=6.9s (2553s elapsed)
+[105/274] WarmupHBD@n_ahu10 building_1063/minneapolis_0129 score=0.01654 steps=2016 wall=157s sim=135s policy=6.3s (2571s elapsed)
+[106/274] WarmupHBD@n_ahu  building_1019/atlanta_1119     score=0.00368 steps=2016 wall=93s sim=78s policy=5.4s (2598s elapsed)
+[107/274] WarmupHBD@n_ahu  building_1009/atlanta_0716     score=0.00462 steps=2016 wall=145s sim=123s policy=7.0s (2647s elapsed)
+[108/274] WarmupHBD@n_ahu  building_1026/atlanta_1008     score=0.00320 steps=2016 wall=124s sim=106s policy=5.8s (2650s elapsed)
+[109/274] WarmupHBD@n_ahu  building_1004/atlanta_0827     score=0.00538 steps=2016 wall=210s sim=183s policy=7.1s (2674s elapsed)
+[110/274] WarmupHBD@n_ahu  building_1035/atlanta_0423     score=0.00160 steps=2016 wall=130s sim=109s policy=7.7s (2683s elapsed)
+[111/274] WarmupHBD@n_ahu10 building_1050/fairbanks_1119   score=0.01160 steps=2016 wall=314s sim=274s policy=9.9s (2712s elapsed)
+[112/274] WarmupHBD@n_ahu  building_1075/atlanta_0312     score=0.00474 steps=2016 wall=96s sim=79s policy=6.9s (2742s elapsed)
+[113/274] WarmupHBD@n_ahu  building_1063/atlanta_0129     score=0.00189 steps=2016 wall=160s sim=137s policy=6.1s (2757s elapsed)
+[114/274] WarmupHBD@n_ahu  building_1019/denver_1008      score=0.00272 steps=2016 wall=94s sim=78s policy=5.5s (2777s elapsed)
+[115/274] WarmupHBD@n_ahu  building_1009/denver_0604      score=0.00138 steps=2016 wall=145s sim=123s policy=7.0s (2820s elapsed)
+[116/274] WarmupHBD@n_ahu  building_1026/denver_0312      score=0.00802 steps=2016 wall=128s sim=109s policy=6.7s (2840s elapsed)
+lowest available MB 3128
+lowest available MB 2855
+[117/274] WarmupHBD@n_ahu  building_1004/denver_0423      score=0.00334 steps=2016 wall=257s sim=224s policy=8.1s (2908s elapsed)
+[118/274] WarmupHBD@n_ahu  building_1035/denver_0827      score=0.00208 steps=2016 wall=187s sim=156s policy=10.4s (2930s elapsed)
+[119/274] WarmupHBD@n_ahu  building_1050/atlanta_0604     score=0.00437 steps=2016 wall=366s sim=318s policy=12.3s (2937s elapsed)
+[120/274] WarmupHBD@n_ahu  building_1075/denver_0129      score=0.00605 steps=2016 wall=147s sim=119s policy=13.4s (2967s elapsed)
+[121/274] WarmupHBD@n_ahu  building_1063/denver_0716      score=0.00428 steps=2016 wall=211s sim=177s policy=12.5s (2988s elapsed)
+[122/274] WarmupHBD@n_ahu  building_1019/fairbanks_0423   score=0.00422 steps=2016 wall=92s sim=77s policy=6.1s (3022s elapsed)
+[123/274] WarmupHBD@n_ahu  building_1009/fairbanks_1008   score=0.00590 steps=2016 wall=145s sim=122s policy=6.0s (3053s elapsed)
+[124/274] WarmupHBD@n_ahu  building_1026/fairbanks_0716   score=0.00141 steps=2016 wall=123s sim=105s policy=6.2s (3060s elapsed)
+[125/274] WarmupHBD@n_ahu  building_1004/fairbanks_0129   score=0.03810 steps=2016 wall=255s sim=218s policy=8.1s (3094s elapsed)
+[126/274] WarmupHBD@n_ahu  building_1035/fairbanks_0604   score=0.00053 steps=2016 wall=129s sim=107s policy=7.8s (3096s elapsed)
+[127/274] WarmupHBD@n_ahu  building_1050/denver_1119      score=0.00094 steps=2016 wall=362s sim=313s policy=13.9s (3120s elapsed)
+[128/274] WarmupHBD@n_ahu  building_1075/fairbanks_0312   score=0.01275 steps=2016 wall=96s sim=79s policy=6.8s (3149s elapsed)
+[129/274] WarmupHBD@n_ahu  building_1063/fairbanks_1119   score=0.02190 steps=2016 wall=157s sim=135s policy=5.8s (3179s elapsed)
+[130/274] WarmupHBD@n_ahu  building_1019/minneapolis_0129 score=0.03023 steps=2016 wall=93s sim=77s policy=6.3s (3189s elapsed)
+[131/274] WarmupHBD@n_ahu  building_1009/minneapolis_0716 score=0.00263 steps=2016 wall=146s sim=125s policy=7.1s (3241s elapsed)
+[132/274] WarmupHBD@n_ahu  building_1026/minneapolis_1008 score=0.00327 steps=2016 wall=126s sim=107s policy=5.9s (3245s elapsed)
+[133/274] WarmupHBD@n_ahu  building_1004/minneapolis_0312 score=0.01617 steps=2016 wall=208s sim=181s policy=7.0s (3268s elapsed)
+[134/274] WarmupHBD@n_ahu  building_1035/minneapolis_0423 score=0.00232 steps=2016 wall=134s sim=112s policy=7.9s (3282s elapsed)
+[135/274] WarmupHBD@n_ahu  building_1050/fairbanks_0827   score=0.00049 steps=2016 wall=312s sim=271s policy=10.9s (3300s elapsed)
+[136/274] WarmupHBD@n_ahu  building_1075/minneapolis_0604 score=0.00199 steps=2016 wall=96s sim=79s policy=6.7s (3337s elapsed)
+[137/274] WarmupHBD@n_ahu  building_1063/minneapolis_0827 score=0.00272 steps=2016 wall=155s sim=133s policy=6.2s (3345s elapsed)
+[138/274] WarmupHBD@n_ahu  building_1019/phoenix_0528     score=0.00715 steps=2016 wall=92s sim=77s policy=5.5s (3375s elapsed)
+[139/274] WarmupHBD@n_ahu  building_1009/phoenix_0416     score=0.00316 steps=2016 wall=146s sim=124s policy=7.0s (3413s elapsed)
+[140/274] WarmupHBD@n_ahu  building_1026/phoenix_1112     score=0.00180 steps=2016 wall=123s sim=104s policy=6.2s (3423s elapsed)
+[141/274] WarmupHBD@n_ahu  building_1004/phoenix_1001     score=0.00714 steps=2016 wall=207s sim=181s policy=6.9s (3453s elapsed)
+[142/274] WarmupHBD@n_ahu  building_1035/phoenix_0122     score=0.00077 steps=2016 wall=130s sim=109s policy=7.8s (3467s elapsed)
+[143/274] WarmupHBD@n_ahu  building_1050/minneapolis_1119 score=0.00216 steps=2016 wall=312s sim=273s policy=9.4s (3491s elapsed)
+[144/274] WarmupHBD@n_ahu  building_1075/phoenix_0305     score=0.00104 steps=2016 wall=95s sim=78s policy=6.6s (3508s elapsed)
+[145/274] WarmupHBD@n_ahu  building_1063/phoenix_0709     score=0.00958 steps=2016 wall=157s sim=134s policy=6.2s (3531s elapsed)
+[146/274] WarmupHBD@n_ahu  building_1019/singapore_1112   score=0.00453 steps=2016 wall=92s sim=77s policy=6.1s (3559s elapsed)
+[147/274] WarmupHBD@n_ahu  building_1009/singapore_0820   score=0.00407 steps=2016 wall=144s sim=123s policy=6.9s (3597s elapsed)
+[148/274] WarmupHBD@n_ahu  building_1026/singapore_0122   score=0.00470 steps=2016 wall=124s sim=106s policy=6.5s (3615s elapsed)
+[149/274] WarmupHBD@n_ahu  building_1004/singapore_0416   score=0.00688 steps=2016 wall=207s sim=181s policy=6.8s (3629s elapsed)
+[150/274] WarmupHBD@n_ahu  building_1035/singapore_0528   score=0.00415 steps=2016 wall=129s sim=109s policy=6.9s (3638s elapsed)
+[151/274] WarmupHBD@n_ahu  building_1050/phoenix_0820     score=0.00630 steps=2016 wall=307s sim=267s policy=10.9s (3652s elapsed)
+[152/274] WarmupHBD@n_ahu  building_1075/singapore_1001   score=0.00361 steps=2016 wall=96s sim=79s policy=6.7s (3693s elapsed)
+[153/274] WarmupHBD@n_ahu  building_1063/singapore_0305   score=0.00497 steps=2016 wall=156s sim=133s policy=6.1s (3714s elapsed)
+[154/274] WarmupHBD@n_ahu  building_1019/fairbanks_0312   score=0.02064 steps=2016 wall=94s sim=78s policy=6.2s (3731s elapsed)
+[155/274] WarmupHBD@n_ahu  building_1026/fairbanks_1119   score=0.03399 steps=2016 wall=122s sim=104s policy=6.0s (3774s elapsed)
+[156/274] WarmupHBD@n_ahu  building_1009/fairbanks_0129   score=0.02651 steps=2016 wall=145s sim=123s policy=7.1s (3774s elapsed)
+[157/274] WarmupHBD@n_ahu  building_1004/fairbanks_0312   score=0.01964 steps=2016 wall=208s sim=181s policy=6.9s (3823s elapsed)
+[158/274] WarmupHBD@n_ahu  building_1035/fairbanks_1119   score=0.01929 steps=2016 wall=132s sim=111s policy=7.3s (3825s elapsed)
+[159/274] WarmupHBD@n_ahu  building_1050/singapore_0709   score=0.00536 steps=2016 wall=312s sim=272s policy=11.0s (3844s elapsed)
+[160/274] WarmupHBD@n_ahu  building_1075/minneapolis_0129 score=0.01801 steps=2016 wall=96s sim=79s policy=6.8s (3870s elapsed)
+[161/274] WarmupHBD@n_ahu  building_1063/minneapolis_0129 score=0.01654 steps=2016 wall=157s sim=135s policy=6.2s (3888s elapsed)
+[162/274] WarmupHBD@n_s92  building_1019/atlanta_1119     score=0.00368 steps=2016 wall=93s sim=78s policy=5.5s (3918s elapsed)
+[163/274] WarmupHBD@n_s92  building_1026/atlanta_1008     score=0.00320 steps=2016 wall=126s sim=107s policy=5.8s (3969s elapsed)
+[164/274] WarmupHBD@n_s92  building_1009/atlanta_0716     score=0.00462 steps=2016 wall=148s sim=126s policy=7.0s (3971s elapsed)
+[165/274] WarmupHBD@n_s92  building_1004/atlanta_0827     score=0.00538 steps=2016 wall=210s sim=183s policy=7.1s (3984s elapsed)
+[166/274] WarmupHBD@n_s92  building_1035/atlanta_0423     score=0.00160 steps=2016 wall=133s sim=111s policy=7.8s (4003s elapsed)
+[167/274] WarmupHBD@n_ahu  building_1050/fairbanks_1119   score=0.01160 steps=2016 wall=317s sim=277s policy=9.8s (4032s elapsed)
+[168/274] WarmupHBD@n_s92  building_1075/atlanta_0312     score=0.00474 steps=2016 wall=101s sim=83s policy=7.0s (4070s elapsed)
+[169/274] WarmupHBD@n_s92  building_1063/atlanta_0129     score=0.00189 steps=2016 wall=162s sim=139s policy=6.4s (4080s elapsed)
+[170/274] WarmupHBD@n_s92  building_1019/denver_1008      score=0.00272 steps=2016 wall=95s sim=80s policy=5.6s (4098s elapsed)
+[171/274] WarmupHBD@n_s92  building_1009/denver_0604      score=0.00138 steps=2016 wall=149s sim=126s policy=7.2s (4133s elapsed)
+[172/274] WarmupHBD@n_s92  building_1026/denver_0312      score=0.00802 steps=2016 wall=130s sim=110s policy=6.9s (4162s elapsed)
+lowest available MB 2794
+[173/274] WarmupHBD@n_s92  building_1004/denver_0423      score=0.00334 steps=2016 wall=220s sim=191s policy=7.1s (4191s elapsed)
+[174/274] WarmupHBD@n_s92  building_1035/denver_0827      score=0.00208 steps=2016 wall=141s sim=118s policy=8.3s (4212s elapsed)
+[175/274] WarmupHBD@n_s92  building_1050/atlanta_0604     score=0.00437 steps=2016 wall=326s sim=283s policy=11.7s (4214s elapsed)
+[176/274] WarmupHBD@n_s92  building_1075/denver_0129      score=0.00605 steps=2016 wall=102s sim=84s policy=7.3s (4234s elapsed)
+[177/274] WarmupHBD@n_s92  building_1063/denver_0716      score=0.00428 steps=2016 wall=166s sim=142s policy=6.7s (4264s elapsed)
+[178/274] WarmupHBD@n_s92  building_1019/fairbanks_0423   score=0.00422 steps=2016 wall=100s sim=84s policy=6.6s (4312s elapsed)
+[179/274] WarmupHBD@n_s92  building_1009/fairbanks_1008   score=0.00590 steps=2016 wall=153s sim=130s policy=6.5s (4343s elapsed)
+[180/274] WarmupHBD@n_s92  building_1026/fairbanks_0716   score=0.00141 steps=2016 wall=132s sim=112s policy=6.8s (4346s elapsed)
+[181/274] WarmupHBD@n_s92  building_1035/fairbanks_0604   score=0.00053 steps=2016 wall=142s sim=118s policy=8.7s (4376s elapsed)
+[182/274] WarmupHBD@n_s92  building_1004/fairbanks_0129   score=0.03810 steps=2016 wall=218s sim=190s policy=7.7s (4380s elapsed)
+[183/274] WarmupHBD@n_s92  building_1050/denver_1119      score=0.00094 steps=2016 wall=328s sim=286s policy=10.2s (4407s elapsed)
+[184/274] WarmupHBD@n_s92  building_1075/fairbanks_0312   score=0.01277 steps=2016 wall=100s sim=83s policy=7.0s (4443s elapsed)
+[185/274] WarmupHBD@n_s92  building_1019/minneapolis_0129 score=0.03023 steps=2016 wall=95s sim=79s policy=6.3s (4476s elapsed)
+[186/274] WarmupHBD@n_s92  building_1063/fairbanks_1119   score=0.02209 steps=2016 wall=164s sim=141s policy=6.2s (4477s elapsed)
+[187/274] WarmupHBD@n_s92  building_1009/minneapolis_0716 score=0.00263 steps=2016 wall=146s sim=124s policy=7.1s (4522s elapsed)
+[188/274] WarmupHBD@n_s92  building_1026/minneapolis_1008 score=0.00327 steps=2016 wall=125s sim=107s policy=5.8s (4532s elapsed)
+[189/274] WarmupHBD@n_s92  building_1004/minneapolis_0312 score=0.01617 steps=2016 wall=213s sim=185s policy=7.1s (4559s elapsed)
+[190/274] WarmupHBD@n_s92  building_1035/minneapolis_0423 score=0.00232 steps=2016 wall=133s sim=111s policy=7.9s (4577s elapsed)
+[191/274] WarmupHBD@n_s92  building_1050/fairbanks_0827   score=0.00049 steps=2016 wall=321s sim=279s policy=11.3s (4586s elapsed)
+[192/274] WarmupHBD@n_s92  building_1075/minneapolis_0604 score=0.00199 steps=2016 wall=96s sim=79s policy=6.7s (4618s elapsed)
+[193/274] WarmupHBD@n_s92  building_1063/minneapolis_0827 score=0.00272 steps=2016 wall=155s sim=133s policy=6.2s (4632s elapsed)
+[194/274] WarmupHBD@n_s92  building_1019/phoenix_0528     score=0.00715 steps=2016 wall=94s sim=79s policy=5.5s (4671s elapsed)
+[195/274] WarmupHBD@n_s92  building_1009/phoenix_0416     score=0.00316 steps=2016 wall=145s sim=124s policy=7.0s (4705s elapsed)
+[196/274] WarmupHBD@n_s92  building_1026/phoenix_1112     score=0.00180 steps=2016 wall=125s sim=106s policy=6.4s (4710s elapsed)
+[197/274] WarmupHBD@n_s92  building_1004/phoenix_1001     score=0.00714 steps=2016 wall=209s sim=183s policy=7.1s (4742s elapsed)
+[198/274] WarmupHBD@n_s92  building_1035/phoenix_0122     score=0.00077 steps=2016 wall=132s sim=110s policy=7.9s (4750s elapsed)
+[199/274] WarmupHBD@n_s92  building_1050/minneapolis_1119 score=0.00216 steps=2016 wall=313s sim=273s policy=9.4s (4789s elapsed)
+[200/274] WarmupHBD@n_s92  building_1075/phoenix_0305     score=0.00104 steps=2016 wall=95s sim=79s policy=6.7s (4800s elapsed)
+[201/274] WarmupHBD@n_s92  building_1063/phoenix_0709     score=0.00958 steps=2016 wall=159s sim=136s policy=6.2s (4829s elapsed)
+[202/274] WarmupHBD@n_s92  building_1019/singapore_1112   score=0.00453 steps=2016 wall=94s sim=78s policy=6.2s (4844s elapsed)
+[203/274] WarmupHBD@n_s92  building_1009/singapore_0820   score=0.00407 steps=2016 wall=146s sim=124s policy=6.9s (4888s elapsed)
+[204/274] WarmupHBD@n_s92  building_1026/singapore_0122   score=0.00470 steps=2016 wall=121s sim=102s policy=6.5s (4910s elapsed)
+[205/274] WarmupHBD@n_s92  building_1004/singapore_0416   score=0.00688 steps=2016 wall=211s sim=184s policy=6.9s (4921s elapsed)
+[206/274] WarmupHBD@n_s92  building_1035/singapore_0528   score=0.00415 steps=2016 wall=131s sim=110s policy=7.0s (4931s elapsed)
+[207/274] WarmupHBD@n_s92  building_1050/phoenix_0820     score=0.00630 steps=2016 wall=315s sim=274s policy=11.1s (4947s elapsed)
+[208/274] WarmupHBD@n_s92  building_1075/singapore_1001   score=0.00361 steps=2016 wall=97s sim=80s policy=6.8s (4985s elapsed)
+[209/274] WarmupHBD@n_s92  building_1063/singapore_0305   score=0.00497 steps=2016 wall=156s sim=134s policy=6.2s (5000s elapsed)
+[210/274] WarmupHBD@n_s92  building_1019/fairbanks_0312   score=0.02069 steps=2016 wall=94s sim=79s policy=6.2s (5025s elapsed)
+[211/274] WarmupHBD@n_s92  building_1009/fairbanks_0129   score=0.02772 steps=2016 wall=143s sim=121s policy=7.2s (5064s elapsed)
+[212/274] WarmupHBD@n_s92  building_1026/fairbanks_1119   score=0.03406 steps=2016 wall=125s sim=107s policy=6.0s (5072s elapsed)
+[213/274] WarmupHBD@n_s92  building_1035/fairbanks_1119   score=0.01899 steps=2016 wall=133s sim=112s policy=7.3s (5117s elapsed)
+[214/274] WarmupHBD@n_s92  building_1004/fairbanks_0312   score=0.01970 steps=2016 wall=211s sim=185s policy=7.1s (5122s elapsed)
+[215/274] WarmupHBD@n_s92  building_1050/singapore_0709   score=0.00536 steps=2016 wall=312s sim=271s policy=11.0s (5141s elapsed)
+[216/274] WarmupHBD@n_s92  building_1075/minneapolis_0129 score=0.01801 steps=2016 wall=97s sim=80s policy=6.9s (5161s elapsed)
+[217/274] WarmupHBD@n_s92  building_1063/minneapolis_0129 score=0.01654 steps=2016 wall=158s sim=135s policy=6.3s (5183s elapsed)
+[218/274] WarmupHBD@n_eos  building_1019/atlanta_1119     score=0.00368 steps=2016 wall=92s sim=77s policy=5.4s (5214s elapsed)
+[219/274] WarmupHBD@n_eos  building_1009/atlanta_0716     score=0.00462 steps=2016 wall=146s sim=124s policy=7.0s (5263s elapsed)
+[220/274] WarmupHBD@n_eos  building_1026/atlanta_1008     score=0.00320 steps=2016 wall=125s sim=107s policy=5.9s (5266s elapsed)
+[221/274] WarmupHBD@n_eos  building_1004/atlanta_0827     score=0.00538 steps=2016 wall=207s sim=181s policy=7.1s (5280s elapsed)
+[222/274] WarmupHBD@n_eos  building_1035/atlanta_0423     score=0.00159 steps=2016 wall=132s sim=110s policy=7.7s (5293s elapsed)
+[223/274] WarmupHBD@n_s92  building_1050/fairbanks_1119   score=0.01163 steps=2016 wall=313s sim=274s policy=9.8s (5314s elapsed)
+[224/274] WarmupHBD@n_eos  building_1075/atlanta_0312     score=0.00474 steps=2016 wall=97s sim=80s policy=6.7s (5360s elapsed)
+[225/274] WarmupHBD@n_eos  building_1063/atlanta_0129     score=0.00189 steps=2016 wall=158s sim=136s policy=6.1s (5372s elapsed)
+[226/274] WarmupHBD@n_eos  building_1019/denver_1008      score=0.00270 steps=2016 wall=93s sim=78s policy=5.4s (5386s elapsed)
+[227/274] WarmupHBD@n_eos  building_1009/denver_0604      score=0.00138 steps=2016 wall=145s sim=124s policy=6.8s (5425s elapsed)
+[228/274] WarmupHBD@n_eos  building_1026/denver_0312      score=0.00802 steps=2016 wall=125s sim=106s policy=6.4s (5439s elapsed)
+[229/274] WarmupHBD@n_eos  building_1004/denver_0423      score=0.00333 steps=2016 wall=206s sim=180s policy=6.7s (5473s elapsed)
+[230/274] WarmupHBD@n_eos  building_1035/denver_0827      score=0.00208 steps=2016 wall=133s sim=111s policy=7.7s (5493s elapsed)
+[231/274] WarmupHBD@n_eos  building_1050/atlanta_0604     score=0.00437 steps=2016 wall=313s sim=272s policy=11.0s (5496s elapsed)
+[232/274] WarmupHBD@n_eos  building_1075/denver_0129      score=0.00604 steps=2016 wall=96s sim=79s policy=6.7s (5521s elapsed)
+[233/274] WarmupHBD@n_eos  building_1063/denver_0716      score=0.00427 steps=2016 wall=156s sim=134s policy=6.2s (5541s elapsed)
+[234/274] WarmupHBD@n_eos  building_1019/fairbanks_0423   score=0.00421 steps=2016 wall=94s sim=79s policy=6.2s (5588s elapsed)
+[235/274] WarmupHBD@n_eos  building_1009/fairbanks_1008   score=0.00591 steps=2016 wall=145s sim=124s policy=6.2s (5617s elapsed)
+[236/274] WarmupHBD@n_eos  building_1026/fairbanks_0716   score=0.00140 steps=2016 wall=124s sim=105s policy=6.4s (5620s elapsed)
+[237/274] WarmupHBD@n_eos  building_1004/fairbanks_0129   score=0.03751 steps=2016 wall=214s sim=187s policy=7.2s (5653s elapsed)
+[238/274] WarmupHBD@n_eos  building_1035/fairbanks_0604   score=0.00053 steps=2016 wall=133s sim=111s policy=8.0s (5655s elapsed)
+[239/274] WarmupHBD@n_eos  building_1050/denver_1119      score=0.00094 steps=2016 wall=320s sim=280s policy=9.5s (5692s elapsed)
+[240/274] WarmupHBD@n_eos  building_1075/fairbanks_0312   score=0.01277 steps=2016 wall=99s sim=82s policy=6.9s (5716s elapsed)
+[241/274] WarmupHBD@n_eos  building_1063/fairbanks_1119   score=0.02202 steps=2016 wall=160s sim=137s policy=5.9s (5747s elapsed)
+[242/274] WarmupHBD@n_eos  building_1019/minneapolis_0129 score=0.03030 steps=2016 wall=95s sim=79s policy=6.3s (5749s elapsed)
+[243/274] WarmupHBD@n_eos  building_1009/minneapolis_0716 score=0.00263 steps=2016 wall=148s sim=126s policy=7.1s (5800s elapsed)
+[244/274] WarmupHBD@n_eos  building_1026/minneapolis_1008 score=0.00328 steps=2016 wall=126s sim=108s policy=5.8s (5818s elapsed)
+lowest available MB 2722
+[245/274] WarmupHBD@n_eos  building_1004/minneapolis_0312 score=0.01618 steps=2016 wall=211s sim=184s policy=7.0s (5831s elapsed)
+[246/274] WarmupHBD@n_eos  building_1035/minneapolis_0423 score=0.00232 steps=2016 wall=133s sim=111s policy=7.9s (5850s elapsed)
+[247/274] WarmupHBD@n_eos  building_1050/fairbanks_0827   score=0.00048 steps=2016 wall=319s sim=278s policy=11.1s (5860s elapsed)
+[248/274] WarmupHBD@n_eos  building_1075/minneapolis_0604 score=0.00199 steps=2016 wall=95s sim=79s policy=6.7s (5896s elapsed)
+[249/274] WarmupHBD@n_eos  building_1063/minneapolis_0827 score=0.00272 steps=2016 wall=158s sim=136s policy=6.2s (5908s elapsed)
+[250/274] WarmupHBD@n_eos  building_1019/phoenix_0528     score=0.00713 steps=2016 wall=93s sim=78s policy=5.5s (5943s elapsed)
+[251/274] WarmupHBD@n_eos  building_1009/phoenix_0416     score=0.00316 steps=2016 wall=144s sim=123s policy=7.0s (5975s elapsed)
+[252/274] WarmupHBD@n_eos  building_1026/phoenix_1112     score=0.00179 steps=2016 wall=122s sim=103s policy=6.3s (5982s elapsed)
+[253/274] WarmupHBD@n_eos  building_1004/phoenix_1001     score=0.00713 steps=2016 wall=209s sim=183s policy=6.9s (6027s elapsed)
+[254/274] WarmupHBD@n_eos  building_1035/phoenix_0122     score=0.00076 steps=2016 wall=132s sim=110s policy=7.9s (6028s elapsed)
+[255/274] WarmupHBD@n_eos  building_1050/minneapolis_1119 score=0.00216 steps=2016 wall=310s sim=270s policy=9.3s (6057s elapsed)
+[256/274] WarmupHBD@n_eos  building_1075/phoenix_0305     score=0.00104 steps=2016 wall=95s sim=79s policy=6.7s (6070s elapsed)
+[257/274] WarmupHBD@n_eos  building_1063/phoenix_0709     score=0.00957 steps=2016 wall=156s sim=134s policy=6.2s (6099s elapsed)
+[258/274] WarmupHBD@n_eos  building_1019/singapore_1112   score=0.00452 steps=2016 wall=93s sim=78s policy=6.1s (6121s elapsed)
+[259/274] WarmupHBD@n_eos  building_1009/singapore_0820   score=0.00407 steps=2016 wall=144s sim=122s policy=6.9s (6170s elapsed)
+[260/274] WarmupHBD@n_eos  building_1026/singapore_0122   score=0.00468 steps=2016 wall=127s sim=108s policy=6.5s (6184s elapsed)
+[261/274] WarmupHBD@n_eos  building_1004/singapore_0416   score=0.00687 steps=2016 wall=208s sim=182s policy=6.9s (6191s elapsed)
+[262/274] WarmupHBD@n_eos  building_1035/singapore_0528   score=0.00414 steps=2016 wall=130s sim=108s policy=7.0s (6200s elapsed)
+[263/274] WarmupHBD@n_eos  building_1050/phoenix_0820     score=0.00628 steps=2016 wall=311s sim=270s policy=11.1s (6219s elapsed)
+[264/274] WarmupHBD@n_eos  building_1075/singapore_1001   score=0.00361 steps=2016 wall=96s sim=79s policy=6.8s (6266s elapsed)
+[265/274] WarmupHBD@n_eos  building_1063/singapore_0305   score=0.00497 steps=2016 wall=158s sim=135s policy=6.3s (6279s elapsed)
+[266/274] WarmupHBD@n_eos  building_1019/fairbanks_0312   score=0.02070 steps=2016 wall=94s sim=78s policy=6.3s (6294s elapsed)
+[267/274] WarmupHBD@n_eos  building_1009/fairbanks_0129   score=0.02662 steps=2016 wall=143s sim=121s policy=7.2s (6334s elapsed)
+[268/274] WarmupHBD@n_eos  building_1026/fairbanks_1119   score=0.03376 steps=2016 wall=125s sim=106s policy=5.9s (6344s elapsed)
+[269/274] WarmupHBD@n_eos  building_1035/fairbanks_1119   score=0.01915 steps=2016 wall=126s sim=105s policy=7.1s (6392s elapsed)
+[270/274] WarmupHBD@n_eos  building_1004/fairbanks_0312   score=0.01964 steps=2016 wall=210s sim=184s policy=7.0s (6394s elapsed)
+[271/274] WarmupHBD@n_eos  building_1050/singapore_0709   score=0.00535 steps=2016 wall=308s sim=268s policy=10.9s (6407s elapsed)
+[272/274] WarmupHBD@n_eos  building_1075/minneapolis_0129 score=0.01797 steps=2016 wall=86s sim=71s policy=6.2s (6420s elapsed)
+[273/274] WarmupHBD@n_eos  building_1063/minneapolis_0129 score=0.01653 steps=2016 wall=142s sim=121s policy=5.7s (6436s elapsed)
+[274/274] WarmupHBD@n_eos  building_1050/fairbanks_1119   score=0.01159 steps=2016 wall=248s sim=215s policy=8.2s (6527s elapsed)
+20 jobs (0 already done), 7 workers, steps=2016 -> /home/fannam/workspace/smart-building-rl/results/m78_seed17321
+[1/20] WarmupHBD@h1000  building_train_7/atlanta_8     score=0.00429 steps=2016 wall=69s sim=56s policy=4.1s (69s elapsed)
+[2/20] WarmupHBD@h1000  building_train_1/singapore_8   score=0.00643 steps=2016 wall=102s sim=85s policy=5.4s (102s elapsed)
+[3/20] WarmupHBD@h1000  building_train_4/atlanta_5     score=0.00491 steps=2016 wall=137s sim=116s policy=5.6s (137s elapsed)
+[4/20] WarmupHBD@h1000  building_train_7/denver_5      score=0.00166 steps=2016 wall=69s sim=57s policy=3.9s (138s elapsed)
+[5/20] WarmupHBD@h1000  building_train_5/fairbanks_5   score=0.00095 steps=2016 wall=140s sim=115s policy=8.1s (140s elapsed)
+[6/20] WarmupHBD@h1000  building_train_5/denver_3      score=0.00303 steps=2016 wall=143s sim=117s policy=9.4s (144s elapsed)
+[7/20] WarmupHBD@h1000  building_train_8/fairbanks_8   score=0.01292 steps=2016 wall=62s sim=51s policy=4.5s (164s elapsed)
+[8/20] WarmupHBD@h1000  building_train_2/fairbanks_2   score=0.01361 steps=2016 wall=184s sim=154s policy=10.2s (184s elapsed)
+[9/20] WarmupHBD@h1000  building_train_2/phoenix_6     score=0.00732 steps=2016 wall=184s sim=155s policy=10.1s (184s elapsed)
+[10/20] WarmupHBD@h1000  building_train_8/phoenix_4     score=0.00810 steps=2016 wall=61s sim=51s policy=4.4s (199s elapsed)
+[11/20] HeatBalanceDispatchPolicy building_train_1/singapore_8   score=0.00663 steps=2016 wall=97s sim=85s policy=2.1s (235s elapsed)
+[12/20] HeatBalanceDispatchPolicy building_train_7/atlanta_8     score=0.00481 steps=2016 wall=67s sim=57s policy=2.1s (265s elapsed)
+[13/20] HeatBalanceDispatchPolicy building_train_4/atlanta_5     score=0.00548 steps=2016 wall=132s sim=116s policy=2.6s (297s elapsed)
+[14/20] HeatBalanceDispatchPolicy building_train_7/denver_5      score=0.00210 steps=2016 wall=65s sim=56s policy=1.8s (300s elapsed)
+[15/20] HeatBalanceDispatchPolicy building_train_5/fairbanks_5   score=0.00140 steps=2016 wall=131s sim=113s policy=2.9s (316s elapsed)
+[16/20] HeatBalanceDispatchPolicy building_train_2/fairbanks_2   score=0.01359 steps=2016 wall=176s sim=155s policy=3.9s (316s elapsed)
+[17/20] HeatBalanceDispatchPolicy building_train_5/denver_3      score=0.00336 steps=2016 wall=133s sim=114s policy=3.3s (317s elapsed)
+[18/20] HeatBalanceDispatchPolicy building_train_2/phoenix_6     score=0.00761 steps=2016 wall=175s sim=154s policy=3.6s (318s elapsed)
+[19/20] HeatBalanceDispatchPolicy building_train_8/fairbanks_8   score=0.01383 steps=2016 wall=55s sim=48s policy=1.7s (320s elapsed)
+[20/20] HeatBalanceDispatchPolicy building_train_8/phoenix_4     score=0.00866 steps=2016 wall=46s sim=39s policy=1.4s (342s elapsed)
+20 jobs (0 already done), 7 workers, steps=2016 -> /home/fannam/workspace/smart-building-rl/results/m78_seed101
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_2/phoenix_6/config.gin
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_4/atlanta_5/config.gin
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_2/fairbanks_2/config.gin
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_7/denver_5/config.gin
+[1/20] FAIL sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json building_train_2/phoenix_6
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_2/phoenix_6/config.gin. Searched config paths: [''].
+
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_8/fairbanks_8/config.gin
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_8/phoenix_4/config.gin
+[2/20] FAIL sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json building_train_4/atlanta_5
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_4/atlanta_5/config.gin. Searched config paths: [''].
+
+[3/20] FAIL sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json building_train_7/denver_5
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_7/denver_5/config.gin. Searched config paths: [''].
+
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_1/singapore_8/config.gin
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_2/fairbanks_2/config.gin
+[4/20] FAIL sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json building_train_2/fairbanks_2
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_2/fairbanks_2/config.gin. Searched config paths: [''].
+
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_2/phoenix_6/config.gin
+[5/20] FAIL sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json building_train_8/fairbanks_8
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_8/fairbanks_8/config.gin. Searched config paths: [''].
+
+[6/20] FAIL sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json building_train_8/phoenix_4
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_8/phoenix_4/config.gin. Searched config paths: [''].
+
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_4/atlanta_5/config.gin
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_5/denver_3/config.gin
+[7/20] FAIL sbx.analytical.controller.hbd:HeatBalanceDispatchPolicy building_train_1/singapore_8
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_1/singapore_8/config.gin. Searched config paths: [''].
+
+[8/20] FAIL sbx.analytical.controller.hbd:HeatBalanceDispatchPolicy building_train_2/fairbanks_2
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_2/fairbanks_2/config.gin. Searched config paths: [''].
+
+[9/20] FAIL sbx.analytical.controller.hbd:HeatBalanceDispatchPolicy building_train_2/phoenix_6
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_2/phoenix_6/config.gin. Searched config paths: [''].
+
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_5/fairbanks_5/config.gin
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_7/atlanta_8/config.gin
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_7/denver_5/config.gin
+[10/20] FAIL sbx.analytical.controller.hbd:HeatBalanceDispatchPolicy building_train_4/atlanta_5
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_4/atlanta_5/config.gin. Searched config paths: [''].
+
+[11/20] FAIL sbx.analytical.controller.hbd:HeatBalanceDispatchPolicy building_train_5/denver_3
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_5/denver_3/config.gin. Searched config paths: [''].
+
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_8/fairbanks_8/config.gin
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_8/phoenix_4/config.gin
+[12/20] FAIL sbx.analytical.controller.hbd:HeatBalanceDispatchPolicy building_train_5/fairbanks_5
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_5/fairbanks_5/config.gin. Searched config paths: [''].
+
+[13/20] FAIL sbx.analytical.controller.hbd:HeatBalanceDispatchPolicy building_train_7/atlanta_8
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_7/atlanta_8/config.gin. Searched config paths: [''].
+
+[14/20] FAIL sbx.analytical.controller.hbd:HeatBalanceDispatchPolicy building_train_7/denver_5
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_7/denver_5/config.gin. Searched config paths: [''].
+
+[15/20] FAIL sbx.analytical.controller.hbd:HeatBalanceDispatchPolicy building_train_8/fairbanks_8
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_8/fairbanks_8/config.gin. Searched config paths: [''].
+
+[16/20] FAIL sbx.analytical.controller.hbd:HeatBalanceDispatchPolicy building_train_8/phoenix_4
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_8/phoenix_4/config.gin. Searched config paths: [''].
+
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_1/singapore_8/config.gin
+[17/20] FAIL sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json building_train_1/singapore_8
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_1/singapore_8/config.gin. Searched config paths: [''].
+
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_5/denver_3/config.gin
+[18/20] FAIL sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json building_train_5/denver_3
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_5/denver_3/config.gin. Searched config paths: [''].
+
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_7/atlanta_8/config.gin
+ERROR:root:Path not found: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_5/fairbanks_5/config.gin
+[19/20] FAIL sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json building_train_7/atlanta_8
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_7/atlanta_8/config.gin. Searched config paths: [''].
+
+[20/20] FAIL sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json building_train_5/fairbanks_5
+Traceback (most recent call last):
+  File "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py", line 48, in run_job
+    summary, arr = rollout(Path(scenario_dir), resolve(policy_spec), Path(kit), max_steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 123, in rollout
+    env, meta, spec = load_env(scenario_dir, kit)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/sbx/env.py", line 32, in load_env
+    env = ev.load_hybrid_environment(Path(scenario_dir).resolve() / "config.gin")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/smart_buildings/evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "/home/fannam/workspace/smart-building-rl/.venv/lib/python3.12/site-packages/gin/config.py", line 2457, in parse_config_file
+    raise IOError(err_str.format(config_file, prefixes))
+OSError: Unable to open file: /home/fannam/workspace/smart-building-rl/starter-kit/results/seed101/scenarios/building_train_5/fairbanks_5/config.gin. Searched config paths: [''].
+
+20 job(s) failed
+exit 1

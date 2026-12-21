@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1055/singapore_0827",
+  "policy": "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/n_both.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -9.871230815304443,
+  "mean_reward": -0.004896443856797839,
+  "score": 0.004896443856797839,
+  "mean_comfort": -1.1844713371075374e-05,
+  "mean_elec_cost": -0.0039667471288650745,
+  "mean_gas_cost": 0.0,
+  "mean_elec_carbon": -0.0009178519458319504,
+  "mean_gas_carbon": 0.0,
+  "terms_residual_max": 1.7904573275384639e-09,
+  "worst_step_reward": -0.02191007323563099,
+  "num_ahus": 6,
+  "num_zones": 46,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 3.6109857609990286,
+    "policy_init": 0.25184596100007184,
+    "policy": 6.617368461014848,
+    "sim": 114.65105342897368,
+    "reward_terms": 8.449651520004409,
+    "wall": 133.59076902599918
+  }
+}

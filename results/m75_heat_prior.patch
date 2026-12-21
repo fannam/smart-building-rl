@@ -1,0 +1,42 @@
+diff --git a/sbx/analytical/controller/hbd_tracked.py b/sbx/analytical/controller/hbd_tracked.py
+index b56a2c9..c634a67 100644
+--- a/sbx/analytical/controller/hbd_tracked.py
++++ b/sbx/analytical/controller/hbd_tracked.py
+@@ -43,7 +43,8 @@ WALL_PRIOR_P = (5.0, 2.0, 0.3)       # their prior variance in units of the mode
+ class TrackedRegimeHBD(RegimeHBD):
+     TRACKER = {"mode": "gone+never", "never_hour": 12.0, "warmup_rows": 288, "max_noise": 0.25, "forget": 1.0,
+                "min_margin": 0.3, "cold_off": True, "heating_off": False,
+-               "min_outside_c": 0.0, "neighbors": False, "pulse_ar": None, "zone_noise": None}
++               "min_outside_c": 0.0, "neighbors": False, "pulse_ar": None, "zone_noise": None,
++               "heat_prior": None}
+ 
+     def __init__(self, meta, spec, params=None):
+         params = dict(params or {})
+@@ -60,6 +61,7 @@ class TrackedRegimeHBD(RegimeHBD):
+         self.theta = np.zeros((n, self.dim))
+         self.cov = np.repeat(np.eye(self.dim)[None] * 1e3, n, axis=0)
+         self._wall_prior(self.theta, self.cov)
++        self._heat_prior(self.theta, self.cov)
+         self.hist = []                     # per obs: dict(T0, G, Ts, coil, fr, out, count)
+         self.people = []                   # per row: occupants assumed in the heat regressor
+         self.J = []                        # per row: prediction error in person units
+@@ -142,6 +144,19 @@ class TrackedRegimeHBD(RegimeHBD):
+         for j, p in enumerate(WALL_PRIOR_P):
+             cov[..., self.dim - 3 + j, self.dim - 3 + j] = p
+ 
++    def _heat_prior(self, theta, cov):
++        """`heat_prior` = (share, variance): an idle Sunday hardly drives the coils, so the heat terms start near zero and the
++        tracker cannot arm before the first Monday. Learned, they settle at about +share and -share of the controller's
++        own zone gain (0.43-0.56 in four kit buildings, PLAN.md Dec 18): start there."""
++        prior = self.tracker_cfg["heat_prior"]
++        if prior is None:
++            return
++        share, var = float(prior[0]), float(prior[1])
++        g = np.asarray(self.gain, dtype=float) * Q_SCALE
++        theta[..., 0], theta[..., 1] = share * g, -share * g
++        for j in (0, 1):
++            cov[..., j, j] = var
++
+     def _features(self, r):
+         h = self.hist
+         q = []

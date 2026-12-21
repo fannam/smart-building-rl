@@ -73,7 +73,7 @@ class KnownOccHBD(WarmupHBD):
 def run(scenario, arms, params, steps, out):
     from sbx.env import Sanitizer, load_env
 
-    res, occ = {}, None
+    res, occ, trace = {}, None, {}
     for arm in ["base"] + list(arms):
         env, meta, spec = load_env(_scenario_path(scenario), paths.KIT)
         obs, _ = env.reset()
@@ -81,9 +81,12 @@ def run(scenario, arms, params, steps, out):
         if arm != "base":
             pol.occ, pol.lead_h = occ, (float(arm.split(":")[1]) if ":" in arm else None)
         rooms, rows, total, comfort = [z.replace("VAV_", "room_") for z in pol.zones], [], 0.0, 0.0
+        rew, rel = [], []
         for _ in range(steps):
             obs, r, term, trunc, _ = env.step(san(pol.get_action(obs)))
             total += r
+            rew.append(r)
+            rel.append(pol.released.copy() if pol.leaving and not pol.day_off else np.zeros(pol.nz, dtype=bool))
             info, resp = env.get_reward_info_and_response()
             comfort += 0.6 * resp.normalized_productivity_regret
             if arm == "base":
@@ -93,7 +96,9 @@ def run(scenario, arms, params, steps, out):
                 break
         if arm == "base":
             occ = np.array(rows)
+        trace[f"reward_{arm}"], trace[f"released_{arm}"] = np.array(rew), np.array(rel)
         res[arm] = {"score": -total / steps, "comfort": -comfort / steps, "errors": pol.stats.get("guarded_steps", 0)}
+    np.savez_compressed(Path(out) / f"{_name(scenario)}.npz", occ=occ, **trace)
     (Path(out) / f"{_name(scenario)}.json").write_text(json.dumps({"scenario": scenario, "steps": steps, "arms": res}))
     b = res["base"]["score"]
     return f"{str(scenario)[-34:]:34s} base {b:.5f} (comfort {100 * res['base']['comfort'] / b:.1f}%)  " + "  ".join(

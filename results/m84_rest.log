@@ -1,0 +1,46 @@
+lowest available MB 20783
+lowest available MB 18219
+lowest available MB 16958
+lowest available MB 15295
+matrices 92106 36
+lowest available MB 14561
+matrices 148725 39
+matrices 148725 39
+lowest available MB 13658
+matrices 206814 54
+lowest available MB 13165
+lowest available MB 13119
+lowest available MB 13083
+responses 556s
+building_train_7/atlanta_8 day 2 setup 584s zones 36 CVs 92106; free zone temperature at 06:00 17.8, 15:00 20.8 C, outside 6..16
+lowest available MB 12099
+lowest available MB 11619
+lowest available MB 11221
+lowest available MB 11164
+lowest available MB 11091
+lowest available MB 10741
+responses 1250s
+responses 1251s
+building_train_1/phoenix_5 day 2 setup 1289s zones 39 CVs 148725; free zone temperature at 06:00 44.7, 15:00 46.5 C, outside 31..41
+building_train_1/fairbanks_1 day 2 setup 1289s zones 39 CVs 148725; free zone temperature at 06:00 -0.3, 15:00 0.5 C, outside -30..-8
+lowest available MB 10467
+lowest available MB 9868
+lowest available MB 9464
+lowest available MB 9253
+lowest available MB 9012
+lowest available MB 8984
+lowest available MB 8885
+lowest available MB 8841
+lowest available MB 8774
+lowest available MB 8743
+lowest available MB 8489
+lowest available MB 8461
+lowest available MB 8441
+lowest available MB 8344
+lowest available MB 8206
+lowest available MB 8200
+lowest available MB 8183
+lowest available MB 8182
+responses 1968s
+xargs: .venv/bin/python: terminated by signal 15
+exit 125

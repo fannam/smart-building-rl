@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "2",
+    "--steps",
+    "2016",
+    "--split",
+    "test",
+    "--run",
+    "m76_p19_eq",
+    "--policies",
+    "results.probes.p19_prior.inference:SafePolicy",
+    "--scenarios",
+    "building_1027/denver_1126",
+    "building_1027/fairbanks_0205",
+    "building_1076/minneapolis_0611",
+    "building_1040/phoenix_0319"
+  ],
+  "repo_sha": "10ed985112e0b7a0d04c972b93fcbd5b55a85149",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": null,
+  "splits": [
+    "test"
+  ],
+  "scenarios": [
+    "building_1027/denver_1126",
+    "building_1076/minneapolis_0611",
+    "building_1040/phoenix_0319",
+    "building_1027/fairbanks_0205"
+  ],
+  "policies": [
+    "results.probes.p19_prior.inference:SafePolicy"
+  ],
+  "max_steps": 2016,
+  "workers": 2,
+  "started": "2026-12-18T06:15:07"
+}

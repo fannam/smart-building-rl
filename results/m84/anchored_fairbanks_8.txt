@@ -1,0 +1,5 @@
+anchored (bias removed -0.74 K, in the day -0.56) building_train_8/fairbanks_8 day 2: heating, outside -8..-1 C; p20 = 100, by 19-24/0-4/4-6/6-9/9-13/13-16/16-19 h [0.0, 0.0, 15.3, 42.6, 23.6, 11.1, 7.4]
+    hold           101.5  by hour [0.0, 0.0, 8.3, 40.9, 24.2, 13.8, 14.3] 
+    gone            98.0  by hour [0.0, 0.0, 9.0, 44.2, 24.7, 11.7, 8.4] 
+    all             91.9  by hour [0.0, 0.0, 1.1, 37.3, 32.9, 13.3, 7.3] 
+    gone nofloor    87.3  by hour [0.0, 0.0, 9.2, 43.1, 21.8, 9.5, 3.7] 

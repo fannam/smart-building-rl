@@ -1,0 +1,33 @@
+lowest available MB 8393
+0 jobs (280 already done), 7 workers, steps=2016 -> /home/fannam/workspace/smart-building-rl/results/m78_nb
+0 jobs (20 already done), 7 workers, steps=2016 -> /home/fannam/workspace/smart-building-rl/results/m78_seed17321
+20 jobs (0 already done), 7 workers, steps=2016 -> /home/fannam/workspace/smart-building-rl/results/m78_seed101
+lowest available MB 6440
+lowest available MB 4619
+lowest available MB 4425
+[1/20] WarmupHBD@h1000  building_train_7/atlanta_8     score=0.00429 steps=2016 wall=69s sim=56s policy=4.0s (69s elapsed)
+[2/20] WarmupHBD@h1000  building_train_1/singapore_8   score=0.00639 steps=2016 wall=107s sim=90s policy=5.4s (107s elapsed)
+lowest available MB 4360
+lowest available MB 4358
+[3/20] WarmupHBD@h1000  building_train_4/atlanta_5     score=0.00497 steps=2016 wall=142s sim=121s policy=5.8s (142s elapsed)
+[4/20] WarmupHBD@h1000  building_train_7/denver_5      score=0.00164 steps=2016 wall=74s sim=62s policy=4.2s (142s elapsed)
+[5/20] WarmupHBD@h1000  building_train_5/fairbanks_5   score=0.00095 steps=2016 wall=145s sim=119s policy=8.1s (145s elapsed)
+[6/20] WarmupHBD@h1000  building_train_5/denver_3      score=0.00304 steps=2016 wall=146s sim=119s policy=9.3s (146s elapsed)
+lowest available MB 4341
+lowest available MB 4115
+[7/20] WarmupHBD@h1000  building_train_8/fairbanks_8   score=0.01319 steps=2016 wall=65s sim=54s policy=4.5s (172s elapsed)
+lowest available MB 4043
+[8/20] WarmupHBD@h1000  building_train_2/fairbanks_2   score=0.01325 steps=2016 wall=191s sim=161s policy=10.7s (191s elapsed)
+[9/20] WarmupHBD@h1000  building_train_2/phoenix_6     score=0.00728 steps=2016 wall=194s sim=164s policy=10.6s (194s elapsed)
+[10/20] WarmupHBD@h1000  building_train_8/phoenix_4     score=0.00826 steps=2016 wall=67s sim=55s policy=4.8s (209s elapsed)
+[11/20] HeatBalanceDispatchPolicy building_train_1/singapore_8   score=0.00663 steps=2016 wall=107s sim=94s policy=2.2s (250s elapsed)
+[12/20] HeatBalanceDispatchPolicy building_train_7/atlanta_8     score=0.00481 steps=2016 wall=71s sim=61s policy=2.2s (280s elapsed)
+[13/20] HeatBalanceDispatchPolicy building_train_4/atlanta_5     score=0.00548 steps=2016 wall=143s sim=125s policy=2.8s (315s elapsed)
+[14/20] HeatBalanceDispatchPolicy building_train_7/denver_5      score=0.00209 steps=2016 wall=71s sim=61s policy=1.9s (320s elapsed)
+[15/20] HeatBalanceDispatchPolicy building_train_2/fairbanks_2   score=0.01358 steps=2016 wall=189s sim=166s policy=4.2s (333s elapsed)
+[16/20] HeatBalanceDispatchPolicy building_train_2/phoenix_6     score=0.00762 steps=2016 wall=188s sim=166s policy=3.8s (334s elapsed)
+[17/20] HeatBalanceDispatchPolicy building_train_5/denver_3      score=0.00337 steps=2016 wall=146s sim=125s policy=3.6s (337s elapsed)
+[18/20] HeatBalanceDispatchPolicy building_train_5/fairbanks_5   score=0.00140 steps=2016 wall=143s sim=123s policy=3.1s (337s elapsed)
+[19/20] HeatBalanceDispatchPolicy building_train_8/fairbanks_8   score=0.01380 steps=2016 wall=60s sim=52s policy=1.8s (340s elapsed)
+[20/20] HeatBalanceDispatchPolicy building_train_8/phoenix_4     score=0.00870 steps=2016 wall=49s sim=42s policy=1.5s (364s elapsed)
+exit 0

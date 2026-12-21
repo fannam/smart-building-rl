@@ -904,6 +904,83 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   air above 0 C, both judged by the worst value since closing. Validation, denver + atlanta, 16 x 7 d: +0.39% plain, +0.73% mean, 9 better, 3 worse
   (worst -0.9). The first version had neither the 0 C limit nor the memory: at -40 C the gap fell below 5 K during the ramp, the lead was cut
   and the heating switched on and off (1027/fairbanks_0205 -1.4%, a test scenario: the limit was chosen after seeing it).
+- **What occupancy sensing still loses (Dec 18, `results/m75_occgap.sh`, `m75_read.py`; scripts `results/m75_*.py`).** Perfect sensing
+  without foresight (`future_occ.py` arm `past`) over p18, 8 kit scenarios x 10 d: **+1.63% plain** (fairbanks_1 +2.31, denver_5 +4.41,
+  fairbanks_2 +1.59, atlanta_8 +1.22, others +0.4..+0.9), almost all at 14-20 h: zones whose occupants left stay conditioned.
+  - **Most of it is sensor delay, which no policy can remove.** The occupant count reaches the policy 2 steps after a departure, and the
+    zone's temperature first shows which zone emptied 3 steps after it (`m75_dep_signal.py`); p18 releases 55 of 57 departures in denver_5
+    at exactly 3 steps (`m75_dep_delay.py`). The oracle releases after 1 step. denver_5's +4.4% is nearly all this.
+  - **Real misses, deep cold only** (`m75_late_why.py`; about 10% of departures, released 4-5 h late): fairbanks_1 21 "suspect" zones
+    (may hold an arrival that was not located) + 14 others; fairbanks_2 84 on the first Monday (tracker not trusted all day) + 69 suspect.
+  - **First Monday: zone models started from typical values (`heat_prior` in hbd_tracked; m76).** An idle Sunday hardly drives the coils,
+    so 35 of 85 zones in fairbanks_2 still had a heat coefficient <= 0 before Monday: the tracker could not arm, and the first warm-up
+    taught the rest too late to trust it that day. All learned terms are alike in six kit buildings: heat +-0.5 x the controller's zone
+    gain, temperature +-0.5, occupancy flag -0.42/+0.43, the rest ~0 (`m75_theta0.py`). Starting from them, the tracker is trusted on the
+    first Monday with error 0.07-0.10 (later days 0.05-0.07). Prior variance: 10 slows learning (4 d kit +0.04%, Tuesday -0.24%), **1000
+    (loose) works: first 4 days of all 30 kit scenarios +0.12% plain, +0.17% mean, 17 better, 6 worse (worst phoenix_3 -0.51); unseen
+    test 56 x 7 d vs p18 +0.15% plain, +0.30% mean, 29 better, 9 worse (worst 1027/fairbanks_0205 -0.81).**
+    -> **p19** = p18 + `heat_prior` 1000, `results/probes/p19_prior` (sha 4be9b9da; public 0.00898 on Dec 19, same as p17), built by `results/m76_build_p19.sh`; built = evaluated on 4
+    test scenarios. **30-day kit vs p18: +0.05% plain, 14 better, 2 worse (worst phoenix_3 -0.06)** (`results/m76_kit_read.py`): the gain is
+    in the first week, so the 7-day test split shows more. Still open: "suspect" zones that are never released early (deep cold).
+- **How far is p20 from the physical optimum? (Dec 19, offline study, `results/m81_*`, `m84_setup.py`, `m84b_lp.py`, `m89_morning.py`.)**
+  Per-zone linear programme on the simulator's own heat matrices for one Wednesday, with comfort band, floor flow, discharge limit and
+  capacity, anchored to the temperatures p20's real day implies. Energy only; p20's energy that day = 100:
+  | scenario | perfect departure sensing | + every arrival known | no floor flow (impossible) |
+  | --- | --- | --- | --- |
+  | phoenix_4 | 98.4 | 97.4 | 93.8 |
+  | fairbanks_8 | 98.0 | 91.9 | 87.3 |
+  | atlanta_8 (mild heating) | 100.7 | 84.2 | 94.0 |
+  - Approximate: 15-minute blocks, fan at 200 Pa, air term linearised at the band edge (why a bound can read 100.7). p20's comfort loss
+    (0.7-1.6% of the score by climate) comes on top. One day, three scenarios.
+  - Not anchored (`m84_lp.py`), the repeated day ran 1 K warm in atlanta_8 and showed a false 6% gap.
+  - Zones already sit within 0.04 K of their limit (`m81_read.py`); pre-cooling or other timing is worth nothing in the hot case.
+  - **Without knowing arrivals, about 0-2% of energy is left. 0.00870 (-3.1%) is not in sight for a fair controller of this plant.**
+- **Mondays and deep cold against the optimum (Dec 19, offline, `m90_setup.py`, `m90_ledger.py`, `m90_lp.py`, `m91_compare.py`).**
+  Causal single days (no repeated day), discomfort priced. Best plan with perfect departure sensing, p20's day = 100 including discomfort:
+  atlanta_8 Mon 95.5 / 96.5, denver_2 Mon 98.9, fairbanks_8 Mon 99.9 / 100.7, fairbanks_1 Mon 94.8, **fairbanks_1 Thu (-36..-32 C) 92.3**, phoenix_4 Mon 110.6.
+  - **Not a proven bound.** Values above 100 mean the solver stopped short (phoenix_4; also fairbanks_8 and probably fairbanks_1 on Mondays, where
+    it moved heat into the evening), so those days say little. p20's own heat plan costs 126-282 in this model, so it does not reproduce p20 well.
+    Some solves were stopped early (no figure for the remaining days).
+  - fairbanks_1 Thu, the one large gap (7.4% energy): +5.2 in 04-09 h (later, harder warm-up), +4.2 in 13-19 h (p20 still heats zones whose
+    people have left: needs departure sensing), -1.1 in 09-13 h.
+  - Simulator test of the morning part, 5 scenarios x 9.5 d each, chosen because they looked promising: short lead up to 8 K below comfort (`g8`,
+    `m92_gap`) +0.27% plain; g8 + back-loaded ramp (`p6`, `m93_ramp`) +0.32%; stronger ramp (`p4`) -0.54%; shorter lead after cold weekends
+    (`d45`) +0.06%. A late start saves 2-12% before 06 h and gives nearly all of it back after.
+  - **Validation (`m94_val`, 56 x 7 d, against p20): neither holds up.** `g8` -0.02% plain (8 better / 4 worse), worst -1.38%; `p6` +0.01% plain
+    (21 / 14), worst -3.72% (mean: fairbanks +0.29%, denver -0.34%). Dropped, no p21; p20 stays the candidate.
+- **On/off handlers late in the day (Dec 19, `hbd_duty.py`, `results/m86_*`): closed.** Exact responses promised 2.6% of 08-19 h energy in
+  phoenix_4 and 1.1-3.4% in fairbanks_8 (`m85_duty.py`). In the simulator, 6 kit x 4 d against p20, each zone learning its overshoot:
+  released share >= 0.5 -7.80% plain, >= 0.7 -2.55%, >= 0.85 -0.44%; no scenario gained more than 0.01%. Energy alone: -0.99, -0.08, -0.08%,
+  so better comfort control cannot rescue it. The first run (`m86_duty_invalid`) is void: the class overwrote the tracker's `self.heat` and
+  no zone was released. Control with switching off = p20 exactly; `tests/test_hbd_duty.py` guards the names.
+- **Ideas from two other teams' notebooks (Dec 18, m78-m80; options in `WarmupHBD`, tests `tests/test_hbd_day_edges.py`).**
+  - **Last step of the comfort day (`eos: 1`): kept.** A step's reward counts the occupancy at its end, and at 19:00 that is always 0
+    (10 people on average at 18:55, 0 at 19:00), so the 18:55 action conditions nobody. Validation +0.52% plain (50/5); unseen test
+    +0.07% plain, median +0.13% (47/9). The test's one big loss (1020/atlanta_1126, -12%) is not the option: a changed path made the
+    tracker release an occupied zone two hours early on the next day (p19 itself releases it wrongly at 18:50). Built into the step
+    after the full `_targets` (an early return skipped the flush layer's bookkeeping; same result).
+    Kit 30 x 30 d: +0.135% plain, 27/3, worst -0.38% (7/denver_5), every climate positive (+0.06% to +0.19%).
+    -> **p20** = p19 + `eos` 1, `results/probes/p20_eos` (sha cee45e34), built by `results/m80_build_p20.sh`; built = evaluated on 4 kit
+    scenarios x 7 d (zero difference). **Public 0.00898** (told by the user Dec 21; 0.00897 expected), same as p17 and p19.
+  - **Morning lead per air handler: dropped.** Validation +0.32% (7/1, deep cold only), test +0.03% with it vs +0.09% without.
+  - **Lead shrink x0.92 (HBD 0.96): nothing** (+0.02%).
+  - **No free step in the morning:** 3% of the peak occupancy is in at 06:00 and that step carries the day's largest comfort loss (0.13%).
+  - **Occupancy seed robustness:** p19 over plain HBD, 10 kit x 7 d: default seed +6.32%, seed 101 +6.25%. Not fitted to one arrival draw.
+  - **Tracker false releases are the tail risk:** one wrong release with 10 people present costs 12% of a week.
+- **New-approach search after p17 (Dec 18; public top 0.00814, top 100 needs about 0.00870 = -3.1% from p17). Nothing >= 1% found.**
+  - **Score = energy + discomfort, no sign trick.** Every reward term is <= 0. Each step's energy cost is divided by the building's maximum
+    cost at the same hour's price (80 kW electricity + 205 kW gas per handler, `scenario_generator.py`), so with electricity alone the
+    hourly price and carbon cancel: in hot climates the score is kWh. In mixed climates the electricity-to-gas ratio moves only ~+-10%
+    over the day (16/18/20 c, carbon 88-105). Time-of-use shifting: closed.
+  - **Hot climates are near the plant's floor** (`results/m77_outdoor_air.py`, phoenix_4, singapore_8, 5 d): cooling electricity is 86-93% of
+    their cost; outdoor air is only 14-21% of the chiller's heat, supply air already sits at the 12 C minimum, recirculation at its 0.7 cap.
+    The morning pull-down is ~25% of the chiller heat, and the full-day study already showed earlier cooling does not pay.
+  - **No reheat of chilled air** in 4 mixed scenarios (`results/m77_reheat.py`): 0%.
+  - **Comfort price.** The reward's penalty is linear from the band edge (20% of productivity per K) and weighted by each zone's share of
+    the people present, and energy is normalised per handler; HBD charges a constant 22-34 kW gas-equivalent per zone-K. By the reward the
+    midday value is ~4 kW/K in a 6-handler, 39-zone building. But lowering the constant loses (m77, 8 kit x 4 d): x0.5 -0.17%, x0.25 -13%
+    (comfort -77% in atlanta_5): HBD plans one step ahead, so a cheaper price lets zones drift step by step. Untested: per-zone weights by
+    occupancy share with the same overall level.
 - **Air-handler coordination (Dec 18): closed, no lever.** Handlers share only the hot-water loop (pump 0.2% of the score,
   `results/energy/h2mild_30d.json`; boiler standing loss tiny next to the heat delivered) and the walls between their zones. Each
   handler's return air is from its own zones, and the cooling COP is constant (`air_handler.py`, `simulator_flexible_floor_plan.py`

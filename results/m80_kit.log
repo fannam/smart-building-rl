@@ -1,0 +1,27 @@
+lowest available MB 8410
+30 jobs (0 already done), 7 workers, steps=8640 -> /home/fannam/workspace/smart-building-rl/results/m76_kit
+lowest available MB 5859
+lowest available MB 4946
+lowest available MB 4691
+[1/30] WarmupHBD@n_eos  building_train_1/atlanta_2     score=0.00242 steps=8640 wall=416s sim=361s policy=22.1s (416s elapsed)
+[2/30] WarmupHBD@n_eos  building_train_1/denver_7      score=0.00142 steps=8640 wall=416s sim=362s policy=21.6s (416s elapsed)
+[3/30] WarmupHBD@n_eos  building_train_1/singapore_8   score=0.00598 steps=8640 wall=416s sim=362s policy=21.9s (416s elapsed)
+[4/30] WarmupHBD@n_eos  building_train_1/fairbanks_1   score=0.04111 steps=8640 wall=417s sim=363s policy=21.8s (418s elapsed)
+[5/30] WarmupHBD@n_eos  building_train_1/phoenix_5     score=0.01342 steps=8640 wall=420s sim=365s policy=22.3s (420s elapsed)
+lowest available MB 4494
+lowest available MB 3959
+[6/30] WarmupHBD@n_eos  building_train_2/denver_8      score=0.00328 steps=8640 wall=775s sim=676s policy=39.1s (775s elapsed)
+[7/30] WarmupHBD@n_eos  building_train_2/atlanta_3     score=0.00236 steps=8640 wall=777s sim=675s policy=41.9s (777s elapsed)
+[8/30] WarmupHBD@n_eos  building_train_4/atlanta_5     score=0.00571 steps=8640 wall=564s sim=497s policy=23.4s (982s elapsed)
+[9/30] WarmupHBD@n_eos  building_train_4/denver_2      score=0.00423 steps=8640 wall=571s sim=504s policy=22.4s (991s elapsed)
+[10/30] WarmupHBD@n_eos  building_train_2/fairbanks_2   score=0.00965 steps=8640 wall=760s sim=661s policy=40.6s (1176s elapsed)
+[11/30] WarmupHBD@n_eos  building_train_2/phoenix_6     score=0.00667 steps=8640 wall=762s sim=663s policy=40.8s (1178s elapsed)
+[12/30] WarmupHBD@n_eos  building_train_2/singapore_1   score=0.00439 steps=8640 wall=770s sim=671s policy=40.7s (1187s elapsed)
+lowest available MB 3256
+lowest available MB 2540
+lowest available MB 2144
+lowest available MB 2122
+[13/30] WarmupHBD@n_eos  building_train_4/fairbanks_4   score=0.00096 steps=8640 wall=576s sim=508s policy=22.4s (1350s elapsed)
+[14/30] WarmupHBD@n_eos  building_train_4/phoenix_8     score=0.00103 steps=8640 wall=577s sim=509s policy=22.4s (1353s elapsed)
+lowest available MB 1772
+MEMORY LOW: stopping

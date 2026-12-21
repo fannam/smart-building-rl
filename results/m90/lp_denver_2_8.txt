@@ -1,0 +1,2 @@
+building_train_4/denver_2 day 8 (M) outside -9..9 C, zones at 04:00 15.3 C: p20 = 100 (discomfort 0.1, fan 3.9); energy by 19-24/0-4/4-6/6-9/9-13/13-19 h [0.0, 0.0, 19.3, 52.9, 23.4, 4.3]
+    gone  p20's own heat plan in this model  161.4 -> best   98.9  (strategy worth 38.7%; discomfort 0.0, fan 3.4)  energy by hour [0.0, 0.1, 13.9, 55.2, 24.4, 5.3]  passes 6, last window 0.48 K

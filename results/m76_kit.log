@@ -1,0 +1,45 @@
+lowest available MB 9062
+30 jobs (0 already done), 8 workers, steps=8640 -> /home/fannam/workspace/smart-building-rl/results/m76_kit
+lowest available MB 6420
+lowest available MB 4708
+lowest available MB 4559
+lowest available MB 4256
+lowest available MB 4243
+lowest available MB 4232
+lowest available MB 4220
+lowest available MB 4217
+lowest available MB 4213
+lowest available MB 4207
+lowest available MB 3885
+lowest available MB 3837
+[1/30] WarmupHBD@h1000  building_train_1/phoenix_5     score=0.01345 steps=8640 wall=481s sim=415s policy=26.8s (481s elapsed)
+[2/30] WarmupHBD@h1000  building_train_1/denver_7      score=0.00142 steps=8640 wall=482s sim=417s policy=25.8s (482s elapsed)
+[3/30] WarmupHBD@h1000  building_train_1/atlanta_2     score=0.00242 steps=8640 wall=482s sim=417s policy=26.1s (482s elapsed)
+[4/30] WarmupHBD@h1000  building_train_1/fairbanks_1   score=0.04123 steps=8640 wall=483s sim=418s policy=25.9s (483s elapsed)
+[5/30] WarmupHBD@h1000  building_train_1/singapore_8   score=0.00598 steps=8640 wall=484s sim=418s policy=26.1s (484s elapsed)
+[6/30] WarmupHBD@h1000  building_train_2/fairbanks_2   score=0.00966 steps=8640 wall=850s sim=736s policy=46.1s (850s elapsed)
+[7/30] WarmupHBD@h1000  building_train_2/denver_8      score=0.00329 steps=8640 wall=862s sim=750s policy=43.7s (862s elapsed)
+[8/30] WarmupHBD@h1000  building_train_2/atlanta_3     score=0.00236 steps=8640 wall=870s sim=754s policy=47.4s (870s elapsed)
+[9/30] WarmupHBD@h1000  building_train_4/denver_2      score=0.00423 steps=8640 wall=594s sim=524s policy=23.4s (1076s elapsed)
+[10/30] WarmupHBD@h1000  building_train_4/atlanta_5     score=0.00571 steps=8640 wall=596s sim=525s policy=24.6s (1079s elapsed)
+[11/30] WarmupHBD@h1000  building_train_4/fairbanks_4   score=0.00096 steps=8640 wall=601s sim=531s policy=23.4s (1085s elapsed)
+[12/30] WarmupHBD@h1000  building_train_2/singapore_1   score=0.00439 steps=8640 wall=803s sim=699s policy=42.4s (1285s elapsed)
+[13/30] WarmupHBD@h1000  building_train_2/phoenix_6     score=0.00668 steps=8640 wall=814s sim=710s policy=42.6s (1295s elapsed)
+[14/30] WarmupHBD@h1000  building_train_4/singapore_3   score=0.00626 steps=8640 wall=590s sim=519s policy=23.6s (1452s elapsed)
+[15/30] WarmupHBD@h1000  building_train_4/phoenix_8     score=0.00104 steps=8640 wall=605s sim=535s policy=23.3s (1455s elapsed)
+[16/30] WarmupHBD@h1000  building_train_5/atlanta_6     score=0.00384 steps=8640 wall=613s sim=518s policy=40.1s (1482s elapsed)
+[17/30] WarmupHBD@h1000  building_train_7/atlanta_8     score=0.00540 steps=8640 wall=293s sim=251s policy=17.8s (1589s elapsed)
+[18/30] WarmupHBD@h1000  building_train_5/denver_3      score=0.00315 steps=8640 wall=606s sim=512s policy=40.1s (1682s elapsed)
+[19/30] WarmupHBD@h1000  building_train_5/fairbanks_5   score=0.00097 steps=8640 wall=608s sim=517s policy=37.2s (1687s elapsed)
+[20/30] WarmupHBD@h1000  building_train_5/phoenix_1     score=0.00189 steps=8640 wall=602s sim=510s policy=39.0s (1688s elapsed)
+[21/30] WarmupHBD@h1000  building_train_7/denver_5      score=0.00359 steps=8640 wall=294s sim=252s policy=17.9s (1746s elapsed)
+[22/30] WarmupHBD@h1000  building_train_7/fairbanks_7   score=0.00656 steps=8640 wall=295s sim=254s policy=17.7s (1751s elapsed)
+[23/30] WarmupHBD@h1000  building_train_7/phoenix_3     score=0.00481 steps=8640 wall=289s sim=247s policy=18.3s (1771s elapsed)
+[24/30] WarmupHBD@h1000  building_train_7/singapore_6   score=0.00513 steps=8640 wall=286s sim=245s policy=17.5s (1875s elapsed)
+[25/30] WarmupHBD@h1000  building_train_5/singapore_4   score=0.00514 steps=8640 wall=594s sim=504s policy=37.5s (1879s elapsed)
+[26/30] WarmupHBD@h1000  building_train_8/atlanta_1     score=0.00371 steps=8640 wall=247s sim=210s policy=17.5s (1929s elapsed)
+[27/30] WarmupHBD@h1000  building_train_8/denver_6      score=0.00266 steps=8640 wall=249s sim=213s policy=17.3s (1936s elapsed)
+[28/30] WarmupHBD@h1000  building_train_8/fairbanks_8   score=0.01958 steps=8640 wall=250s sim=212s policy=17.5s (1937s elapsed)
+[29/30] WarmupHBD@h1000  building_train_8/phoenix_4     score=0.00865 steps=8640 wall=230s sim=196s policy=16.4s (1977s elapsed)
+[30/30] WarmupHBD@h1000  building_train_8/singapore_7   score=0.00498 steps=8640 wall=230s sim=195s policy=16.3s (1980s elapsed)
+exit 0

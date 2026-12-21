@@ -1,0 +1,1 @@
+building_train_8/phoenix_4 day 9 (T) outside 31..43 C, zones at 04:00 29.1 C: p20 = 100 (discomfort 0.2, fan 5.2); energy by 19-24/0-4/4-6/6-9/9-13/13-19 h [0.0, 0.0, 8.7, 28.8, 27.2, 35.1]

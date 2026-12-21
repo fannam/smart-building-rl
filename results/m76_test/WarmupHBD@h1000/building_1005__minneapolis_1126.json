@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1005/minneapolis_1126",
+  "policy": "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m54_warmup/params/h1000.json",
+  "max_steps": 2016,
+  "steps": 2016,
+  "terminated_naturally": false,
+  "total_reward": -9.821318519116176,
+  "mean_reward": -0.004871685773371119,
+  "score": 0.004871685773371119,
+  "mean_comfort": -5.693151351661656e-06,
+  "mean_elec_cost": -0.00023592510783839067,
+  "mean_gas_cost": -0.0011616995403130573,
+  "mean_elec_carbon": -5.6748003479216745e-05,
+  "mean_gas_carbon": -0.003411619899744607,
+  "terms_residual_max": 6.059965015903224e-09,
+  "worst_step_reward": -0.1276925802230835,
+  "num_ahus": 8,
+  "num_zones": 74,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 6.1806679040000745,
+    "policy_init": 0.3914045019992045,
+    "policy": 9.155733006991795,
+    "sim": 171.59230987308365,
+    "reward_terms": 13.269319588976941,
+    "wall": 200.6045665649999
+  }
+}

@@ -1,0 +1,27 @@
+lowest available MB 19637
+16 jobs (14 already done), 10 workers, steps=8640 -> /home/fannam/workspace/smart-building-rl/results/m76_kit
+lowest available MB 18214
+lowest available MB 15532
+lowest available MB 14335
+lowest available MB 13813
+lowest available MB 13456
+lowest available MB 12560
+lowest available MB 12293
+lowest available MB 11593
+[1/16] WarmupHBD@n_eos  building_train_7/phoenix_3     score=0.00481 steps=8640 wall=438s sim=365s policy=29.5s (438s elapsed)
+[2/16] WarmupHBD@n_eos  building_train_7/atlanta_8     score=0.00540 steps=8640 wall=438s sim=366s policy=28.3s (438s elapsed)
+[3/16] WarmupHBD@n_eos  building_train_7/denver_5      score=0.00360 steps=8640 wall=439s sim=366s policy=29.1s (439s elapsed)
+[4/16] WarmupHBD@n_eos  building_train_7/fairbanks_7   score=0.00656 steps=8640 wall=439s sim=368s policy=28.2s (439s elapsed)
+[5/16] WarmupHBD@n_eos  building_train_8/atlanta_1     score=0.00371 steps=8640 wall=344s sim=287s policy=26.3s (783s elapsed)
+[6/16] WarmupHBD@n_eos  building_train_8/fairbanks_8   score=0.01956 steps=8640 wall=343s sim=286s policy=26.7s (783s elapsed)
+[7/16] WarmupHBD@n_eos  building_train_8/denver_6      score=0.00265 steps=8640 wall=344s sim=287s policy=26.2s (783s elapsed)
+[8/16] WarmupHBD@n_eos  building_train_4/singapore_3   score=0.00625 steps=8640 wall=789s sim=680s policy=36.1s (790s elapsed)
+[9/16] WarmupHBD@n_eos  building_train_7/singapore_6   score=0.00512 steps=8640 wall=375s sim=315s policy=24.8s (813s elapsed)
+[10/16] WarmupHBD@n_eos  building_train_5/fairbanks_5   score=0.00097 steps=8640 wall=838s sim=693s policy=59.4s (840s elapsed)
+[11/16] WarmupHBD@n_eos  building_train_5/singapore_4   score=0.00513 steps=8640 wall=838s sim=693s policy=60.3s (840s elapsed)
+[12/16] WarmupHBD@n_eos  building_train_5/phoenix_1     score=0.00189 steps=8640 wall=842s sim=695s policy=62.1s (845s elapsed)
+[13/16] WarmupHBD@n_eos  building_train_5/denver_3      score=0.00315 steps=8640 wall=843s sim=695s policy=63.6s (846s elapsed)
+[14/16] WarmupHBD@n_eos  building_train_5/atlanta_6     score=0.00384 steps=8640 wall=845s sim=696s policy=64.1s (848s elapsed)
+[15/16] WarmupHBD@n_eos  building_train_8/singapore_7   score=0.00497 steps=8640 wall=246s sim=206s policy=18.3s (1029s elapsed)
+[16/16] WarmupHBD@n_eos  building_train_8/phoenix_4     score=0.00864 steps=8640 wall=250s sim=210s policy=18.6s (1033s elapsed)
+exit 0

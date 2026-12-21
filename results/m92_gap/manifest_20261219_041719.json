@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "3",
+    "--steps",
+    "2736",
+    "--run",
+    "m92_gap",
+    "--policies",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m92_gap/params/g8.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m92_gap/params/g10.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m92_gap/params/g8e4.json",
+    "--scenarios",
+    "building_train_7/atlanta_8",
+    "building_train_4/denver_2",
+    "building_train_8/atlanta_1",
+    "building_train_5/denver_3",
+    "building_train_7/fairbanks_7"
+  ],
+  "repo_sha": "10ed985112e0b7a0d04c972b93fcbd5b55a85149",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/starter-kit/smart_buildings/training_scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_train_4/denver_2",
+    "building_train_5/denver_3",
+    "building_train_7/atlanta_8",
+    "building_train_7/fairbanks_7",
+    "building_train_8/atlanta_1"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m92_gap/params/g8.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m92_gap/params/g10.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m92_gap/params/g8e4.json"
+  ],
+  "max_steps": 2736,
+  "workers": 3,
+  "started": "2026-12-19T04:17:19"
+}

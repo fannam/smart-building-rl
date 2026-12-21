@@ -1,0 +1,15 @@
+matrices 81388 30
+responses 311s
+building_train_8/phoenix_4 day 2 setup 330s zones 30 CVs 81388; free zone temperature at 06:00 43.0, 15:00 45.2 C, outside 27..39
+   lp free 7s
+   lp gone 4s
+   lp all 3s
+   heat only from 06:00 - 0.5 h: 8.506e+06
+   heat only from 06:00 - 1 h: 8.504e+06
+   heat only from 06:00 - 1.5 h: 8.504e+06
+   heat only from 06:00 - 2 h: 8.504e+06
+   heat only from 06:00 - 3 h: 8.504e+06
+   heat only from 06:00 - 4 h: 8.504e+06
+   heat only from 06:00 - 6 h: 8.504e+06
+   free -0.0% | gone +6.3% | all +7.0% (saving vs best lead 3 h)
+   p20's own plan that day costs 8.729e+06 (free optimum 8.504e+06: 2.6% below)

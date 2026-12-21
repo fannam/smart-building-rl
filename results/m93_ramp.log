@@ -1,0 +1,48 @@
+lowest available MB 19395
+20 jobs (0 already done), 7 workers, steps=2736 -> /home/fannam/workspace/smart-building-rl/results/m93_ramp
+lowest available MB 16642
+lowest available MB 13460
+lowest available MB 13174
+lowest available MB 12595
+lowest available MB 11650
+lowest available MB 11202
+lowest available MB 11177
+lowest available MB 11146
+lowest available MB 11033
+lowest available MB 10864
+lowest available MB 10836
+lowest available MB 10831
+lowest available MB 10815
+lowest available MB 10794
+lowest available MB 10781
+lowest available MB 10776
+[1/20] WarmupHBD@p6     building_train_8/fairbanks_8   score=0.01905 steps=2736 wall=123s sim=100s policy=9.0s (123s elapsed)
+lowest available MB 10711
+[2/20] WarmupHBD@p6     building_train_7/atlanta_8     score=0.00520 steps=2736 wall=131s sim=108s policy=8.1s (131s elapsed)
+[3/20] WarmupHBD@p6     building_train_7/fairbanks_7   score=0.00534 steps=2736 wall=135s sim=111s policy=8.4s (135s elapsed)
+lowest available MB 10661
+lowest available MB 10658
+lowest available MB 10636
+[4/20] WarmupHBD@p4     building_train_1/fairbanks_1   score=0.04841 steps=2736 wall=194s sim=162s policy=10.6s (194s elapsed)
+[5/20] WarmupHBD@p6     building_train_1/fairbanks_1   score=0.04789 steps=2736 wall=194s sim=162s policy=10.8s (194s elapsed)
+lowest available MB 10549
+lowest available MB 10383
+lowest available MB 10378
+lowest available MB 10337
+lowest available MB 10313
+[6/20] WarmupHBD@p4     building_train_7/atlanta_8     score=0.00521 steps=2736 wall=140s sim=117s policy=8.9s (263s elapsed)
+[7/20] WarmupHBD@p4     building_train_8/fairbanks_8   score=0.01921 steps=2736 wall=131s sim=107s policy=10.0s (265s elapsed)
+[8/20] WarmupHBD@p4     building_train_7/fairbanks_7   score=0.00536 steps=2736 wall=142s sim=117s policy=9.1s (273s elapsed)
+[9/20] WarmupHBD@p4     building_train_2/fairbanks_2   score=0.01298 steps=2736 wall=356s sim=300s policy=19.9s (356s elapsed)
+[10/20] WarmupHBD@p6     building_train_2/fairbanks_2   score=0.01291 steps=2736 wall=356s sim=300s policy=20.0s (356s elapsed)
+[11/20] WarmupHBD@d45    building_train_1/fairbanks_1   score=0.04819 steps=2736 wall=189s sim=159s policy=10.4s (383s elapsed)
+[12/20] WarmupHBD@d45    building_train_8/fairbanks_8   score=0.01907 steps=2736 wall=113s sim=93s policy=8.5s (386s elapsed)
+[13/20] WarmupHBD@d45    building_train_7/atlanta_8     score=0.00519 steps=2736 wall=124s sim=102s policy=7.8s (387s elapsed)
+[14/20] WarmupHBD@d45    building_train_7/fairbanks_7   score=0.00532 steps=2736 wall=124s sim=102s policy=7.6s (389s elapsed)
+[15/20] WarmupHBD@d45p7  building_train_8/fairbanks_8   score=0.01904 steps=2736 wall=89s sim=74s policy=6.4s (476s elapsed)
+[16/20] WarmupHBD@d45p7  building_train_7/atlanta_8     score=0.00519 steps=2736 wall=97s sim=82s policy=5.8s (480s elapsed)
+[17/20] WarmupHBD@d45p7  building_train_7/fairbanks_7   score=0.00534 steps=2736 wall=98s sim=82s policy=5.8s (484s elapsed)
+[18/20] WarmupHBD@d45    building_train_2/fairbanks_2   score=0.01285 steps=2736 wall=305s sim=258s policy=16.6s (498s elapsed)
+[19/20] WarmupHBD@d45p7  building_train_1/fairbanks_1   score=0.04828 steps=2736 wall=143s sim=122s policy=7.0s (499s elapsed)
+[20/20] WarmupHBD@d45p7  building_train_2/fairbanks_2   score=0.01278 steps=2736 wall=238s sim=205s policy=12.0s (595s elapsed)
+exit 0

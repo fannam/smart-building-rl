@@ -43,7 +43,8 @@ WALL_PRIOR_P = (5.0, 2.0, 0.3)       # their prior variance in units of the mode
 class TrackedRegimeHBD(RegimeHBD):
     TRACKER = {"mode": "gone+never", "never_hour": 12.0, "warmup_rows": 288, "max_noise": 0.25, "forget": 1.0,
                "min_margin": 0.3, "cold_off": True, "heating_off": False,
-               "min_outside_c": 0.0, "neighbors": False, "pulse_ar": None, "zone_noise": None}
+               "min_outside_c": 0.0, "neighbors": False, "pulse_ar": None, "zone_noise": None,
+               "heat_prior": None}
 
     def __init__(self, meta, spec, params=None):
         params = dict(params or {})
@@ -60,6 +61,7 @@ class TrackedRegimeHBD(RegimeHBD):
         self.theta = np.zeros((n, self.dim))
         self.cov = np.repeat(np.eye(self.dim)[None] * 1e3, n, axis=0)
         self._wall_prior(self.theta, self.cov)
+        self._heat_prior(self.theta, self.cov)
         self.hist = []                     # per obs: dict(T0, G, Ts, coil, fr, out, count)
         self.people = []                   # per row: occupants assumed in the heat regressor
         self.J = []                        # per row: prediction error in person units
@@ -141,6 +143,23 @@ class TrackedRegimeHBD(RegimeHBD):
         theta[..., -3:] = WALL_PRIOR
         for j, p in enumerate(WALL_PRIOR_P):
             cov[..., self.dim - 3 + j, self.dim - 3 + j] = p
+
+    def _heat_prior(self, theta, cov):
+        """`heat_prior` = variance: start every zone's model from the values it settles at, alike in six kit buildings
+        (PLAN.md, Dec 18). An idle Sunday hardly drives the coils, so without this the heat terms are still near zero on
+        the first Monday and the tracker cannot arm, and the first warm-up teaches the rest too late to trust it that day.
+        Heat terms are relative to the controller's own zone gain."""
+        var = self.tracker_cfg["heat_prior"]
+        if var is None:
+            return
+        g = np.asarray(self.gain, dtype=float) * Q_SCALE
+        theta[..., 0], theta[..., 1] = 0.5 * g, -0.5 * g
+        base = 2 * LAGS
+        theta[..., LAGS], theta[..., LAGS + 1] = 0.5, -0.5
+        theta[..., base], theta[..., base + 1] = -0.42, 0.43
+        theta[..., base + 4], theta[..., base + 6] = 0.0008, 0.001
+        for j in range(base + 7):
+            cov[..., j, j] = float(var)
 
     def _features(self, r):
         h = self.hist

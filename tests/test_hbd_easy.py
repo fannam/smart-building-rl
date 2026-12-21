@@ -16,6 +16,7 @@ def leads(monkeypatch):
         p.wu = {**WarmupHBD.WARMUP, "easy": 0.5, "easy_out": 0.0, "easy_hold": True, **cfg}
         p.comfort, p.nz, p.now_col, p.outside_col, p.obs_norm = (294.0, 297.0), 3, 0, [1], {}
         p.deep_gap, p.night_gap, p.night_out = 0.0, 0.0, np.inf
+        p.morning_checked, p.lead_scale = True, 1.0
         for k in LEADS:
             setattr(p, k, 1.0)
         out = [p._targets(np.array([0.0, o + 273.15]), np.full(3, 294.0 - g), 4.0, 1)[2] for g, o in steps]

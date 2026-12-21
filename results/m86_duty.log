@@ -1,0 +1,38 @@
+lowest available MB 17200
+2 jobs (0 already done), 2 workers, steps=576 -> /home/fannam/workspace/smart-building-rl/results/m86_control
+lowest available MB 16646
+lowest available MB 16437
+lowest available MB 16323
+lowest available MB 16316
+[1/2] DutyHBD@off      building_train_8/fairbanks_8   score=0.00866 steps=576 wall=26s sim=18s policy=1.5s (26s elapsed)
+[2/2] DutyHBD@off      building_train_8/phoenix_4     score=0.00650 steps=576 wall=26s sim=19s policy=1.5s (26s elapsed)
+control building_train_8__phoenix_4.npz max diff 0.0
+control building_train_8__fairbanks_8.npz max diff 0.0
+18 jobs (0 already done), 6 workers, steps=1152 -> /home/fannam/workspace/smart-building-rl/results/m86_duty
+lowest available MB 15457
+lowest available MB 14735
+lowest available MB 14645
+lowest available MB 14640
+[1/18] DutyHBD@r7       building_train_8/phoenix_4     score=0.00924 steps=1152 wall=61s sim=46s policy=4.5s (61s elapsed)
+[2/18] DutyHBD@r7       building_train_8/fairbanks_8   score=0.01274 steps=1152 wall=61s sim=46s policy=4.6s (61s elapsed)
+lowest available MB 14564
+[3/18] DutyHBD@r7       building_train_7/atlanta_8     score=0.00528 steps=1152 wall=66s sim=51s policy=4.2s (66s elapsed)
+lowest available MB 14499
+lowest available MB 14259
+lowest available MB 14137
+[4/18] DutyHBD@r7       building_train_1/fairbanks_1   score=0.03146 steps=1152 wall=94s sim=75s policy=4.6s (94s elapsed)
+[5/18] DutyHBD@r7       building_train_1/phoenix_5     score=0.01251 steps=1152 wall=96s sim=76s policy=5.6s (96s elapsed)
+[6/18] DutyHBD@r7       building_train_4/singapore_3   score=0.00637 steps=1152 wall=127s sim=103s policy=5.7s (127s elapsed)
+[7/18] DutyHBD@r5       building_train_1/fairbanks_1   score=0.03225 steps=1152 wall=95s sim=77s policy=4.9s (155s elapsed)
+[8/18] DutyHBD@r5       building_train_8/fairbanks_8   score=0.01313 steps=1152 wall=60s sim=47s policy=4.7s (157s elapsed)
+[9/18] DutyHBD@r5       building_train_1/phoenix_5     score=0.01344 steps=1152 wall=96s sim=78s policy=5.8s (157s elapsed)
+[10/18] DutyHBD@r5       building_train_7/atlanta_8     score=0.00530 steps=1152 wall=65s sim=52s policy=4.3s (159s elapsed)
+[11/18] DutyHBD@r5       building_train_8/phoenix_4     score=0.00982 steps=1152 wall=61s sim=48s policy=4.7s (188s elapsed)
+[12/18] DutyHBD@r5       building_train_4/singapore_3   score=0.00765 steps=1152 wall=129s sim=105s policy=5.9s (195s elapsed)
+[13/18] DutyHBD@r85      building_train_7/atlanta_8     score=0.00523 steps=1152 wall=64s sim=51s policy=4.3s (223s elapsed)
+[14/18] DutyHBD@r85      building_train_8/fairbanks_8   score=0.01262 steps=1152 wall=56s sim=44s policy=4.3s (244s elapsed)
+[15/18] DutyHBD@r85      building_train_1/fairbanks_1   score=0.03129 steps=1152 wall=91s sim=74s policy=4.4s (246s elapsed)
+[16/18] DutyHBD@r85      building_train_1/phoenix_5     score=0.01204 steps=1152 wall=92s sim=74s policy=5.5s (248s elapsed)
+[17/18] DutyHBD@r85      building_train_8/phoenix_4     score=0.00862 steps=1152 wall=55s sim=43s policy=4.2s (250s elapsed)
+[18/18] DutyHBD@r85      building_train_4/singapore_3   score=0.00621 steps=1152 wall=116s sim=94s policy=5.2s (273s elapsed)
+exit 0

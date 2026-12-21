@@ -1,0 +1,76 @@
+lowest available MB 9096
+56 jobs (0 already done), 8 workers, steps=2016 -> /home/fannam/workspace/smart-building-rl/results/m76_test
+lowest available MB 6433
+lowest available MB 4951
+lowest available MB 4787
+[1/56] WarmupHBD@h1000  building_1027/atlanta_0205     score=0.00137 steps=2016 wall=83s sim=70s policy=3.9s (83s elapsed)
+[2/56] WarmupHBD@h1000  building_1076/atlanta_1015     score=0.00231 steps=2016 wall=85s sim=71s policy=4.5s (85s elapsed)
+[3/56] WarmupHBD@h1000  building_1012/atlanta_0319     score=0.00081 steps=2016 wall=86s sim=71s policy=4.6s (86s elapsed)
+lowest available MB 4620
+lowest available MB 4545
+lowest available MB 4541
+[4/56] WarmupHBD@h1000  building_1020/atlanta_1126     score=0.00088 steps=2016 wall=112s sim=93s policy=6.4s (112s elapsed)
+[5/56] WarmupHBD@h1000  building_1055/atlanta_0430     score=0.00307 steps=2016 wall=132s sim=112s policy=6.5s (132s elapsed)
+lowest available MB 4426
+lowest available MB 4416
+lowest available MB 4401
+[6/56] WarmupHBD@h1000  building_1012/denver_1015      score=0.00080 steps=2016 wall=86s sim=72s policy=4.6s (171s elapsed)
+lowest available MB 4303
+lowest available MB 4296
+lowest available MB 4295
+[7/56] WarmupHBD@h1000  building_1027/denver_1126      score=0.00170 steps=2016 wall=85s sim=73s policy=3.9s (197s elapsed)
+[8/56] WarmupHBD@h1000  building_1005/atlanta_0903     score=0.00474 steps=2016 wall=199s sim=170s policy=8.2s (199s elapsed)
+[9/56] WarmupHBD@h1000  building_1020/denver_0430      score=0.00091 steps=2016 wall=113s sim=96s policy=6.4s (200s elapsed)
+lowest available MB 4184
+[10/56] WarmupHBD@h1000  building_1040/atlanta_0611     score=0.00728 steps=2016 wall=205s sim=180s policy=5.8s (206s elapsed)
+lowest available MB 4162
+[11/56] WarmupHBD@h1000  building_1065/atlanta_0723     score=0.00452 steps=2016 wall=223s sim=192s policy=8.9s (224s elapsed)
+[12/56] WarmupHBD@h1000  building_1005/denver_0723      score=0.00410 steps=2016 wall=202s sim=172s policy=9.5s (286s elapsed)
+[13/56] WarmupHBD@h1000  building_1076/denver_0319      score=0.00685 steps=2016 wall=91s sim=77s policy=4.8s (290s elapsed)
+[14/56] WarmupHBD@h1000  building_1012/fairbanks_0723   score=0.00063 steps=2016 wall=92s sim=78s policy=4.7s (298s elapsed)
+[15/56] WarmupHBD@h1000  building_1055/denver_0205      score=0.00264 steps=2016 wall=137s sim=117s policy=6.6s (308s elapsed)
+lowest available MB 4129
+[16/56] WarmupHBD@h1000  building_1040/denver_0611      score=0.00405 steps=2016 wall=208s sim=183s policy=5.9s (340s elapsed)
+[17/56] WarmupHBD@h1000  building_1020/fairbanks_0903   score=0.00042 steps=2016 wall=117s sim=100s policy=5.8s (341s elapsed)
+[18/56] WarmupHBD@h1000  building_1027/fairbanks_0319   score=0.00556 steps=2016 wall=87s sim=76s policy=4.0s (373s elapsed)
+[19/56] WarmupHBD@h1000  building_1005/fairbanks_1015   score=0.00449 steps=2016 wall=201s sim=171s policy=9.3s (401s elapsed)
+[20/56] WarmupHBD@h1000  building_1065/denver_0903      score=0.00084 steps=2016 wall=223s sim=194s policy=7.7s (420s elapsed)
+[21/56] WarmupHBD@h1000  building_1076/fairbanks_0430   score=0.00528 steps=2016 wall=88s sim=75s policy=4.6s (428s elapsed)
+[22/56] WarmupHBD@h1000  building_1055/fairbanks_0205   score=0.02537 steps=2016 wall=134s sim=114s policy=6.8s (431s elapsed)
+[23/56] WarmupHBD@h1000  building_1012/minneapolis_0319 score=0.00384 steps=2016 wall=90s sim=76s policy=4.7s (463s elapsed)
+lowest available MB 4070
+[24/56] WarmupHBD@h1000  building_1040/fairbanks_1126   score=0.02824 steps=2016 wall=206s sim=181s policy=6.0s (496s elapsed)
+[25/56] WarmupHBD@h1000  building_1027/minneapolis_0723 score=0.00186 steps=2016 wall=88s sim=76s policy=4.3s (508s elapsed)
+[26/56] WarmupHBD@h1000  building_1020/minneapolis_0430 score=0.00080 steps=2016 wall=115s sim=97s policy=6.4s (515s elapsed)
+[27/56] WarmupHBD@h1000  building_1065/fairbanks_0611   score=0.00137 steps=2016 wall=219s sim=190s policy=8.4s (527s elapsed)
+[28/56] WarmupHBD@h1000  building_1005/minneapolis_1126 score=0.00487 steps=2016 wall=201s sim=172s policy=9.2s (542s elapsed)
+[29/56] WarmupHBD@h1000  building_1055/minneapolis_0205 score=0.00417 steps=2016 wall=134s sim=115s policy=6.4s (566s elapsed)
+[30/56] WarmupHBD@h1000  building_1076/minneapolis_0611 score=0.00469 steps=2016 wall=90s sim=77s policy=4.6s (586s elapsed)
+[31/56] WarmupHBD@h1000  building_1012/phoenix_1015     score=0.00183 steps=2016 wall=89s sim=75s policy=4.8s (604s elapsed)
+lowest available MB 4035
+[32/56] WarmupHBD@h1000  building_1027/phoenix_0205     score=0.00076 steps=2016 wall=88s sim=76s policy=4.0s (629s elapsed)
+[33/56] WarmupHBD@h1000  building_1040/minneapolis_0903 score=0.00360 steps=2016 wall=204s sim=180s policy=5.2s (632s elapsed)
+[34/56] WarmupHBD@h1000  building_1020/phoenix_0611     score=0.00566 steps=2016 wall=114s sim=96s policy=6.6s (641s elapsed)
+[35/56] WarmupHBD@h1000  building_1065/minneapolis_1015 score=0.00173 steps=2016 wall=218s sim=188s policy=8.4s (680s elapsed)
+[36/56] WarmupHBD@h1000  building_1005/phoenix_0723     score=0.00978 steps=2016 wall=204s sim=175s policy=9.3s (712s elapsed)
+[37/56] WarmupHBD@h1000  building_1076/phoenix_0430     score=0.00741 steps=2016 wall=91s sim=77s policy=4.7s (720s elapsed)
+[38/56] WarmupHBD@h1000  building_1055/phoenix_0903     score=0.00746 steps=2016 wall=136s sim=117s policy=5.9s (722s elapsed)
+[39/56] WarmupHBD@h1000  building_1012/singapore_0716   score=0.00363 steps=2016 wall=89s sim=75s policy=4.8s (730s elapsed)
+[40/56] WarmupHBD@h1000  building_1040/phoenix_0319     score=0.00375 steps=2016 wall=205s sim=181s policy=5.8s (771s elapsed)
+[41/56] WarmupHBD@h1000  building_1020/singapore_0129   score=0.00318 steps=2016 wall=119s sim=100s policy=6.7s (799s elapsed)
+[42/56] WarmupHBD@h1000  building_1027/singapore_1008   score=0.00318 steps=2016 wall=88s sim=76s policy=3.9s (800s elapsed)
+[43/56] WarmupHBD@h1000  building_1065/phoenix_1126     score=0.00102 steps=2016 wall=217s sim=188s policy=8.5s (821s elapsed)
+[44/56] WarmupHBD@h1000  building_1005/singapore_0604   score=0.00627 steps=2016 wall=203s sim=174s policy=9.3s (835s elapsed)
+[45/56] WarmupHBD@h1000  building_1055/singapore_0827   score=0.00490 steps=2016 wall=137s sim=118s policy=6.6s (859s elapsed)
+[46/56] WarmupHBD@h1000  building_1076/singapore_0312   score=0.00760 steps=2016 wall=90s sim=77s policy=4.7s (860s elapsed)
+[47/56] WarmupHBD@h1000  building_1012/fairbanks_0205   score=0.02939 steps=2016 wall=91s sim=76s policy=5.3s (891s elapsed)
+[48/56] WarmupHBD@h1000  building_1027/fairbanks_0205   score=0.02565 steps=2016 wall=90s sim=78s policy=4.6s (925s elapsed)
+[49/56] WarmupHBD@h1000  building_1040/singapore_0423   score=0.00852 steps=2016 wall=210s sim=185s policy=5.9s (930s elapsed)
+[50/56] WarmupHBD@h1000  building_1020/fairbanks_1015   score=0.00407 steps=2016 wall=117s sim=99s policy=6.7s (939s elapsed)
+[51/56] WarmupHBD@h1000  building_1065/singapore_1119   score=0.00370 steps=2016 wall=217s sim=188s policy=7.8s (947s elapsed)
+[52/56] WarmupHBD@h1000  building_1055/fairbanks_1126   score=0.01461 steps=2016 wall=128s sim=110s policy=6.3s (989s elapsed)
+[53/56] WarmupHBD@h1000  building_1005/fairbanks_1126   score=0.02079 steps=2016 wall=194s sim=165s policy=9.3s (993s elapsed)
+[54/56] WarmupHBD@h1000  building_1076/fairbanks_1015   score=0.01326 steps=2016 wall=76s sim=65s policy=3.9s (1001s elapsed)
+[55/56] WarmupHBD@h1000  building_1040/fairbanks_0205   score=0.04906 steps=2016 wall=176s sim=154s policy=5.3s (1035s elapsed)
+[56/56] WarmupHBD@h1000  building_1065/fairbanks_1126   score=0.02399 steps=2016 wall=175s sim=150s policy=7.3s (1066s elapsed)
+exit 0

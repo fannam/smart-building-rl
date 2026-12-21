@@ -1,0 +1,1 @@
+{"scenario": "building_train_8/phoenix_4", "steps": 2880, "arms": {"base": {"score": 0.008753540380965003, "comfort": 3.0724178093131834e-05, "errors": 0}, "past": {"score": 0.008702247396124423, "comfort": 3.073445781444899e-05, "errors": 0}}}

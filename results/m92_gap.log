@@ -1,0 +1,38 @@
+lowest available MB 12606
+15 jobs (0 already done), 3 workers, steps=2736 -> /home/fannam/workspace/smart-building-rl/results/m92_gap
+lowest available MB 12161
+lowest available MB 11559
+lowest available MB 11268
+lowest available MB 11138
+lowest available MB 10945
+[1/15] WarmupHBD@g8     building_train_7/atlanta_8     score=0.00519 steps=2736 wall=139s sim=114s policy=8.8s (139s elapsed)
+[2/15] WarmupHBD@g8     building_train_4/denver_2      score=0.00391 steps=2736 wall=271s sim=228s policy=11.9s (271s elapsed)
+[3/15] WarmupHBD@g8     building_train_7/fairbanks_7   score=0.00532 steps=2736 wall=139s sim=115s policy=9.0s (278s elapsed)
+[4/15] WarmupHBD@g8     building_train_5/denver_3      score=0.00319 steps=2736 wall=289s sim=233s policy=20.8s (289s elapsed)
+[5/15] WarmupHBD@g8     building_train_8/atlanta_1     score=0.00310 steps=2736 wall=131s sim=107s policy=10.1s (402s elapsed)
+[6/15] WarmupHBD@g10    building_train_7/atlanta_8     score=0.00519 steps=2736 wall=141s sim=116s policy=8.9s (542s elapsed)
+[7/15] WarmupHBD@g10    building_train_4/denver_2      score=0.00391 steps=2736 wall=280s sim=238s policy=12.3s (558s elapsed)
+[8/15] WarmupHBD@g10    building_train_5/denver_3      score=0.00319 steps=2736 wall=298s sim=242s policy=21.4s (587s elapsed)
+[9/15] WarmupHBD@g10    building_train_7/fairbanks_7   score=0.00532 steps=2736 wall=132s sim=110s policy=8.5s (675s elapsed)
+[10/15] WarmupHBD@g10    building_train_8/atlanta_1     score=0.00310 steps=2736 wall=119s sim=98s policy=9.1s (678s elapsed)
+lowest available MB 10830
+lowest available MB 10811
+lowest available MB 10807
+lowest available MB 10785
+lowest available MB 10731
+lowest available MB 10725
+lowest available MB 10705
+lowest available MB 10664
+lowest available MB 10652
+lowest available MB 10650
+lowest available MB 10648
+[11/15] WarmupHBD@g8e4   building_train_7/atlanta_8     score=0.00519 steps=2736 wall=138s sim=114s policy=8.6s (816s elapsed)
+lowest available MB 10393
+lowest available MB 10355
+lowest available MB 10323
+[12/15] WarmupHBD@g8e4   building_train_4/denver_2      score=0.00390 steps=2736 wall=269s sim=230s policy=11.4s (856s elapsed)
+lowest available MB 10285
+[13/15] WarmupHBD@g8e4   building_train_5/denver_3      score=0.00318 steps=2736 wall=282s sim=229s policy=20.3s (957s elapsed)
+[14/15] WarmupHBD@g8e4   building_train_7/fairbanks_7   score=0.00534 steps=2736 wall=142s sim=117s policy=9.3s (958s elapsed)
+[15/15] WarmupHBD@g8e4   building_train_8/atlanta_1     score=0.00310 steps=2736 wall=124s sim=102s policy=9.3s (980s elapsed)
+exit 0

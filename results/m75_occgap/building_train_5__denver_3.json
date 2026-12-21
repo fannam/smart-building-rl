@@ -1,0 +1,1 @@
+{"scenario": "building_train_5/denver_3", "steps": 2880, "arms": {"base": {"score": 0.003124167131154031, "comfort": 4.385856591553328e-05, "errors": 0}, "past": {"score": 0.0030953300694262806, "comfort": 3.209478497260205e-05, "errors": 0}}}
