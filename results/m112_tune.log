@@ -1,0 +1,24 @@
+lowest available MB 21629
+lowest available MB 20009
+lowest available MB 18855
+lowest available MB 15621
+lowest available MB 14255
+lowest available MB 13790
+lowest available MB 13633
+gen  2 median gain +0.22% best +0.61% (ed8010de38) sigma 0.095 2.9 min | mean ZONE_J_PE=3616 MASS_W_PE=6.932 MASS_RATE=0.05693 DISTURBAN=0.8797 GAIN_RATE=0.0009928 MARGIN_SI=0.8666 COMFORT_W=4.209e+04 LEAD_HOUR=0.08486
+lowest available MB 12764
+lowest available MB 10626
+lowest available MB 9929
+lowest available MB 9907
+lowest available MB 9494
+lowest available MB 9101
+lowest available MB 8979
+lowest available MB 8839
+lowest available MB 8668
+lowest available MB 8656
+lowest available MB 8577
+gen  3 median gain +0.16% best +0.58% (d49a08c23b) sigma 0.094 19.1 min | mean ZONE_J_PE=3848 MASS_W_PE=7.263 MASS_RATE=0.04626 DISTURBAN=0.8434 GAIN_RATE=0.0009375 MARGIN_SI=1.253 COMFORT_W=3.675e+04 LEAD_HOUR=0.08081
+gen  4 median gain +0.31% best +0.65% (ce55ac8e71) sigma 0.082 19.0 min | mean ZONE_J_PE=3703 MASS_W_PE=7.465 MASS_RATE=0.05235 DISTURBAN=0.8587 GAIN_RATE=0.0005846 MARGIN_SI=1.226 COMFORT_W=3.816e+04 LEAD_HOUR=0.08389
+lowest available MB 8330
+gen  5 median gain +0.51% best +0.66% (9c8603c67d) sigma 0.077 19.4 min | mean ZONE_J_PE=3881 MASS_W_PE=7.265 MASS_RATE=0.05322 DISTURBAN=0.8733 GAIN_RATE=0.0007631 MARGIN_SI=1.049 COMFORT_W=4.412e+04 LEAD_HOUR=0.07506
+exit 0

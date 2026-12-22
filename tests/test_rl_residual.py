@@ -84,3 +84,61 @@ def test_extreme_residuals_give_valid_actions_and_restore_constants():
         obs, *_ = env.step(act)
     assert sum(san.fixes.values()) == 0
     assert pol.stats.get("guarded_steps", 0) == 0
+
+
+def _built_module(tmp_path, scale):
+    """The built submission for a random (non-zero) network, plus that network."""
+    import importlib.util
+    import sys
+
+    import torch
+
+    from sbx.rl.nets import ResidualNet, save
+    from submission.rl.build import build_inference
+
+    torch.manual_seed(0)
+    net = ResidualNet()
+    for head in (net.zone_head, net.glob_head):
+        torch.nn.init.normal_(head[4].weight, std=scale)
+    ck, path = tmp_path / "net.pt", tmp_path / "inference_rl.py"
+    save(ck, net, {"base_params": _params()})
+    path.write_text(build_inference(ck))
+    spec = importlib.util.spec_from_file_location("inference_rl", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["inference_rl"] = mod
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.modules.pop("inference_rl", None)
+    return mod, net, ck
+
+
+def test_built_network_matches_torch(tmp_path):
+    import torch
+
+    mod, net, _ = _built_module(tmp_path, 0.1)
+    rng = np.random.default_rng(0)
+    for nz in (1, 30, 85):
+        zf, gf = rng.normal(size=(nz, 12)).astype(np.float32), rng.normal(size=20).astype(np.float32)
+        with torch.no_grad():
+            zm, gm, _ = net(torch.from_numpy(zf)[None], torch.from_numpy(gf)[None])
+        z, g = mod.ResidualNetNumpy(mod.WEIGHTS_B64)(zf, gf)
+        assert np.abs(zm).max() > 1e-3
+        np.testing.assert_allclose(z, zm[0].numpy(), atol=1e-5)
+        np.testing.assert_allclose(g, gm[0].numpy(), atol=1e-5)
+
+
+@SLOW
+def test_built_submission_matches_rl_policy(tmp_path):
+    from sbx.rl.policy import RLPolicy
+
+    mod, _, ck = _built_module(tmp_path, 0.1)
+    env, meta, spec = _env("building_train_1/fairbanks_*")
+    obs, _ = env.reset()
+    ours, built = RLPolicy(meta, spec, {"checkpoint": str(ck)}), mod.SafePolicy(meta, spec)
+    for _ in range(600):
+        x, y = ours.get_action(obs), built.get_action(obs)
+        for k in x:
+            np.testing.assert_allclose(y[k], x[k], atol=1e-3)
+        obs, *_ = env.step(y)
+    assert built.controller_errors == built.network_errors == 0 and not any(built._sanitize.fixes.values())

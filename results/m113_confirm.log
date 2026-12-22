@@ -1,0 +1,5 @@
+lowest available MB 9955
+val: plain -0.53% (all days -0.44) better/worse 2/4 | 1063/fairbanks_1119:+0.76 1026/fairbanks_1119:-0.65 1035/fairbanks_1119:-0.29 1050/fairbanks_1119:+0.07 1004/fairbanks_0129:-0.36 1009/fairbanks_0129:-1.84
+test: plain -1.82% (all days -1.82) better/worse 1/7 | 1055/fairbanks_0205:-0.73 1012/fairbanks_0205:-1.71 1027/fairbanks_0205:-3.16 1040/fairbanks_0205:-4.09 1040/fairbanks_1126:-0.61 1005/fairbanks_1126:+0.07 1055/fairbanks_1126:-0.42 1065/fairbanks_1126:-0.78
+together -1.35%, worst -4.09%
+exit 0

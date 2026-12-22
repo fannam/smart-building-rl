@@ -981,8 +981,12 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   - They only work together: alone, MASS_RATE -2.20%, GAIN_RATE -0.20%, MASS_W +0.06%, ZONE_J +0.03%, GAIN_STEP 0 (read only at reset). In the mild set they lose: -0.96%, 0/8.
   - **Learning each building's thermal mass online: closed.** The simulator's interior mass is 30-120 kJ/m2K by building, coupled at 5 W/m2K, but the true values give +0.76 / +0.82%, no better than
     the fixed ones. Also nothing: comfort weight x0.6 -1.20%, x1.5 -0.04%; mild margins +0.05%. No deep-cold set at all: -0.63% (-8% to +5% by building; the +5% is a holiday, see below).
-    -> **p23** = p22 + these constants, `results/probes/p23_coldobs` (sha 5dbfb463), built by `results/m110_build_p23.sh`. Expected public 0.00893-0.00896; submitted Dec 22, score pending.
+    -> **p23** = p22 + these constants, `results/probes/p23_coldobs` (sha 5dbfb463), built by `results/m110_build_p23.sh`. Expected public 0.00893-0.00896; **public 0.00890 (Dec 22), new best**: -0.67% (0.56-0.78% given rounding),
+    against +0.274% on the kit, so deep cold weighs more on the public board than on the kit, or one bad cold day was avoided there; one score cannot tell which.
   - Workers: 6 at most while the search services run; 13 hit the memory guard.
+- **Joint tuning of the deep-cold constants: failed on unseen buildings (Dec 22, `m112_tune.py`, `m113_confirm.py`).** CMA-ES from p23 over 8 constants, 8 deep-cold `tune` weeks, 5 rounds of 10.
+  The typical candidate went from -0.15% to +0.51% there (best +0.66%), but the final mean loses **-1.35%** on val + test, normal days (val -0.53%, 2/4; test -1.82%, 1/7; worst -4.09%). Pass mark was
+  +0.3% there, set beforehand. The 8 weeks were overfitted; not run on the kit, p23 stays. Tuning longer on the same weeks would not help; more weeks and buildings per candidate would be needed.
 - **Warm-up time by building capacity: closed without a run (Dec 22, `m111_signal.py`, `m111_holiday.py`).** The two buildings that liked having no deep-cold set (1031 +5.0%, 1047 +2.4%)
   won it on Mon Jan 16, a public holiday: +34 / +38% that day, partly repaid on Tuesday. Without the holiday and the day after, normal days are -0.99% plain, 4/4. Counting the repayment, picking the
   better set per building would give ~0.4% in deep cold, ~0.1% overall. No building, weather or coil-load feature predicts the winning days consistently (rank correlations change sign between arms).
@@ -1097,6 +1101,13 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   cost (3 val scenarios: 0.00228 → 0.00439, 0.00347 → 0.00705, 0.00729 → 0.01422). PPO optimised that noisy policy and
   beat equally noisy p12 by 7–14%, mostly with a narrower band and a longer warm-up lead, which only waste energy once
   the noise is off. So this run does not measure what RL could do with small or slowly varying noise.
+
+- **Daily decision on p23 (Dec 22, `sbx/rl/daily.py`): pass mark missed.** The Dec 15 probes (`sbx/rl/probe.py`, `results/rl/probe1.jsonl`, `probe2.jsonl`) showed why PPO could not work: noise of std 0.3
+  costs 49-67% of p12, 0.1 still 12-15%, while constant levers move it by about a percent or lose. So: no noise, one residual per evening (4 leads, comfort weight, hot water) compared with p23 on the same day
+  of the same building, and a ridge model choosing from the 20 building inputs. 24 `tune` weeks, 96 days, 17 buildings: **+0.10% on unseen buildings** (90% interval -0.7 to +0.9; needed +0.3%), best fixed arm
+  -0.02%, best arm known afterwards +1.96%. The evening's inputs do not predict which lead the next day wants. Not taken to val.
+  - Fixed on the way: the residual did not reach WarmupHBD's own lead floor after cold nights (`deep_k`), and `lead_scale` drifted by rounding.
+  - Pitfall: `ProcessPoolExecutor(max_tasks_per_child=...)` hangs on Python 3.12 once every worker has been retired (reproduced with dummy jobs); use `multiprocessing.Pool(maxtasksperchild=...)`.
 
 ## Compute
 

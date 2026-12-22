@@ -30,7 +30,9 @@ _MISSING = object()
 _HW = ("HOT_WATER_ACTIVE", "HOT_WATER_IDLE", "HOT_WATER_BOOST")
 
 
-class ResidualHBD(TrackedRegimeHBD):
+class ResidualMixin:
+    """The residual itself, over any controller of the HBD chain (p12: ResidualHBD below; p23: sbx/rl/daily.py)."""
+
     ZONE_SHIFT_K = 1.0
     HOT_WATER_K = 8.0
     COMFORT_LOG = math.log(2.0)
@@ -69,8 +71,15 @@ class ResidualHBD(TrackedRegimeHBD):
         f = math.exp(glob[2] * self.LEAD_LOG)
         base = self.lead_scale
         self.lead_scale = base * f
+        # Scale the limits too: the tuned mild set sits on LEAD_MIN_HOURS, where scaling only the lead did nothing.
+        for name in ("LEAD_MIN_HOURS", "LEAD_MAX_HOURS"):
+            self._push(name, getattr(self, name) * f)
+        if f != 1.0 and getattr(self, "wu", {}).get("deep_k"):   # WarmupHBD's lead after a cold night is a floor of its own
+            self._push("wu", {**self.wu, "deep_k": float(self.wu["deep_k"]) * f, "deep_max": float(self.wu["deep_max"]) * f})
+        scaled = self.lead_scale
         low, high, now, engaged = super()._targets(obs, estimate, hour, day)
-        self.lead_scale = self.lead_scale / f
+        # Unchanged: restore exactly (x * f / f every step would drift). Changed: the morning update, kept without f.
+        self.lead_scale = base if self.lead_scale == scaled else self.lead_scale / f
         # Constants used later in this step's dispatch and hot-water choice; restored after the step.
         # Set here (inside _decide, after RegimeHBD's switch) so a regime switch cannot be undone by the restore.
         self._push("COMFORT_W_PER_K", self.COMFORT_W_PER_K * math.exp(glob[1] * self.COMFORT_LOG))
@@ -152,3 +161,7 @@ class ResidualHBD(TrackedRegimeHBD):
             float(self.released.mean()),
         ])
         return np.nan_to_num(z).astype(np.float32), np.nan_to_num(g).astype(np.float32)
+
+
+class ResidualHBD(ResidualMixin, TrackedRegimeHBD):
+    """The residual on p12."""
