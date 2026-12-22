@@ -1,0 +1,11 @@
+lowest available MB 7240
+6 jobs (0 already done), 3 workers, steps=648 -> /home/fannam/workspace/smart-building-rl/results/m97_heat
+lowest available MB 4787
+lowest available MB 4278
+[1/6] WarmupHBD@s2p6   building_1019/minneapolis_0129 score=0.02845 steps=648 wall=27s sim=21s policy=1.6s (27s elapsed)
+[2/6] WarmupHBD@s2p6   building_1019/fairbanks_0423   score=0.00575 steps=648 wall=27s sim=21s policy=1.6s (27s elapsed)
+[3/6] WarmupHBD@s2p6   building_1075/denver_0129      score=0.01125 steps=648 wall=28s sim=21s policy=1.8s (28s elapsed)
+[4/6] WarmupHBD@s2p8   building_1019/fairbanks_0423   score=0.00576 steps=648 wall=26s sim=20s policy=1.6s (53s elapsed)
+[5/6] WarmupHBD@s2p8   building_1019/minneapolis_0129 score=0.02827 steps=648 wall=26s sim=20s policy=1.5s (54s elapsed)
+[6/6] WarmupHBD@s2p8   building_1075/denver_0129      score=0.01126 steps=648 wall=26s sim=20s policy=1.7s (54s elapsed)
+exit 0

@@ -1,0 +1,4 @@
+3 jobs (0 already done), 3 workers, steps=864 -> /home/fannam/workspace/smart-building-rl/results/m103_bad
+[1/3] SafePolicy       building_1020/atlanta_1126     score=0.00175 steps=864 wall=39s sim=30s policy=2.5s (39s elapsed)
+[2/3] SafePolicy       building_1055/denver_0205      score=0.00207 steps=864 wall=44s sim=35s policy=2.5s (44s elapsed)
+[3/3] SafePolicy       building_1009/fairbanks_0129   score=0.02595 steps=864 wall=48s sim=37s policy=2.9s (48s elapsed)

@@ -1,0 +1,5 @@
+4 jobs (0 already done), 4 workers, steps=864 -> /home/fannam/workspace/smart-building-rl/results/m100_p21_eq
+[1/4] SafePolicy       building_train_8/fairbanks_8   score=0.01100 steps=864 wall=23s sim=17s policy=1.9s (23s elapsed)
+[2/4] SafePolicy       building_train_2/phoenix_6     score=0.00731 steps=864 wall=63s sim=49s policy=4.0s (63s elapsed)
+[3/4] SafePolicy       building_train_2/atlanta_3     score=0.00101 steps=864 wall=63s sim=50s policy=4.1s (63s elapsed)
+[4/4] SafePolicy       building_train_2/singapore_1   score=0.00376 steps=864 wall=63s sim=50s policy=4.1s (63s elapsed)

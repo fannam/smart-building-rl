@@ -1,0 +1,14 @@
+lowest available MB 6909
+8 jobs (0 already done), 5 workers, steps=864 -> /home/fannam/workspace/smart-building-rl/results/m99_cold
+lowest available MB 4409
+lowest available MB 3060
+lowest available MB 2785
+[1/8] WarmupHBD@c1     building_1012/fairbanks_0205   score=0.03628 steps=864 wall=36s sim=28s policy=1.9s (36s elapsed)
+[2/8] WarmupHBD@c1     building_1019/minneapolis_0129 score=0.02801 steps=864 wall=39s sim=30s policy=2.5s (39s elapsed)
+[3/8] WarmupHBD@c2     building_1019/minneapolis_0129 score=0.02801 steps=864 wall=34s sim=27s policy=2.2s (70s elapsed)
+[4/8] WarmupHBD@c2     building_1012/fairbanks_0205   score=0.03614 steps=864 wall=31s sim=24s policy=1.7s (70s elapsed)
+[5/8] WarmupHBD@c1     building_1040/fairbanks_0205   score=0.06150 steps=864 wall=77s sim=63s policy=2.1s (77s elapsed)
+[6/8] WarmupHBD@c2     building_1004/fairbanks_0129   score=0.03584 steps=864 wall=81s sim=67s policy=2.5s (81s elapsed)
+[7/8] WarmupHBD@c1     building_1004/fairbanks_0129   score=0.03634 steps=864 wall=82s sim=67s policy=2.5s (82s elapsed)
+[8/8] WarmupHBD@c2     building_1040/fairbanks_0205   score=0.06127 steps=864 wall=54s sim=45s policy=1.6s (124s elapsed)
+exit 0

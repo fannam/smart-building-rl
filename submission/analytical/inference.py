@@ -1274,7 +1274,7 @@ class TrackedRegimeHBD(RegimeHBD):
         self.day_off = False
 
 
-TRACKER = {'cold_off': False, 'extra_max': 0.3, 'heat_prior': 1000.0, 'heating_off': False, 'keep_armed': True, 'mht': {'delta': 0.02, 'suspect_band': 0.3}, 'min_outside_c': -99.0, 'mode': 'gone+never', 'neighbors': True, 'never_hour': 13.0, 'pulse_ar': 0.3, 'warmup_rows': 200, 'zone_noise': 0.35}
+TRACKER = {'cold_off': False, 'extra_max': 0.3, 'heat_prior': 1000.0, 'heating_off': False, 'keep_armed': True, 'mht': {'delta': 0.1, 'suspect_band': 0.3}, 'min_outside_c': -99.0, 'mode': 'gone+never', 'neighbors': True, 'never_hour': 13.0, 'pulse_ar': 0.3, 'warmup_rows': 200, 'zone_noise': 0.35}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1510,7 +1510,7 @@ class WarmupHBD(FlushHBD):
         return low, high, engaged
 
 
-WARMUP = {'deep_k': 0.6, 'easy': 0.55, 'easy_hold': True, 'easy_out': None, 'eos': 1, 'slack': 1.0}
+WARMUP = {'deep_k': 0.6, 'easy': 0.55, 'easy_hold': True, 'easy_out': None, 'eos': 1, 'slack': 1.0, 'slack_high': 1.0}
 
 
 # ---------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "3",
+    "--steps",
+    "648",
+    "--split",
+    "val",
+    "--run",
+    "m97_heat",
+    "--policies",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m97_aim/params/s2p6.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m97_aim/params/s2p8.json",
+    "--scenarios",
+    "building_1019/minneapolis_0129",
+    "building_1075/denver_0129",
+    "building_1019/fairbanks_0423"
+  ],
+  "repo_sha": "21e7717b772b37e527940da007afc93fdf4a0762",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": null,
+  "splits": [
+    "val"
+  ],
+  "scenarios": [
+    "building_1075/denver_0129",
+    "building_1019/fairbanks_0423",
+    "building_1019/minneapolis_0129"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m97_aim/params/s2p6.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m97_aim/params/s2p8.json"
+  ],
+  "max_steps": 648,
+  "workers": 3,
+  "started": "2026-12-21T05:13:35"
+}

@@ -1,0 +1,1 @@
+building_train_7/atlanta_8 day 8 (M) outside -0..15 C, zones at 04:00 14.4 C: p20 = 100 (discomfort 0.7, fan 4.4); energy by 19-24/0-4/4-6/6-9/9-13/13-19 h [0.0, 0.0, 18.0, 52.2, 22.3, 6.8]

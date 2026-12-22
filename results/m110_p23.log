@@ -1,0 +1,15 @@
+lowest available MB 7027
+4 jobs (0 already done), 3 workers, steps=1308 -> /home/fannam/workspace/smart-building-rl/results/m110_p23
+2 jobs (0 already done), 3 workers, steps=1308 -> /home/fannam/workspace/smart-building-rl/results/m110_p23
+lowest available MB 4948
+lowest available MB 3957
+lowest available MB 3776
+lowest available MB 3693
+[1/4] SafePolicy       building_train_7/atlanta_8     score=0.00527 steps=1308 wall=41s sim=32s policy=3.4s (41s elapsed)
+lowest available MB 3455
+[2/4] SafePolicy       building_train_1/fairbanks_1   score=0.03928 steps=1308 wall=59s sim=48s policy=3.6s (59s elapsed)
+[3/4] SafePolicy       building_train_8/phoenix_4     score=0.00987 steps=1308 wall=37s sim=29s policy=3.4s (78s elapsed)
+[4/4] SafePolicy       building_train_2/fairbanks_2   score=0.01873 steps=1308 wall=104s sim=85s policy=7.3s (104s elapsed)
+[1/2] SafePolicy       building_1040/fairbanks_0205   score=0.06239 steps=1308 wall=105s sim=89s policy=4.2s (105s elapsed)
+[2/2] SafePolicy       building_1065/fairbanks_1126   score=0.02907 steps=1308 wall=111s sim=91s policy=6.1s (111s elapsed)
+exit 0

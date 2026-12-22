@@ -953,6 +953,51 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
   released share >= 0.5 -7.80% plain, >= 0.7 -2.55%, >= 0.85 -0.44%; no scenario gained more than 0.01%. Energy alone: -0.99, -0.08, -0.08%,
   so better comfort control cannot rescue it. The first run (`m86_duty_invalid`) is void: the class overwrote the tracker's `self.heat` and
   no zone was released. Control with switching off = p20 exactly; `tests/test_hbd_duty.py` guards the names.
+- **Search for 2% (Dec 21; next target 0.00880 from 0.00898): not found.** Short screens, 2-3 days per scenario, against p20:
+  - **Heat sharing: closed** (`m95_share.py`, daytime LP, 5 kit scenarios x 2 days). In heating scenarios 13-31% of the coil heat warms the
+    outside air that comes with above-floor flow, but heating floor-flow zones above their limit to help neighbours is worth 0.0-0.5%.
+  - **Where the daytime gap is** (`m95_split.py`; the model prices p20's own heat within 2% of measured): held zones 0.1-0.9%, zones already
+    released or in the last hour 3-5%. Over half of the latter is 18-19 h, where the model lets every zone go, which is not allowed.
+  - **Stopping before closing: closed** (`m96_eos`, 5 kit x 3 d): 10 / 15 / 20 / 30 min -2.7 / -6.9 / -11.9 / -23% plain, nearly all comfort.
+    Room air leaves the band within minutes, and discomfort is dear.
+  - **Late hard warm-up that is ready earlier: closed** (`m97_aim`, `m97_heat`, validation; p20 ends its ramp 1 step before the start): 2 steps
+    with push 0.6 / 0.8 -1.02 / -0.67% plain, 4 steps -1.35%, 5 steps -2.3% (3 scenarios each; `m97_aim` was stopped by the memory guard).
+  - **Cooling ramp ending 1 step before the start instead of 3** (`slack_high` 1, `m97_hot`): +0.09% plain, 3/0 (+0.07 to +0.13%). 30-day kit
+    (`m100_hot`, 24 scenarios outside Fairbanks): +0.09% plain, 10 better / 5 worse, best +0.36% (phoenix_6), worst -0.10% (phoenix_1); +0.05%
+    over all 30 with Fairbanks taken as unchanged. -> **p21** = p20 + `slack_high` 1, `results/probes/p21_cool` (sha 16839df9), built by
+    `results/m100_build_p21.sh`. Expected public 0.00898; **public 0.00897 (Dec 22)**.
+- **New occupancy draws (Dec 21, seeds 202 and 303, evaluation only: the policy never sees the seed; `m101_seeds`, `m102_delta`).**
+  - **The gains are real.** 6 kit scenarios, scored Sunday to Tuesday 19:00: p21 vs p12 +3.68 / +2.68% plain per draw (10/2), p21 vs p17 +0.65 / +0.44%
+    (11/1). Both losses to p12 are denver_5 (-10, -17%), whose Tuesday is a holiday: night flush cools for nobody. Over its month p21 is ~8% ahead.
+  - **Score whole days.** 864 steps end Wednesday 06:00 and charge for a warm-up whose day is not seen; it showed a false -4% for p21 in fairbanks_1.
+  - **Release certainty 0.98 was too strict.** `mht.delta` 0.10: +0.22% (3/0), then +0.41% on 8 other scenarios x 5 workdays (7/0; most of it one wrong
+    release avoided by chance in fairbanks_2, the rest is ~0.1%). 0.20: +0.43% (7/0). Dropping `suspect_band`: -6.8%, up to -33%. 30-day kit
+    (`m103_d10`, default draw): **+0.150% plain, 15 better / 1 worse, worst -0.03%** (fairbanks_4), best +0.80% (denver_5), no afternoon worse than -0.05%.
+    -> **p22** = p21 + `mht.delta` 0.10, `results/probes/p22_sure90`, built by `results/m103_build_p22.sh`. Expected public 0.00896-0.00897; **public 0.00896 (Dec 22), new best**.
+- **Deep-cold observer constants (Dec 22, `m105_cold`, `m106_*`, `m108_*`): kept.** The deep-cold set still had its Dec 8 constants. H2's were rejected on Dec 9
+  for *large* buildings (its short lead), but the public set has none. Only H2's six observer constants, cold set only, against p22, Sunday to Thursday:
+  - tune 8: +0.95% plain (8/0); **unseen: val 6 +1.27% (6/0), test 8 +1.56% (7/1, worst -0.03); +1.10% over both without 1065/fairbanks_1126** (+6.1%, one bad day avoided).
+  - **30-day kit: fairbanks_1 +0.98, fairbanks_2 +0.56, fairbanks_8 +0.31%; +0.274% plain over all 30**, the other 27 taken as unchanged (they never reach the deep-cold set).
+  - They only work together: alone, MASS_RATE -2.20%, GAIN_RATE -0.20%, MASS_W +0.06%, ZONE_J +0.03%, GAIN_STEP 0 (read only at reset). In the mild set they lose: -0.96%, 0/8.
+  - **Learning each building's thermal mass online: closed.** The simulator's interior mass is 30-120 kJ/m2K by building, coupled at 5 W/m2K, but the true values give +0.76 / +0.82%, no better than
+    the fixed ones. Also nothing: comfort weight x0.6 -1.20%, x1.5 -0.04%; mild margins +0.05%. No deep-cold set at all: -0.63% (-8% to +5% by building; the +5% is a holiday, see below).
+    -> **p23** = p22 + these constants, `results/probes/p23_coldobs` (sha 5dbfb463), built by `results/m110_build_p23.sh`. Expected public 0.00893-0.00896; submitted Dec 22, score pending.
+  - Workers: 6 at most while the search services run; 13 hit the memory guard.
+- **Warm-up time by building capacity: closed without a run (Dec 22, `m111_signal.py`, `m111_holiday.py`).** The two buildings that liked having no deep-cold set (1031 +5.0%, 1047 +2.4%)
+  won it on Mon Jan 16, a public holiday: +34 / +38% that day, partly repaid on Tuesday. Without the holiday and the day after, normal days are -0.99% plain, 4/4. Counting the repayment, picking the
+  better set per building would give ~0.4% in deep cold, ~0.1% overall. No building, weather or coil-load feature predicts the winning days consistently (rank correlations change sign between arms).
+  - **p23 rechecked the same way: it stands.** Normal days only: tune +0.57% (8/0), val +0.95% (6/0), test +1.56% (7/1), the 3 cold kit scenarios +0.59 of their +0.74% (3/0).
+  - **Check for holidays before believing a warm-up result:** the suite's fairbanks_0115 (Jan 16) and fairbanks_1119 (Nov 23) weeks contain one.
+- **Short, hard warm-up on deep-cold weekdays: closed (Dec 21, `m104_lead`).** About half of p20's warm-up heat on those mornings goes to outside air
+  (a third after short leads), so the lead in the deep-cold set was cut (x0.7 / 0.5 / 0.3; the longer lead after cold weekends kept). Sunday to
+  Thursday, plain: kit fairbanks_1 + 2 +0.32 / +0.13 / +0.00%, 3 validation scenarios +0.11 / -0.53 / -1.35%. x0.3 saves 9-14% before 06 h and gives back
+  7-14% by 13 h: the building mass has to be recharged either way, and late zones cost comfort.
+- **p20's worst cases (Dec 21, `m98_worst.py`): the tail is small, no fix pays.** 56 val + 56 test x 7 d and 30 kit x 30 d. Afternoon discomfort
+  (wrong releases) is 0.45 / 0.22 / 0.15% of the plain loss; four events stand out: test 1020/atlanta_1126 11.2% of its week, val
+  1009/fairbanks_0129 3.3%, test 1055/denver_0205 2.5%, kit 5/phoenix_1 1.5% of its month. The rest is 06-09 h in deep cold, mostly building 1027.
+  - **Floor under released zones: rejected** (p20 lets them drift about 7 K cold / 10 K warm). Everywhere, 2 K / 1 K: good-release kit scenarios
+    -1.33 / -4.47% plain (3 x 3 d); the atlanta and denver mistakes never fell 2 K. Only in the deep-cold set (`m99_cold`): 2 K +0.06%, 1 K -0.48% on
+    4 unseen scenarios, 0 on fairbanks_1; the +2.0 / +5.1% on 1009/fairbanks_0129 did not repeat.
 - **Ideas from two other teams' notebooks (Dec 18, m78-m80; options in `WarmupHBD`, tests `tests/test_hbd_day_edges.py`).**
   - **Last step of the comfort day (`eos: 1`): kept.** A step's reward counts the occupancy at its end, and at 19:00 that is always 0
     (10 people on average at 18:55, 0 at 19:00), so the 18:55 action conditions nobody. Validation +0.52% plain (50/5); unseen test
@@ -1044,6 +1089,14 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
 - **Next (Vertex, `WORKERS=30 HOURS=10 bash results/rl_long.sh`):** resume from the 304k checkpoint
   (`results/rl/start_304k.pt`), lr 1e-3 → 1e-4 linear over 10M steps, 10 epochs, checkpoints every 500k, wall-time
   limit; then p12 + last 3 checkpoints on val 56 × 7 d. Same gate (≥ +1%).
+- **Vertex result (Dec 15, `results/rl.zip`, run long1, 3.78M steps in 10 h, ≈ 105 steps/s): gate failed.** The zip had
+  no val scores; final checkpoint scored locally on every 4th val scenario by temperature (14 × 7 d,
+  `results/rl_long1_val7_local`): **−0.56% plain, −0.95% per scenario (se 0.17), 0/14 wins**. The other checkpoints and
+  the other 42 val scenarios were not scored.
+- **Why: the exploration noise was far too large.** Independent noise of ≈ 0.3 per output every 5 min about doubles p12's
+  cost (3 val scenarios: 0.00228 → 0.00439, 0.00347 → 0.00705, 0.00729 → 0.01422). PPO optimised that noisy policy and
+  beat equally noisy p12 by 7–14%, mostly with a narrower band and a longer warm-up lead, which only waste energy once
+  the noise is off. So this run does not measure what RL could do with small or slowly varying noise.
 
 ## Compute
 

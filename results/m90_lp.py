@@ -11,6 +11,8 @@ import numpy as np
 import scipy.sparse as sp_
 from scipy.optimize import linprog
 
+import os
+CAPT = os.environ.get('CAPT')            # hold zones at or below their limit + CAPT K (heating): what sharing heat between zones is worth
 key, tag = sys.argv[1], sys.argv[1].replace('/', '__')
 z, d = np.load(f'results/m90/resp_{tag}.npz'), np.load(f'results/m90/ledger_{tag}.npz')
 kit = np.load(f'results/m76_kit/WarmupHBD@n_eos/{tag}.npz')
@@ -68,6 +70,7 @@ for day in map(int, sys.argv[2:]):
         return (e.sum() + dis.sum() + big) * BL, T, g_, e, dis
     nv = nb * nz; ni = int(np.flatnonzero(need)[0]); near = np.repeat(np.arange(nb) >= 0, nz)
     for name, mask in M.items():
+        if name not in os.environ.get('ONLY', 'gone all'): continue
         price = np.repeat(.12 / np.maximum(mask.sum(1), 1) / unit, nz); r = mask.ravel(); nr = int(r.sum())
         q0 = np.minimum(Qp.ravel(), 0) if cooling else Qp.ravel().copy(); cur = true(q0, mask, price); start = cur[0]; q = q0; D = 3.0; S, I0 = sp_.csr_matrix, sp_.identity; used = 0
         for it in range(14):
@@ -78,6 +81,9 @@ for day in map(int, sys.argv[2:]):
             rows = [sp_.hstack([S(sg * A[r]), S((nr, nv * ns)), -I0(nr)]), sp_.hstack([S(A), S((nv, nv * ns)), Z]), sp_.hstack([S(-A), S((nv, nv * ns)), Z]),
                     sp_.hstack([-sg * I0(nv)] + [-sp_.diags(span)] * ns + [Z])]
             rhs = [(hi - y[r]) if cooling else (y[r] - lo), T + D - y, y - T + D, np.zeros(nv)]
+            if CAPT and not cooling:
+                top = np.maximum(lo + float(CAPT), np.maximum(Tp.ravel(), y)) - y
+                rows.append(sp_.hstack([S(A), S((nv, nv * ns)), Z])); rhs.append(np.maximum(top, T - y))
             if not cooling: rows.append(sp_.hstack([-I0(nv)] + [-sp_.diags(air)] * ns + [Z])); rhs.append(np.zeros(nv))
             bd = [(None, 0 if cooling else None)] * nv + [(f, KN[1]) for f in floor] + [(0, KN[k + 1] - KN[k]) for k in range(1, ns) for _ in range(nv)] + [(0, None)] * nr
             s = linprog(np.concatenate([cq] + [air + f for f in FS] + [price[r]]), A_ub=sp_.vstack(rows).tocsr(), b_ub=np.concatenate(rhs), method='highs', bounds=bd)
@@ -91,4 +97,4 @@ for day in map(int, sys.argv[2:]):
                 if D < .1: break
         t, T, g_, e, dis = cur
         print(f"    {name:5s} p20's own heat plan in this model {100 * start / p20:6.1f} -> best {100 * t / p20:6.1f}  (strategy worth {100 * (1 - t / start):.1f}%; discomfort {100 * dis.sum() * BL / p20:.1f}, fan {100 * fan_of(g_).sum() * BL / p20:.1f})  energy by hour {hrs(e.reshape(nb, nz).sum(1) * BL)}  passes {used}, last window {D:.2f} K", flush=True)
-        np.savez(f'results/m90/best_{tag}_{day}_{name}', T=T.reshape(nb, nz), g=g_.reshape(nb, nz), q=q.reshape(nb, nz), hb=hb, Tp=Tp, Qp=Qp, en=per(en), e=e.reshape(nb, nz).sum(1) * BL, mask=mask, p20=p20)
+        np.savez(f'results/m90/best_{tag}_{day}_{name}{"_cap" if CAPT else ""}', T=T.reshape(nb, nz), g=g_.reshape(nb, nz), q=q.reshape(nb, nz), hb=hb, Tp=Tp, Qp=Qp, en=per(en), e=e.reshape(nb, nz).sum(1) * BL, mask=mask, p20=p20)

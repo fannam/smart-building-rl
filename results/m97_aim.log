@@ -1,0 +1,13 @@
+lowest available MB 7224
+15 jobs (0 already done), 10 workers, steps=648 -> /home/fannam/workspace/smart-building-rl/results/m97_aim
+lowest available MB 3888
+lowest available MB 2299
+lowest available MB 2042
+[1/15] WarmupHBD@s5p4   building_1019/fairbanks_0423   score=0.00591 steps=648 wall=36s sim=27s policy=2.2s (36s elapsed)
+[2/15] WarmupHBD@s5p4   building_1019/minneapolis_0129 score=0.02863 steps=648 wall=36s sim=27s policy=2.2s (36s elapsed)
+[3/15] WarmupHBD@s4p6   building_1019/fairbanks_0423   score=0.00582 steps=648 wall=36s sim=27s policy=2.2s (36s elapsed)
+[4/15] WarmupHBD@s4p6   building_1019/minneapolis_0129 score=0.02846 steps=648 wall=36s sim=27s policy=2.2s (36s elapsed)
+[5/15] WarmupHBD@s4p6   building_1075/denver_0129      score=0.01132 steps=648 wall=36s sim=27s policy=2.4s (36s elapsed)
+[6/15] WarmupHBD@s5p4   building_1075/denver_0129      score=0.01149 steps=648 wall=37s sim=27s policy=2.6s (37s elapsed)
+lowest available MB 1941
+MEMORY LOW: stopping

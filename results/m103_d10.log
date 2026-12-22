@@ -1,0 +1,12 @@
+lowest available MB 6534
+30 jobs (0 already done), 6 workers, steps=8640 -> /home/fannam/workspace/smart-building-rl/results/m103_d10
+lowest available MB 3895
+lowest available MB 2990
+[1/30] WarmupHBD@d10    building_train_1/atlanta_2     score=0.00242 steps=8640 wall=345s sim=299s policy=18.7s (345s elapsed)
+[2/30] WarmupHBD@d10    building_train_1/fairbanks_1   score=0.04098 steps=8640 wall=345s sim=300s policy=18.5s (345s elapsed)
+[3/30] WarmupHBD@d10    building_train_1/singapore_8   score=0.00597 steps=8640 wall=346s sim=301s policy=18.5s (346s elapsed)
+[4/30] WarmupHBD@d10    building_train_1/denver_7      score=0.00142 steps=8640 wall=346s sim=301s policy=18.3s (347s elapsed)
+lowest available MB 2725
+[5/30] WarmupHBD@d10    building_train_1/phoenix_5     score=0.01341 steps=8640 wall=353s sim=306s policy=19.0s (353s elapsed)
+lowest available MB 2640
+exit 143

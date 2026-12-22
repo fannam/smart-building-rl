@@ -1,0 +1,11 @@
+lowest available MB 7240
+6 jobs (0 already done), 3 workers, steps=648 -> /home/fannam/workspace/smart-building-rl/results/m97_hot
+lowest available MB 4787
+lowest available MB 4278
+[1/6] WarmupHBD@h1     building_train_8/phoenix_4     score=0.00820 steps=648 wall=19s sim=14s policy=1.2s (19s elapsed)
+[2/6] WarmupHBD@h1     building_train_1/singapore_8   score=0.00488 steps=648 wall=30s sim=23s policy=1.4s (30s elapsed)
+[3/6] WarmupHBD@h1     building_train_4/singapore_3   score=0.00512 steps=648 wall=42s sim=32s policy=1.4s (42s elapsed)
+[4/6] WarmupHBD@h2     building_train_1/singapore_8   score=0.00488 steps=648 wall=29s sim=23s policy=1.4s (48s elapsed)
+[5/6] WarmupHBD@h2     building_train_8/phoenix_4     score=0.00820 steps=648 wall=16s sim=12s policy=1.0s (58s elapsed)
+[6/6] WarmupHBD@h2     building_train_4/singapore_3   score=0.00512 steps=648 wall=35s sim=27s policy=1.2s (65s elapsed)
+exit 0

@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "3",
+    "--steps",
+    "864",
+    "--scenario-root",
+    "/home/fannam/workspace/smart-building-rl/results/seed303/scenarios",
+    "--run",
+    "m101_seed303/p12_mht_cold",
+    "--policies",
+    "results.probes.p12_mht_cold.inference:SafePolicy"
+  ],
+  "repo_sha": "21e7717b772b37e527940da007afc93fdf4a0762",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/results/seed303/scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_train_1/fairbanks_1",
+    "building_train_4/singapore_3",
+    "building_train_7/atlanta_8",
+    "building_train_7/denver_5",
+    "building_train_8/fairbanks_8",
+    "building_train_8/phoenix_4"
+  ],
+  "policies": [
+    "results.probes.p12_mht_cold.inference:SafePolicy"
+  ],
+  "max_steps": 864,
+  "workers": 3,
+  "started": "2026-12-21T07:57:38"
+}

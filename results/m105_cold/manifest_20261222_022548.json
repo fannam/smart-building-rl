@@ -1,0 +1,54 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "5",
+    "--steps",
+    "1308",
+    "--split",
+    "tune",
+    "--run",
+    "m105_cold",
+    "--policies",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m105_cold/params/base.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m105_cold/params/cmild.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m105_cold/params/h2k.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m105_cold/params/obsH.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m105_cold/params/obsM.json",
+    "--scenarios",
+    "building_1001/fairbanks_0108",
+    "building_1070/fairbanks_0108",
+    "building_1006/fairbanks_0108",
+    "building_1031/fairbanks_0115",
+    "building_1047/fairbanks_0115",
+    "building_1061/fairbanks_0115",
+    "building_1066/minneapolis_0122",
+    "building_1018/fairbanks_0122"
+  ],
+  "repo_sha": "21e7717b772b37e527940da007afc93fdf4a0762",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": null,
+  "splits": [
+    "tune"
+  ],
+  "scenarios": [
+    "building_1066/minneapolis_0122",
+    "building_1001/fairbanks_0108",
+    "building_1006/fairbanks_0108",
+    "building_1018/fairbanks_0122",
+    "building_1031/fairbanks_0115",
+    "building_1047/fairbanks_0115",
+    "building_1061/fairbanks_0115",
+    "building_1070/fairbanks_0108"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m105_cold/params/base.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m105_cold/params/cmild.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m105_cold/params/h2k.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m105_cold/params/obsH.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m105_cold/params/obsM.json"
+  ],
+  "max_steps": 1308,
+  "workers": 5,
+  "started": "2026-12-22T02:25:48"
+}

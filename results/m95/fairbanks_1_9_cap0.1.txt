@@ -1,0 +1,1 @@
+building_train_1/fairbanks_1 day 9 (T) outside -34..-24 C, zones at 04:00 16.8 C: p20 = 100 (discomfort 0.7, fan 2.4); energy by 19-24/0-4/4-6/6-9/9-13/13-19 h [0.0, 3.5, 20.0, 28.3, 25.9, 21.7]

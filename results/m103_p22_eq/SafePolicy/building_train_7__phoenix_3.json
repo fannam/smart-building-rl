@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_7/phoenix_3",
+  "policy": "results.probes.p22_sure90.inference:SafePolicy",
+  "max_steps": 864,
+  "steps": 864,
+  "terminated_naturally": false,
+  "total_reward": -3.5583451697893906,
+  "mean_reward": -0.004118455057626609,
+  "score": 0.004118455057626609,
+  "mean_comfort": -9.029358786172773e-05,
+  "mean_elec_cost": -0.003261880276465476,
+  "mean_gas_cost": 0.0,
+  "mean_elec_carbon": -0.0007662811213868417,
+  "mean_gas_carbon": 0.0,
+  "terms_residual_max": 1.4693554012401577e-09,
+  "worst_step_reward": -0.01633416675031185,
+  "num_ahus": 4,
+  "num_zones": 36,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 3.1743276859997422,
+    "policy_init": 0.10170593400107464,
+    "policy": 1.9719246840832056,
+    "sim": 19.453227995974885,
+    "reward_terms": 1.7013751459926425,
+    "wall": 26.412748318998638
+  }
+}

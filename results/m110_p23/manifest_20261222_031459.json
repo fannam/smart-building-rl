@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "3",
+    "--steps",
+    "1308",
+    "--run",
+    "m110_p23",
+    "--policies",
+    "results.probes.p23_coldobs.inference:SafePolicy",
+    "--split",
+    "test",
+    "--scenarios",
+    "building_1040/fairbanks_0205",
+    "building_1065/fairbanks_1126"
+  ],
+  "repo_sha": "21e7717b772b37e527940da007afc93fdf4a0762",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": null,
+  "splits": [
+    "test"
+  ],
+  "scenarios": [
+    "building_1040/fairbanks_0205",
+    "building_1065/fairbanks_1126"
+  ],
+  "policies": [
+    "results.probes.p23_coldobs.inference:SafePolicy"
+  ],
+  "max_steps": 1308,
+  "workers": 3,
+  "started": "2026-12-22T03:14:59"
+}

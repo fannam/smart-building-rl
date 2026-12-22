@@ -1,0 +1,8 @@
+lowest available MB 6909
+2 jobs (0 already done), 2 workers, steps=864 -> /home/fannam/workspace/smart-building-rl/results/m99_kit
+lowest available MB 4409
+lowest available MB 3060
+lowest available MB 2785
+[1/2] WarmupHBD@c2     building_train_1/fairbanks_1   score=0.02002 steps=864 wall=43s sim=34s policy=1.5s (43s elapsed)
+[2/2] WarmupHBD@c1     building_train_1/fairbanks_1   score=0.02002 steps=864 wall=43s sim=35s policy=1.5s (43s elapsed)
+exit 0

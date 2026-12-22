@@ -1,0 +1,50 @@
+lowest available MB 8441
+14 jobs (2 already done), 3 workers, steps=1308 -> /home/fannam/workspace/smart-building-rl/results/m105_cold
+13 jobs (3 already done), 3 workers, steps=1308 -> /home/fannam/workspace/smart-building-rl/results/m105_cold
+11 jobs (21 already done), 3 workers, steps=1308 -> /home/fannam/workspace/smart-building-rl/results/m105_cold
+lowest available MB 6782
+lowest available MB 5691
+lowest available MB 4270
+lowest available MB 4198
+lowest available MB 3371
+[1/14] WarmupHBD@cw06   building_1006/fairbanks_0108   score=0.04608 steps=1308 wall=76s sim=61s policy=3.8s (76s elapsed)
+[1/13] WarmupHBD@obsM   building_1006/fairbanks_0108   score=0.04356 steps=1308 wall=76s sim=62s policy=3.7s (76s elapsed)
+[2/13] WarmupHBD@obsM   building_1001/fairbanks_0108   score=0.02865 steps=1308 wall=87s sim=68s policy=6.3s (87s elapsed)
+[2/14] WarmupHBD@cw06   building_1001/fairbanks_0108   score=0.02889 steps=1308 wall=88s sim=68s policy=6.4s (88s elapsed)
+[1/11] WarmupHBD@h2k    building_1070/fairbanks_0108   score=0.04489 steps=1308 wall=94s sim=76s policy=4.3s (94s elapsed)
+lowest available MB 3366
+lowest available MB 3290
+[2/11] WarmupHBD@h2k    building_1018/fairbanks_0122   score=0.02091 steps=1308 wall=154s sim=130s policy=5.2s (154s elapsed)
+[3/13] WarmupHBD@obsM   building_1066/minneapolis_0122 score=0.02112 steps=1308 wall=159s sim=129s policy=8.5s (159s elapsed)
+[3/14] WarmupHBD@cw06   building_1066/minneapolis_0122 score=0.02119 steps=1308 wall=160s sim=129s policy=8.5s (160s elapsed)
+[3/11] WarmupHBD@h2k    building_1066/minneapolis_0122 score=0.02116 steps=1308 wall=160s sim=130s policy=8.6s (161s elapsed)
+[4/13] WarmupHBD@obsM   building_1031/fairbanks_0115   score=0.02163 steps=1308 wall=84s sim=70s policy=4.4s (171s elapsed)
+[4/14] WarmupHBD@cw06   building_1031/fairbanks_0115   score=0.02151 steps=1308 wall=86s sim=72s policy=4.6s (174s elapsed)
+[5/14] WarmupHBD@cw06   building_1018/fairbanks_0122   score=0.02104 steps=1308 wall=145s sim=124s policy=5.1s (221s elapsed)
+[5/13] WarmupHBD@obsM   building_1018/fairbanks_0122   score=0.02100 steps=1308 wall=146s sim=125s policy=5.0s (222s elapsed)
+[4/11] WarmupHBD@obsH   building_1006/fairbanks_0108   score=0.04335 steps=1308 wall=69s sim=58s policy=3.4s (229s elapsed)
+[6/14] WarmupHBD@cw06   building_1047/fairbanks_0115   score=0.01921 steps=1308 wall=71s sim=58s policy=3.7s (231s elapsed)
+[6/13] WarmupHBD@obsM   building_1047/fairbanks_0115   score=0.01900 steps=1308 wall=71s sim=58s policy=3.8s (231s elapsed)
+[7/13] WarmupHBD@obsM   building_1061/fairbanks_0115   score=0.03900 steps=1308 wall=60s sim=49s policy=3.6s (232s elapsed)
+[5/11] WarmupHBD@obsH   building_1001/fairbanks_0108   score=0.02863 steps=1308 wall=78s sim=63s policy=6.1s (232s elapsed)
+[7/14] WarmupHBD@cw06   building_1061/fairbanks_0115   score=0.03904 steps=1308 wall=59s sim=48s policy=3.5s (233s elapsed)
+[6/11] WarmupHBD@obsH   building_1066/minneapolis_0122 score=0.02113 steps=1308 wall=155s sim=128s policy=8.5s (249s elapsed)
+[8/14] WarmupHBD@cw06   building_1070/fairbanks_0108   score=0.04532 steps=1308 wall=90s sim=75s policy=4.3s (311s elapsed)
+[8/13] WarmupHBD@obsM   building_1070/fairbanks_0108   score=0.04514 steps=1308 wall=91s sim=77s policy=4.3s (313s elapsed)
+[7/11] WarmupHBD@obsH   building_1031/fairbanks_0115   score=0.02117 steps=1308 wall=86s sim=72s policy=4.6s (318s elapsed)
+[8/11] WarmupHBD@obsH   building_1047/fairbanks_0115   score=0.01868 steps=1308 wall=76s sim=62s policy=3.8s (325s elapsed)
+[9/11] WarmupHBD@obsH   building_1018/fairbanks_0122   score=0.02088 steps=1308 wall=147s sim=126s policy=5.2s (376s elapsed)
+[10/11] WarmupHBD@obsH   building_1061/fairbanks_0115   score=0.03838 steps=1308 wall=60s sim=49s policy=3.7s (378s elapsed)
+[9/13] WarmupHBD@marM   building_1018/fairbanks_0122   score=0.02099 steps=1308 wall=149s sim=129s policy=5.1s (381s elapsed)
+[9/14] WarmupHBD@cw15   building_1018/fairbanks_0122   score=0.02100 steps=1308 wall=149s sim=128s policy=5.1s (382s elapsed)
+[10/14] WarmupHBD@cw15   building_1066/minneapolis_0122 score=0.02121 steps=1308 wall=155s sim=128s policy=8.5s (386s elapsed)
+[10/13] WarmupHBD@marM   building_1066/minneapolis_0122 score=0.02120 steps=1308 wall=155s sim=129s policy=8.4s (386s elapsed)
+[11/13] WarmupHBD@marM   building_1047/fairbanks_0115   score=0.01907 steps=1308 wall=74s sim=61s policy=3.7s (387s elapsed)
+[11/14] WarmupHBD@cw15   building_1031/fairbanks_0115   score=0.02155 steps=1308 wall=83s sim=70s policy=4.1s (394s elapsed)
+[11/11] WarmupHBD@obsH   building_1070/fairbanks_0108   score=0.04488 steps=1308 wall=83s sim=70s policy=3.8s (408s elapsed)
+[12/13] WarmupHBD@marM   building_1061/fairbanks_0115   score=0.03904 steps=1308 wall=47s sim=39s policy=2.7s (428s elapsed)
+[12/14] WarmupHBD@cw15   building_1061/fairbanks_0115   score=0.03911 steps=1308 wall=46s sim=38s policy=2.7s (432s elapsed)
+[13/14] WarmupHBD@cw15   building_1047/fairbanks_0115   score=0.01908 steps=1308 wall=57s sim=48s policy=2.8s (439s elapsed)
+[13/13] WarmupHBD@marM   building_1070/fairbanks_0108   score=0.04513 steps=1308 wall=66s sim=56s policy=2.9s (452s elapsed)
+[14/14] WarmupHBD@cw15   building_1070/fairbanks_0108   score=0.04523 steps=1308 wall=64s sim=54s policy=2.9s (458s elapsed)
+exit 0

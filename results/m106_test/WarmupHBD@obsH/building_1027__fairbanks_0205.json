@@ -1,0 +1,32 @@
+{
+  "scenario": "building_1027/fairbanks_0205",
+  "policy": "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m105_cold/params/obsH.json",
+  "max_steps": 1308,
+  "steps": 1308,
+  "terminated_naturally": false,
+  "total_reward": -44.42579403697164,
+  "mean_reward": -0.03396467434019238,
+  "score": 0.03396467434019238,
+  "mean_comfort": -0.008013105970225965,
+  "mean_elec_cost": -0.0009428129228038362,
+  "mean_gas_cost": -0.006419141878271619,
+  "mean_elec_carbon": -0.0002271604056295659,
+  "mean_gas_carbon": -0.01836245284732875,
+  "terms_residual_max": 1.8648406652221894e-08,
+  "worst_step_reward": -0.3203389346599579,
+  "num_ahus": 6,
+  "num_zones": 25,
+  "sanitizer_fixes": {
+    "nonfinite": 0,
+    "clipped": 0,
+    "shape": 0
+  },
+  "seconds": {
+    "load": 2.248267543000111,
+    "policy_init": 0.16892345399992337,
+    "policy": 2.7115742460041474,
+    "sim": 41.65445626999099,
+    "reward_terms": 2.8005609619995084,
+    "wall": 49.58961394200014
+  }
+}

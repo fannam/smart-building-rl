@@ -1,0 +1,1 @@
+building_train_4/denver_2 day 8 (M) outside -9..9 C, zones at 04:00 15.3 C: p20 = 100 (discomfort 0.1, fan 3.9); energy by 19-24/0-4/4-6/6-9/9-13/13-19 h [0.0, 0.0, 19.3, 52.9, 23.4, 4.3]

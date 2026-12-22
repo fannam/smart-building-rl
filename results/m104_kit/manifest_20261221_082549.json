@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/home/fannam/workspace/smart-building-rl/sbx/evaluate.py",
+    "--workers",
+    "3",
+    "--steps",
+    "1308",
+    "--run",
+    "m104_kit",
+    "--policies",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m104_lead/params/base.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m104_lead/params/x07.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m104_lead/params/x05.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m104_lead/params/x03.json",
+    "--scenarios",
+    "building_train_1/fairbanks_1",
+    "building_train_2/fairbanks_2"
+  ],
+  "repo_sha": "21e7717b772b37e527940da007afc93fdf4a0762",
+  "kit_sha": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario_root": "/home/fannam/workspace/smart-building-rl/starter-kit/smart_buildings/training_scenarios",
+  "splits": null,
+  "scenarios": [
+    "building_train_1/fairbanks_1",
+    "building_train_2/fairbanks_2"
+  ],
+  "policies": [
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m104_lead/params/base.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m104_lead/params/x07.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m104_lead/params/x05.json",
+    "sbx.analytical.controller.hbd_warmup:WarmupHBD@results/m104_lead/params/x03.json"
+  ],
+  "max_steps": 1308,
+  "workers": 3,
+  "started": "2026-12-21T08:25:49"
+}

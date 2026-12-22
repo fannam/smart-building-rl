@@ -1,0 +1,47 @@
+lowest available MB 9963
+12 jobs (0 already done), 4 workers, steps=1308 -> /home/fannam/workspace/smart-building-rl/results/m106_val
+16 jobs (0 already done), 4 workers, steps=1308 -> /home/fannam/workspace/smart-building-rl/results/m106_test
+lowest available MB 6979
+lowest available MB 4800
+lowest available MB 4663
+[1/16] WarmupHBD@base   building_1012/fairbanks_0205   score=0.03788 steps=1308 wall=56s sim=45s policy=3.5s (56s elapsed)
+lowest available MB 4262
+lowest available MB 4256
+lowest available MB 4253
+[1/12] WarmupHBD@base   building_1026/fairbanks_1119   score=0.03594 steps=1308 wall=81s sim=67s policy=4.3s (81s elapsed)
+[2/16] WarmupHBD@base   building_1055/fairbanks_0205   score=0.03244 steps=1308 wall=86s sim=71s policy=4.9s (86s elapsed)
+lowest available MB 4151
+lowest available MB 4030
+[2/12] WarmupHBD@base   building_1009/fairbanks_0129   score=0.03144 steps=1308 wall=95s sim=78s policy=5.5s (95s elapsed)
+lowest available MB 3761
+lowest available MB 3507
+[3/12] WarmupHBD@base   building_1063/fairbanks_1119   score=0.02338 steps=1308 wall=103s sim=86s policy=4.2s (103s elapsed)
+lowest available MB 3472
+lowest available MB 3320
+[3/16] WarmupHBD@base   building_1027/fairbanks_0205   score=0.03395 steps=1308 wall=53s sim=44s policy=3.0s (109s elapsed)
+lowest available MB 3224
+lowest available MB 3152
+[4/16] WarmupHBD@base   building_1005/fairbanks_1126   score=0.02572 steps=1308 wall=124s sim=102s policy=6.8s (124s elapsed)
+[5/16] WarmupHBD@base   building_1040/fairbanks_1126   score=0.03611 steps=1308 wall=128s sim=110s policy=4.2s (128s elapsed)
+lowest available MB 3050
+[4/12] WarmupHBD@base   building_1004/fairbanks_0129   score=0.04353 steps=1308 wall=136s sim=116s policy=5.2s (137s elapsed)
+[5/12] WarmupHBD@base   building_1035/fairbanks_1119   score=0.02078 steps=1308 wall=82s sim=67s policy=4.9s (164s elapsed)
+[6/16] WarmupHBD@base   building_1055/fairbanks_1126   score=0.01799 steps=1308 wall=84s sim=70s policy=4.4s (193s elapsed)
+[7/16] WarmupHBD@base   building_1040/fairbanks_0205   score=0.06347 steps=1308 wall=125s sim=108s policy=4.0s (211s elapsed)
+[6/12] WarmupHBD@obsH   building_1063/fairbanks_1119   score=0.02277 steps=1308 wall=102s sim=86s policy=4.0s (238s elapsed)
+[7/12] WarmupHBD@obsH   building_1004/fairbanks_0129   score=0.04329 steps=1308 wall=137s sim=118s policy=5.0s (240s elapsed)
+[8/16] WarmupHBD@obsH   building_1040/fairbanks_1126   score=0.03520 steps=1308 wall=127s sim=110s policy=4.1s (255s elapsed)
+[8/12] WarmupHBD@obsH   building_1009/fairbanks_0129   score=0.03131 steps=1308 wall=94s sim=78s policy=5.1s (258s elapsed)
+[9/16] WarmupHBD@base   building_1065/fairbanks_1126   score=0.03095 steps=1308 wall=136s sim=115s policy=6.2s (260s elapsed)
+[10/16] WarmupHBD@obsH   building_1055/fairbanks_0205   score=0.03219 steps=1308 wall=84s sim=71s policy=4.6s (277s elapsed)
+[9/12] WarmupHBD@base   building_1050/fairbanks_1119   score=0.01283 steps=1308 wall=202s sim=174s policy=6.7s (297s elapsed)
+[11/16] WarmupHBD@obsH   building_1012/fairbanks_0205   score=0.03781 steps=1308 wall=52s sim=42s policy=3.2s (307s elapsed)
+[12/16] WarmupHBD@obsH   building_1027/fairbanks_0205   score=0.03396 steps=1308 wall=50s sim=42s policy=2.7s (309s elapsed)
+[10/12] WarmupHBD@obsH   building_1026/fairbanks_1119   score=0.03550 steps=1308 wall=77s sim=64s policy=4.0s (315s elapsed)
+[11/12] WarmupHBD@obsH   building_1035/fairbanks_1119   score=0.02040 steps=1308 wall=80s sim=66s policy=4.8s (321s elapsed)
+[13/16] WarmupHBD@obsH   building_1005/fairbanks_1126   score=0.02560 steps=1308 wall=118s sim=98s policy=6.2s (329s elapsed)
+[14/16] WarmupHBD@obsH   building_1055/fairbanks_1126   score=0.01797 steps=1308 wall=66s sim=56s policy=3.6s (373s elapsed)
+[15/16] WarmupHBD@obsH   building_1040/fairbanks_0205   score=0.06239 steps=1308 wall=103s sim=88s policy=3.4s (380s elapsed)
+[16/16] WarmupHBD@obsH   building_1065/fairbanks_1126   score=0.02907 steps=1308 wall=105s sim=89s policy=4.9s (415s elapsed)
+[12/12] WarmupHBD@obsH   building_1050/fairbanks_1119   score=0.01250 steps=1308 wall=162s sim=137s policy=5.4s (420s elapsed)
+exit 0
