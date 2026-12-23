@@ -987,6 +987,14 @@ margins hurt on public. Keep the notebook margins (BASE 0.06, SIGMA 2.5, MAX 0.5
 - **Joint tuning of the deep-cold constants: failed on unseen buildings (Dec 22, `m112_tune.py`, `m113_confirm.py`).** CMA-ES from p23 over 8 constants, 8 deep-cold `tune` weeks, 5 rounds of 10.
   The typical candidate went from -0.15% to +0.51% there (best +0.66%), but the final mean loses **-1.35%** on val + test, normal days (val -0.53%, 2/4; test -1.82%, 1/7; worst -4.09%). Pass mark was
   +0.3% there, set beforehand. The 8 weeks were overfitted; not run on the kit, p23 stays. Tuning longer on the same weeks would not help; more weeks and buildings per candidate would be needed.
+- **Three more leads on p23 closed (Dec 23, 2 workers: the search services were running).**
+  - **Shorter Monday warm-up:** the RL arms (`results/rl/daily1`) showed +1.3 to +3.6% on Mondays in heating climates, all of it from three holiday Mondays. Weeks without a holiday: -0.3 to +0.2%, one cold week -1.1%.
+  - **Deep-cold set at milder temperatures** (`m114_switch`, holiday-free tune weeks): switch at -12 C instead of -16 +0.17% plain but 3/5, nearly all from 1044/fairbanks_1029 (+2.46); -8 C -0.44%, 3/9.
+    Its longer lead removes about 1% of comfort loss and pays more than that before 06 h. Late mornings are not a trait of the building (rank correlation with the day before 0.29 and 0.09).
+  - **False "empty day" (`hbd_empty.py`, `m115_*`): real, but rare.** HBD sets the building back if nobody is in 15 min after the start. In train_7, the smallest kit building, that hits normal mornings (15 of 101
+    workdays, 0 in the other kit buildings and in val + test) and costs 0.19% of the kit's loss in comfort. Waiting until ~6 people would usually be in: train_7 30 d +1.39%, 5/0 (+0.19% of the kit), but on two other
+    occupancy draws +0.22% (3/1) and **-0.14%** (0/2): the kit's draw has unusually bad mornings, and each holiday then costs 0.1-0.4% of a month. Both draws had to gain; not built. The holiday cost on the other 19 kit
+    scenarios was not run.
 - **Warm-up time by building capacity: closed without a run (Dec 22, `m111_signal.py`, `m111_holiday.py`).** The two buildings that liked having no deep-cold set (1031 +5.0%, 1047 +2.4%)
   won it on Mon Jan 16, a public holiday: +34 / +38% that day, partly repaid on Tuesday. Without the holiday and the day after, normal days are -0.99% plain, 4/4. Counting the repayment, picking the
   better set per building would give ~0.4% in deep cold, ~0.1% overall. No building, weather or coil-load feature predicts the winning days consistently (rank correlations change sign between arms).
