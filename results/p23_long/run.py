@@ -5,7 +5,6 @@ caught controller errors, repaired actions, guarded steps. References: p12 (publ
 (p23 differs from p22 only there).
 
     python results/p23_long/run.py --workers 30 --hours 11      # again to resume; most important runs first
-    python results/p23_long/run.py --cold --workers 2 --hours 3      # the local part (Dec 23)
     python results/p23_long/run.py --report
 
 Pass marks, set before any result:
@@ -54,13 +53,17 @@ def job(a):
 
 
 def plan(out):
-    from sbx.scenarios import load_manifest, scenario_dir
+    """1. weeks that reach p23's deep-cold set, p23 and p22 next to each other (elsewhere p23 = p22: 4 of 4 checked); 2. p23 and p12 on
+    val + test, coldest first; 3. p23 on the large buildings. A stopped run still compares pairs."""
+    from sbx.scenarios import load_manifest, regime_cold_share, scenario_dir
 
     S = [s for s in load_manifest()["scenarios"] if s["split"] in ("val", "test", "test_large")]
-    cold = lambda s: s["climate"] in ("deep_cold", "cold")
-    main = sorted((s for s in S if s["split"] != "test_large"), key=lambda s: not cold(s))
-    large = sorted((s for s in S if s["split"] == "test_large"), key=lambda s: not cold(s))
-    J = [("p23", s) for s in main] + [("p22", s) for s in main if cold(s)] + [("p12", s) for s in main] + [("p23", s) for s in large]
+    S.sort(key=lambda s: ("deep_cold", "cold", "mild", "hot").index(s["climate"]))
+    main, large = [s for s in S if s["split"] != "test_large"], [s for s in S if s["split"] == "test_large"]
+    differs = [s for s in main if s["climate"] in ("deep_cold", "cold")
+               and regime_cold_share(scenario_dir(s), threshold_c=-16.0, hysteresis_k=4.0, tau_hours=24.0) > 0]
+    J = [(a, s) for s in differs for a in ("p23", "p22")] + [(a, s) for s in main for a in ("p23", "p12")] + [("p23", s) for s in large]
+    J = list({(a, s["building"], s["weather"]): (a, s) for a, s in J}.values())
     return [(a, s, str(scenario_dir(s)), str(out / a / f"{s['building']}__{s['weather']}.npz")) for a, s in J]
 
 
@@ -114,19 +117,12 @@ if __name__ == "__main__":
     ap.add_argument("--hours", type=float, default=11.0)
     ap.add_argument("--steps", type=int, default=FULL)
     ap.add_argument("--only", nargs="*", default=None, help="building/weather, for a smoke test")
-    ap.add_argument("--cold", action="store_true", help="only p23 and p22 on the 33 cold and deep-cold val + test scenarios, in pairs")
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "p23_long" / "out")
     ap.add_argument("--report", action="store_true")
     a = ap.parse_args()
     for d, sha in BUILDS.values():
         assert hashlib.sha256((ROOT / f"results/probes/{d}/inference.py").read_bytes()).hexdigest().startswith(sha), f"{d} is not the submitted file"
     J = [j for j in plan(a.out.resolve()) if a.only is None or f"{j[1]['building']}/{j[1]['weather']}" in a.only]
-    if a.cold:
-        J = [j for j in J if j[1]["climate"] in ("deep_cold", "cold") and j[1]["split"] != "test_large" and j[0] != "p12"]
-        first = {}
-        for j in J:
-            first.setdefault(j[2], len(first))
-        J.sort(key=lambda j: first[j[2]])          # both files of a scenario next to each other: a stopped run still compares
     if not a.report:
         missing = [j[2] for j in J if not (Path(j[2]) / "config.gin").exists()]
         assert not missing, f"{len(missing)} scenario dirs missing: python -m sbx.scenarios generate --splits val test test_large"

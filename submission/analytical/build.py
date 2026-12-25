@@ -126,6 +126,8 @@ WARMUP = ROOT / "sbx" / "analytical" / "controller" / "hbd_warmup.py"
 WARMUP_START = "LEADS = ("
 ADAPTIVE = ROOT / "sbx" / "analytical" / "controller" / "hbd_adaptive.py"
 ADAPTIVE_START = "class AdaptiveHBD(WarmupHBD):"
+SEASON = ROOT / "sbx" / "analytical" / "controller" / "hbd_season.py"
+SEASON_START = "class SeasonHBD(WarmupHBD):"
 HOLIDAY = ROOT / "sbx" / "analytical" / "controller" / "hbd_holiday.py"
 HOLIDAY_START = "# US federal holidays as the simulator"
 WEATHER_STATIONS = ("atlanta", "denver", "fairbanks", "minneapolis", "phoenix", "singapore")
@@ -148,7 +150,7 @@ def _weather_blob() -> str:
 
 
 def _regime_source(cfg: dict, marker: dict | None = None, tracker: dict | None = None, holiday: bool = False,
-                   flush: dict | None = None, warmup: dict | None = None, adapt: bool = False) -> str:
+                   flush: dict | None = None, warmup: dict | None = None, adapt: bool = False, season: dict | None = None) -> str:
     """hbd.py as in _hbd_source, then sbx/analytical/controller/hbd_regime.py from REGIME_KEYS on, with the names it imports from
     sbx.analytical.controller.hbd_tunable (BASE, PARAMS, DEFAULTS) defined inline, plus a TunedPolicy fixing the regime config."""
     from sbx.analytical.controller.hbd_tunable import PARAMS
@@ -166,11 +168,11 @@ def _regime_source(cfg: dict, marker: dict | None = None, tracker: dict | None =
             f"# tuned by CMA-ES (sbx/tune.py), chosen by a 24 h average of the outdoor temperature.\n{bar}\n"
             "from typing import Any, Mapping  # noqa: E402\n\n"
             f"BASE = {HBD_CLASS}\nPARAMS = {names}\nDEFAULTS = {{k: float(getattr(BASE, k)) for k in PARAMS}}\n\n\n"
-            f"{body.rstrip()}\n\n\nREGIME_PARAMS = {fixed}\n\n\n" + _tuned_class(marker, tracker, holiday, flush, warmup, adapt))
+            f"{body.rstrip()}\n\n\nREGIME_PARAMS = {fixed}\n\n\n" + _tuned_class(marker, tracker, holiday, flush, warmup, adapt, season))
 
 
 def _tracker_source(tracker: dict, holiday: bool = False, flush: dict | None = None,
-                    warmup: dict | None = None, adapt: bool = False) -> str:
+                    warmup: dict | None = None, adapt: bool = False, season: dict | None = None) -> str:
     """sbx/analytical/controller/zone_heat.py and hbd_tracked.py from their constants on, optionally hbd_holiday.py with the
     weather embedded, plus a TunedPolicy over TrackedRegimeHBD (or HolidayTrackedHBD)."""
     bar = "# " + "-" * 111
@@ -213,16 +215,25 @@ def _tracker_source(tracker: dict, holiday: bool = False, flush: dict | None = N
         out += (f"{bar}\n# Plant constants checked online (ours): sbx/analytical/controller/hbd_adaptive.py. No effect on the kit's plant.\n"
                 f"{bar}\n{src[src.index(ADAPTIVE_START):].rstrip()}\n\n\n")
         base = "AdaptiveHBD"
+    if season is not None:
+        assert warmup is not None, "--season needs --warmup"
+        src = SEASON.read_text()
+        assert src.count(SEASON_START) == 1, "hbd_season.py layout changed"
+        body = src[src.index(SEASON_START):].rstrip().replace(SEASON_START, f"class SeasonHBD({base}):")
+        out += (f"{bar}\n# Constants that follow the outdoor average (ours): sbx/analytical/controller/hbd_season.py. Building-mass constants\n"
+                f"# for weather with cool nights, and a cooler hot-water loop in mild weather.\n"
+                f"{bar}\n{body}\n\n\nWARM = {season['warm']!r}\nRESET = {season['reset']!r}\n\n\n")
+        base, extra = "SeasonHBD", extra + ", \"warm\": WARM, \"reset\": RESET"
     return out + (f"class TunedPolicy({base}):\n"
                   "    def __init__(self, building_meta_data, action_spec=None):\n"
                   f"        super().__init__(building_meta_data, action_spec, {{**REGIME_PARAMS, \"tracker\": TRACKER{extra}}})\n")
 
 
 def _tuned_class(marker: dict | None, tracker: dict | None = None, holiday: bool = False,
-                 flush: dict | None = None, warmup: dict | None = None, adapt: bool = False) -> str:
+                 flush: dict | None = None, warmup: dict | None = None, adapt: bool = False, season: dict | None = None) -> str:
     if tracker is not None:
         assert marker is None, "--marker and --tracker do not combine"
-        return _tracker_source(tracker, holiday, flush, warmup, adapt)
+        return _tracker_source(tracker, holiday, flush, warmup, adapt, season)
     if marker is None:
         return ("class TunedPolicy(RegimeHBD):\n"
                 "    def __init__(self, building_meta_data, action_spec=None):\n"
@@ -269,10 +280,10 @@ def load_params(path: Path | None, hbd: bool = False) -> dict | None:
 
 def build_inference(params: dict | None = None, hbd: bool = False, regime: dict | None = None,
                     marker: dict | None = None, tracker: dict | None = None, holiday: bool = False,
-                    flush: dict | None = None, warmup: dict | None = None, adapt: bool = False) -> str:
+                    flush: dict | None = None, warmup: dict | None = None, adapt: bool = False, season: dict | None = None) -> str:
     sanitizer = inspect.getsource(sbx_env.Sanitizer)
     if regime is not None:
-        return _regime_source(regime, marker, tracker, holiday, flush, warmup, adapt) + WRAPPER.format(sanitizer=sanitizer.rstrip(), controller="TunedPolicy")
+        return _regime_source(regime, marker, tracker, holiday, flush, warmup, adapt, season) + WRAPPER.format(sanitizer=sanitizer.rstrip(), controller="TunedPolicy")
     if hbd:
         if params is None:
             raise ValueError("--hbd needs --params (the untuned notebook is public already)")
@@ -307,6 +318,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--warmup", type=json.loads, default=None,
                     help="with --flush: warm-up shape, e.g. '{\"slack\": 1.0}'")
     ap.add_argument("--adapt", action="store_true", help="with --warmup: check the plant constants online")
+    ap.add_argument("--season", type=json.loads, default=None,
+                    help="with --warmup: {'warm': {...}, 'reset': {...}} as in hbd_season.py (JSON)")
     a = ap.parse_args(argv)
     if a.regime and (a.params or a.hbd):
         ap.error("--regime takes its own parameter file; do not combine with --params/--hbd")
@@ -324,7 +337,9 @@ def main(argv: list[str] | None = None) -> None:
         ap.error("--warmup needs --flush")
     if a.adapt and a.warmup is None:
         ap.error("--adapt needs --warmup")
-    code = build_inference(params, a.hbd, regime, a.marker, a.tracker, a.holiday, a.flush, a.warmup, a.adapt)
+    if a.season is not None and (a.warmup is None or set(a.season) != {"warm", "reset"}):
+        ap.error("--season needs --warmup and exactly the keys warm and reset")
+    code = build_inference(params, a.hbd, regime, a.marker, a.tracker, a.holiday, a.flush, a.warmup, a.adapt, a.season)
     (HERE / "inference.py").write_text(code)
     sha = hashlib.sha256(code.encode()).hexdigest()
     what = CONTROLLER_CLASS if params is None else f"TunablePolicy over {TUNABLE_BASE} ({len(params)} tuned parameters)"

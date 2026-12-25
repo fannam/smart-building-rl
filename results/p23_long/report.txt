@@ -1,0 +1,20 @@
+238 of 298 runs done
+
+1. p23 health, 110 runs: PASS (0 with errors, repairs, guarded steps or a wrong length); slowest policy 14.6 ms/step
+
+2. against p12, val + test
+   30 days: plain +3.86%, mean +4.66%, better/worse 102/7 of 110, worst building_1027/phoenix_0205 -2.84%, building_1019/phoenix_0528 -0.85%, building_1075/denver_0129 -0.81%
+     deep_cold: plain +3.56%, mean +3.24%, better/worse 24/0 of 24, worst building_1019/minneapolis_0129 +0.55%, building_1027/fairbanks_0205 +1.38%, building_1019/fairbanks_0312 +1.52%
+     cold: plain +2.25%, mean +2.29%, better/worse 8/1 of 9, worst building_1075/denver_0129 -0.81%, building_1004/minneapolis_0312 +1.82%, building_1027/denver_1126 +2.05%
+     mild: plain +3.43%, mean +3.90%, better/worse 28/5 of 34, worst building_1027/phoenix_0205 -2.84%, building_1065/phoenix_1126 -0.49%, building_1012/minneapolis_0319 -0.21%
+     hot: plain +5.14%, mean +6.54%, better/worse 42/1 of 43, worst building_1019/phoenix_0528 -0.85%, building_1019/singapore_1112 +0.41%, building_1050/singapore_0709 +0.49%
+   PASS
+
+3. against p22, cold and deep cold, val + test
+   30 days: plain +1.38%, mean +1.23%, better/worse 18/0 of 18, worst building_1019/fairbanks_0312 +0.06%, building_1027/fairbanks_0319 +0.06%, building_1075/fairbanks_0312 +0.13%
+   PASS
+
+4. drift: gain over p12 by half
+   days 1-15 : plain +2.60%, mean +4.12%, better/worse 99/10 of 110, worst building_1076/fairbanks_1015 -12.93%, building_1075/denver_0129 -9.53%, building_1012/fairbanks_0723 -5.34%
+   days 16-30: plain +5.04%, mean +5.02%, better/worse 102/8 of 110, worst building_1027/atlanta_0205 -9.36%, building_1027/phoenix_0205 -6.49%, building_1063/atlanta_0129 -3.68%
+   PASS

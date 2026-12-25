@@ -1,0 +1,39 @@
+EW-  plain -0.32% mean -0.41 (se 0.49) better/worse 1/1 of 7 | hot -0.00 other -0.94 | worst -3.29 best +0.47
+EW+  plain -0.04% mean -0.07 (se 0.07) better/worse 0/1 of 7 | hot +0.00 other -0.17 | worst -0.49 best +0.01
+CW-  plain -0.01% mean -0.00 (se 0.05) better/worse 2/1 of 7 | hot +0.01 other -0.02 | worst -0.27 best +0.15
+CW+  plain -0.02% mean -0.04 (se 0.01) better/worse 0/4 of 7 | hot -0.01 other -0.07 | worst -0.10 best +0.00
+ZJ-  plain -0.26% mean -0.30 (se 0.09) better/worse 0/7 of 7 | hot -0.31 other -0.30 | worst -0.65 best -0.05
+ZJ+  plain -0.16% mean -0.17 (se 0.08) better/worse 1/6 of 7 | hot -0.08 other -0.30 | worst -0.57 best +0.07
+MW-  plain +0.05% mean +0.12 (se 0.22) better/worse 9/3 of 14 | hot +0.48 other -0.24 | worst -2.29 best +1.25
+MW+  plain -0.60% mean -0.63 (se 0.42) better/worse 1/6 of 7 | hot -0.86 other -0.32 | worst -1.59 best +1.67
+MR-  plain -0.14% mean -0.20 (se 0.07) better/worse 1/6 of 7 | hot -0.15 other -0.28 | worst -0.41 best +0.07
+MR+  plain -0.03% mean +0.12 (se 0.10) better/worse 10/4 of 14 | hot +0.24 other +0.00 | worst -0.82 best +0.71
+DR-  plain -0.61% mean -0.34 (se 0.30) better/worse 0/4 of 7 | hot -0.54 other -0.07 | worst -2.12 best -0.01
+DR+  plain +0.01% mean +0.01 (se 0.02) better/worse 3/1 of 7 | hot +0.01 other +0.01 | worst -0.08 best +0.06
+GR-  plain +0.00% mean -0.00 (se 0.00) better/worse 0/0 of 7 | hot +0.00 other -0.01 | worst -0.02 best +0.01
+GR+  plain -0.01% mean -0.01 (se 0.01) better/worse 0/1 of 7 | hot -0.01 other -0.01 | worst -0.04 best +0.01
+BM-  plain -0.83% mean -0.71 (se 0.38) better/worse 2/4 of 6 | hot -1.05 other -0.36 | worst -1.84 best +0.51
+BM+  plain -0.65% mean -0.93 (se 0.36) better/worse 0/6 of 6 | hot -0.24 other -1.62 | worst -2.31 best -0.14
+MS+  plain -0.02% mean -0.05 (se 0.04) better/worse 3/3 of 6 | hot +0.04 other -0.15 | worst -0.18 best +0.07
+SW-  plain +0.00% mean +0.00 (se 0.00) better/worse 0/0 of 6 | hot +0.00 other +0.00 | worst +0.00 best +0.00
+SW+  plain +0.00% mean +0.00 (se 0.00) better/worse 0/0 of 6 | hot +0.00 other +0.00 | worst +0.00 best +0.00
+LM-  plain +0.10% mean +0.13 (se 0.06) better/worse 7/1 of 14 | hot +0.00 other +0.27 | worst -0.02 best +0.67  <-- candidate
+LM+  plain -0.24% mean -0.40 (se 0.21) better/worse 0/4 of 6 | hot -0.03 other -0.77 | worst -1.06 best +0.00
+RW-  plain +0.00% mean +0.00 (se 0.00) better/worse 0/0 of 6 | hot +0.00 other +0.00 | worst +0.00 best +0.00
+RW+  plain +0.00% mean +0.00 (se 0.00) better/worse 0/0 of 6 | hot +0.00 other +0.00 | worst +0.00 best +0.00
+SC-  plain +0.00% mean +0.00 (se 0.00) better/worse 0/0 of 3 | hot +0.00 other +0.00 | worst +0.00 best +0.00
+SC+  plain +0.00% mean +0.00 (se 0.00) better/worse 0/0 of 3 | hot +0.00 other +0.00 | worst +0.00 best +0.00
+HA-  plain +0.16% mean +0.27 (se 0.08) better/worse 6/0 of 7 | hot +0.00 other +0.27 | worst -0.01 best +0.51  <-- candidate
+HA+  plain -0.92% mean -0.95 (se 0.20) better/worse 0/3 of 3 | hot +0.00 other -0.95 | worst -1.36 best -0.74
+HI-  plain +0.00% mean +0.00 (se 0.00) better/worse 0/0 of 3 | hot +0.00 other +0.00 | worst +0.00 best +0.00
+HI+  plain -0.00% mean -0.00 (se 0.00) better/worse 0/0 of 3 | hot +0.00 other -0.00 | worst -0.00 best +0.00
+RC-  plain +0.00% mean +0.00 (se 0.00) better/worse 0/0 of 3 | hot +0.00 other +0.00 | worst +0.00 best +0.00
+RC+  plain +0.00% mean +0.00 (se 0.00) better/worse 0/0 of 3 | hot +0.00 other +0.00 | worst +0.00 best +0.00
+MW-- plain -0.74% mean -0.73 (se 0.52) better/worse 4/10 of 14 | hot +0.40 other -1.85 | worst -6.09 best +2.27
+MR++ plain -0.68% mean -0.43 (se 0.34) better/worse 6/8 of 14 | hot +0.35 other -1.20 | worst -3.09 best +1.46
+C1   plain +0.10% mean +0.26 (se 0.27) better/worse 8/5 of 14 | hot +0.61 other -0.09 | worst -2.49 best +1.76
+C2   plain -0.69% mean -0.53 (se 0.56) better/worse 7/7 of 14 | hot +0.41 other -1.47 | worst -6.37 best +2.53
+C3   plain -0.18% mean +0.11 (se 0.40) better/worse 8/6 of 14 | hot +0.65 other -0.42 | worst -3.87 best +2.22
+C1L  plain +0.09% mean +0.26 (se 0.33) better/worse 8/6 of 14 | hot +0.60 other -0.08 | worst -2.95 best +1.78
+HA-- plain +0.30% mean +0.51 (se 0.16) better/worse 6/0 of 7 | hot +0.00 other +0.51 | worst +0.01 best +1.02  <-- candidate
+HA3  plain +0.34% mean +0.61 (se 0.26) better/worse 6/1 of 7 | hot +0.00 other +0.61 | worst -0.38 best +1.63  <-- candidate

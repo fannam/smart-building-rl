@@ -1,0 +1,98 @@
+other H1: plain +0.03% (comfort part -0.28), mean +0.49% (se 0.29), better/worse 8/7 of 20
+     hot        plain +0.10% mean +0.29 better/worse 2/4
+     cold       plain -0.32% mean -0.30 better/worse 0/2
+     mild       plain +0.22% mean +0.93 better/worse 6/1
+     worst 1015__denver_0326 -1.23, 1056__denver_0108 -0.50, 1001__singapore_0514 -0.44, 1056__singapore_0730 -0.11, 1043__minneapolis_0305 -0.10 | best 1023__fairbanks_0813 +4.96, 1061__phoenix_0409 +1.81, 1044__denver_0528 +1.78
+other S1: plain +0.06% (comfort part -0.37), mean +0.66% (se 0.34), better/worse 11/8 of 20
+     hot        plain +0.05% mean +0.37 better/worse 5/5
+     cold       plain -0.32% mean -0.30 better/worse 0/2
+     mild       plain +0.44% mean +1.26 better/worse 6/1
+     worst 1015__denver_0326 -1.23, 1056__singapore_0730 -0.91, 1001__singapore_0514 -0.62, 1056__denver_0108 -0.50, 1028__phoenix_0806 -0.36 | best 1023__fairbanks_0813 +4.96, 1061__phoenix_0409 +3.47, 1044__denver_0528 +1.76
+other S3: plain +0.07% (comfort part -0.38), mean +0.70% (se 0.35), better/worse 12/8 of 20
+     hot        plain +0.05% mean +0.37 better/worse 5/5
+     cold       plain -0.32% mean -0.29 better/worse 0/2
+     mild       plain +0.50% mean +1.36 better/worse 7/1
+     worst 1015__denver_0326 -1.17, 1056__singapore_0730 -0.91, 1001__singapore_0514 -0.62, 1056__denver_0108 -0.53, 1028__phoenix_0806 -0.36 | best 1023__fairbanks_0813 +5.24, 1061__phoenix_0409 +3.47, 1061__atlanta_0226 +1.99
+3 weeks identical to p23
+fresh R1: plain +0.22% (comfort part -0.09), mean +0.77% (se 0.19), better/worse 29/6 of 45
+     hot        plain +0.15% mean +0.40 better/worse 15/4
+     mild       plain +0.97% mean +1.62 better/worse 14/1
+     cold       plain -0.05% mean -0.07 better/worse 0/1
+     worst 1056__minneapolis_1105 -0.44, 1030__singapore_0108 -0.35, 1043__denver_0910 -0.15, 1008__phoenix_0625 -0.11, 1023__singapore_0402 -0.10 | best 1047__fairbanks_0514 +6.27, 1003__fairbanks_0820 +3.26, 1001__minneapolis_0618 +2.96
+fresh R2: plain +0.19% (comfort part -0.05), mean +0.58% (se 0.14), better/worse 21/6 of 45
+     hot        plain +0.14% mean +0.37 better/worse 8/3
+     mild       plain +0.72% mean +1.10 better/worse 12/3
+     cold       plain +0.01% mean +0.01 better/worse 1/0
+     worst 1043__denver_0910 -0.28, 1030__singapore_0108 -0.23, 1006__denver_0402 -0.13, 1023__singapore_0402 -0.05, 1031__fairbanks_0625 -0.04 | best 1047__fairbanks_0514 +3.96, 1001__minneapolis_0618 +2.95, 1070__fairbanks_0528 +2.15
+fresh R3: plain +0.20% (comfort part -0.05), mean +0.62% (se 0.15), better/worse 22/6 of 45
+     hot        plain +0.14% mean +0.37 better/worse 8/3
+     mild       plain +0.77% mean +1.18 better/worse 13/3
+     cold       plain +0.04% mean +0.06 better/worse 1/0
+     worst 1043__denver_0910 -0.28, 1030__singapore_0108 -0.23, 1006__denver_0402 -0.13, 1023__singapore_0402 -0.05, 1031__fairbanks_0625 -0.04 | best 1047__fairbanks_0514 +4.23, 1001__minneapolis_0618 +2.95, 1070__fairbanks_0528 +2.21
+deep D1: plain -0.13% (comfort part -0.13), mean -0.13% (se 0.14), better/worse 3/2 of 8
+     0108       plain -0.18% mean -0.25 better/worse 1/1
+     0115       plain -0.06% mean -0.03 better/worse 2/1
+     0122       plain +0.02% mean +0.02 better/worse 0/0
+     worst 1001__fairbanks_0108 -1.10, 1061__fairbanks_0115 -0.17, 1006__fairbanks_0108 -0.02, 1070__fairbanks_0108 -0.01, 1018__fairbanks_0122 +0.02 | best 1066__fairbanks_0108 +0.12, 1047__fairbanks_0115 +0.05, 1031__fairbanks_0115 +0.03
+deep D3: plain +0.01% (comfort part -0.01), mean +0.03% (se 0.04), better/worse 5/3 of 8
+     0108       plain +0.03% mean +0.04 better/worse 2/2
+     0115       plain -0.04% mean +0.00 better/worse 2/1
+     0122       plain +0.06% mean +0.06 better/worse 1/0
+     worst 1061__fairbanks_0115 -0.18, 1070__fairbanks_0108 -0.08, 1006__fairbanks_0108 -0.03, 1031__fairbanks_0115 +0.05, 1018__fairbanks_0122 +0.06 | best 1001__fairbanks_0108 +0.16, 1047__fairbanks_0115 +0.13, 1066__fairbanks_0108 +0.11
+chill MW-: plain -1.58% (comfort part -1.63), mean -1.37% (se 0.94), better/worse 0/8 of 8
+     cold       plain -1.69% mean -1.56 better/worse 0/7
+     mild       plain -0.07% mean -0.07 better/worse 0/1
+     worst 1043__minneapolis_0305 -7.86, 1056__denver_0108 -1.25, 1073__minneapolis_0226 -0.74, 1007__denver_0212 -0.61, 1030__minneapolis_0212 -0.24 | best 1066__denver_0122 -0.04, 1015__denver_0326 -0.07, 1023__denver_0305 -0.16
+chill MW+: plain -0.33% (comfort part -0.06), mean -0.29% (se 0.44), better/worse 3/5 of 8
+     cold       plain -0.21% mean -0.07 better/worse 3/4
+     mild       plain -1.81% mean -1.81 better/worse 0/1
+     worst 1015__denver_0326 -1.81, 1066__denver_0122 -1.18, 1073__minneapolis_0226 -1.03, 1030__minneapolis_0212 -0.89, 1056__denver_0108 -0.09 | best 1023__denver_0305 +2.11, 1007__denver_0212 +0.54, 1043__minneapolis_0305 +0.02
+chill MR-: plain -0.47% (comfort part -0.15), mean -0.40% (se 0.20), better/worse 0/8 of 8
+     cold       plain -0.48% mean -0.40 better/worse 0/7
+     mild       plain -0.34% mean -0.34 better/worse 0/1
+     worst 1056__denver_0108 -1.75, 1015__denver_0326 -0.34, 1007__denver_0212 -0.30, 1023__denver_0305 -0.29, 1073__minneapolis_0226 -0.20 | best 1043__minneapolis_0305 -0.04, 1066__denver_0122 -0.10, 1030__minneapolis_0212 -0.15
+chill MR+: plain -0.36% (comfort part -0.36), mean -0.33% (se 0.14), better/worse 2/5 of 8
+     cold       plain -0.41% mean -0.41 better/worse 1/5
+     mild       plain +0.24% mean +0.24 better/worse 1/0
+     worst 1066__denver_0122 -0.82, 1073__minneapolis_0226 -0.65, 1030__minneapolis_0212 -0.61, 1043__minneapolis_0305 -0.54, 1007__denver_0212 -0.27 | best 1015__denver_0326 +0.24, 1056__denver_0108 +0.03, 1023__denver_0305 -0.00
+chill ZJ-: plain +0.02% (comfort part +0.17), mean +0.19% (se 0.38), better/worse 2/6 of 8
+     cold       plain +0.05% mean +0.28 better/worse 2/5
+     mild       plain -0.43% mean -0.43 better/worse 0/1
+     worst 1056__denver_0108 -0.58, 1015__denver_0326 -0.43, 1073__minneapolis_0226 -0.33, 1066__denver_0122 -0.17, 1007__denver_0212 -0.16 | best 1023__denver_0305 +2.75, 1043__minneapolis_0305 +0.55, 1030__minneapolis_0212 -0.08
+chill ZJ+: plain +0.08% (comfort part +0.02), mean +0.16% (se 0.32), better/worse 4/4 of 8
+     cold       plain +0.13% mean +0.26 better/worse 4/3
+     mild       plain -0.56% mean -0.56 better/worse 0/1
+     worst 1015__denver_0326 -0.56, 1066__denver_0122 -0.54, 1030__minneapolis_0212 -0.28, 1073__minneapolis_0226 -0.14, 1056__denver_0108 +0.14 | best 1023__denver_0305 +2.27, 1043__minneapolis_0305 +0.20, 1007__denver_0212 +0.16
+chill BM-: plain -0.42% (comfort part -0.66), mean -0.18% (se 0.48), better/worse 2/6 of 8
+     cold       plain -0.38% mean -0.07 better/worse 2/5
+     mild       plain -0.95% mean -0.95 better/worse 0/1
+     worst 1056__denver_0108 -1.70, 1015__denver_0326 -0.95, 1073__minneapolis_0226 -0.87, 1066__denver_0122 -0.46, 1030__minneapolis_0212 -0.31 | best 1023__denver_0305 +2.87, 1043__minneapolis_0305 +0.10, 1007__denver_0212 -0.10
+chill LM+: plain +0.05% (comfort part +0.33), mean +0.24% (se 0.39), better/worse 2/6 of 8
+     cold       plain +0.07% mean +0.30 better/worse 2/5
+     mild       plain -0.22% mean -0.22 better/worse 0/1
+     worst 1073__minneapolis_0226 -0.57, 1015__denver_0326 -0.22, 1030__minneapolis_0212 -0.20, 1056__denver_0108 -0.14, 1043__minneapolis_0305 -0.10 | best 1023__denver_0305 +2.94, 1007__denver_0212 +0.24, 1066__denver_0122 -0.07
+chill HA+: plain +0.26% (comfort part +0.28), mean +0.43% (se 0.38), better/worse 4/3 of 8
+     cold       plain +0.29% mean +0.51 better/worse 4/2
+     mild       plain -0.09% mean -0.09 better/worse 0/1
+     worst 1073__minneapolis_0226 -0.28, 1015__denver_0326 -0.09, 1056__denver_0108 -0.05, 1043__minneapolis_0305 -0.00, 1030__minneapolis_0212 +0.04 | best 1023__denver_0305 +3.02, 1007__denver_0212 +0.75, 1066__denver_0122 +0.08
+chill EW-: plain +0.06% (comfort part +0.02), mean +0.06% (se 0.07), better/worse 1/1 of 8
+     cold       plain +0.07% mean +0.06 better/worse 1/1
+     mild       plain +0.01% mean +0.01 better/worse 0/0
+     worst 1056__denver_0108 -0.09, 1073__minneapolis_0226 -0.01, 1043__minneapolis_0305 -0.00, 1030__minneapolis_0212 -0.00, 1066__denver_0122 +0.00 | best 1007__denver_0212 +0.53, 1023__denver_0305 +0.01, 1015__denver_0326 +0.01
+chill EW+: plain -0.02% (comfort part -0.01), mean -0.00% (se 0.09), better/worse 2/2 of 8
+     cold       plain -0.03% mean -0.00 better/worse 2/2
+     mild       plain +0.00% mean +0.00 better/worse 0/0
+     worst 1056__denver_0108 -0.31, 1073__minneapolis_0226 -0.28, 1066__denver_0122 -0.01, 1030__minneapolis_0212 -0.00, 1015__denver_0326 +0.00 | best 1007__denver_0212 +0.55, 1023__denver_0305 +0.02, 1043__minneapolis_0305 +0.00
+val R1: plain +0.11% (comfort part -0.01), mean +0.58% (se 0.14), better/worse 33/2 of 56
+     hot        plain +0.18% mean +0.47 better/worse 16/2
+     mild       plain +0.65% mean +1.28 better/worse 15/0
+     cold       plain +0.06% mean +0.28 better/worse 2/0
+     deep_cold  plain +0.00% mean +0.00 better/worse 0/0
+     worst 1063__phoenix_0709 -0.11, 1050__phoenix_0820 -0.02, 1004__phoenix_1001 -0.02, 1004__atlanta_0827 -0.01, 1004__singapore_0416 -0.00 | best 1035__atlanta_0423 +3.93, 1035__fairbanks_0604 +3.58, 1050__fairbanks_0827 +3.48
+kit R1: plain +0.13% (comfort part -0.04), mean +0.37% (se 0.13), better/worse 20/3 of 30
+     kit        plain +0.13% mean +0.37 better/worse 20/3
+     worst train_8__atlanta_1 -0.17, train_1__singapore_8 -0.10, train_1__phoenix_5 -0.09, train_8__phoenix_4 -0.02, train_4__singapore_3 -0.02 | best train_8__denver_6 +2.64, train_2__atlanta_3 +2.12, train_4__fairbanks_4 +1.75
+seeds R1: plain +0.09% (comfort part -0.05), mean +0.31% (se 0.13), better/worse 9/9 of 28
+     202        plain +0.08% mean +0.29 better/worse 5/4
+     303        plain +0.09% mean +0.34 better/worse 4/5
+     worst 202train_7__atlanta_8 -0.38, 202train_2__phoenix_6 -0.13, 202train_4__atlanta_5 -0.11, 303train_1__singapore_8 -0.10, 303train_2__phoenix_6 -0.09 | best 303train_7__denver_5 +2.68, 202train_7__denver_5 +2.15, 303train_7__phoenix_3 +1.12
